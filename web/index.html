@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A01 · Full-Text Search & Live Autocomplete</title>
+<style>
+  :root { --bg:#f5f5f5; --card:#fff; --ink:#111; --mute:#666; --line:#ddd; --accent:#e4002b; --mark:#ffe36e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --card:#1e1e1e; --ink:#eee; --mute:#999; --line:#333; --mark:#6b5a00; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#000; color:#fff; padding:14px 24px; font-weight:700; letter-spacing:.5px; }
+  header span { color:var(--accent); }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 24px; max-width:1200px; margin:auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:14px; }
+  h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; color:var(--mute); letter-spacing:.6px; }
+  input, textarea, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:7px 9px; }
+  input, textarea { width:100%; margin-bottom:6px; }
+  button { cursor:pointer; } button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #q { font-size:18px; padding:10px 12px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  dl { display:grid; grid-template-columns: 1fr auto; margin:0; gap:2px 10px; } dt { color:var(--mute); } dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+  mark { background:var(--mark); color:inherit; border-radius:2px; padding:0 1px; }
+  .hit { border-bottom:1px solid var(--line); padding:10px 0; } .hit:last-child { border:0; }
+  .hit .t { font-size:16px; font-weight:600; } .meta { color:var(--mute); font-size:12px; margin:2px 0; }
+  .badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; background:var(--accent); color:#fff; margin-right:4px; }
+  .snip { color:var(--mute); } .ok { color:#16a34a; } .bad { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>PUMA <span>·</span> A01 Full-Text Search &amp; Live Autocomplete</header>
+<main>
+  <div>
+    <div class="card"><h3>Index &amp; speed</h3>
+      <dl id="stats"></dl><hr style="border:0;border-top:1px solid var(--line)"><dl id="qstats"></dl></div>
+    <div class="card"><h3>Import collection (.jsonl / .csv)</h3>
+      <input type="file" id="file" accept=".jsonl,.json,.csv,.txt"><div id="imp" class="meta"></div></div>
+    <div class="card"><h3>Add / edit / delete document</h3>
+      <input id="id" placeholder="id"><input id="title" placeholder="title"><input id="desc" placeholder="description">
+      <textarea id="content" rows="5" placeholder="content (body)"></textarea>
+      <div class="row"><button class="primary" id="add">Add</button><button id="upd">Update</button><button id="del">Delete</button><button id="clr">Clear</button></div>
+      <div id="msg" class="meta"></div></div>
+  </div>
+  <div>
+    <div class="card">
+      <input id="q" placeholder="Type to search, e.g. binary sea" autofocus autocomplete="off">
+      <div class="row"><label>Top <select id="k"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label>
+        <button id="cmp">Compare with brute-force scan</button><span id="cmpres" class="meta"></span></div>
+    </div>
+    <div class="card"><div id="summary" class="meta"></div><div id="hits"></div></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const FIELD_LABEL = {1:'description', 2:'body', '-1':'description (start)'};
+let ctl;
+
+async function search() {                       // fires on EVERY keystroke; stale requests are aborted
+  if (ctl) ctl.abort(); ctl = new AbortController();
+  try {
+    const r = await fetch(`/api/search?q=${encodeURIComponent($('#q').value)}&k=${$('#k').value}`, {signal: ctl.signal});
+    const j = await r.json(), q = $('#q').value.trim();
+    $('#summary').textContent = q ? `${j.totalMatches.toLocaleString()} matching documents, showing ${j.hits.length}` : 'Type something to search.';
+    $('#hits').innerHTML = j.hits.map(h => `<div class="hit">
+        <div class="t">${h.titleHtml || '(no title)'}</div>
+        <div class="meta">${h.fields.map(f=>`<span class="badge">${f}</span>`).join('')} id ${esc(h.id)} · score ${h.score}
+          · <a href="#" data-id="${esc(h.id)}">edit</a></div>
+        <div class="snip">${FIELD_LABEL[h.snippetField]}: ${h.snippetHtml}</div></div>`).join('');
+    kv('#qstats', {'Query time': j.tookMs + ' ms', 'Posting entries visited': j.postingVisits.toLocaleString(),
+                   'Terms from prefix expansion': j.expandedTerms});
+  } catch (e) { if (e.name !== 'AbortError') console.error(e); }
+}
+function kv(sel, o) { $(sel).innerHTML = Object.entries(o).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(''); }
+async function stats() {
+  const s = await (await fetch('/api/stats')).json();
+  kv('#stats', {'Documents': s.docs.toLocaleString(), 'Distinct terms': s.terms.toLocaleString(),
+    'Trie nodes': s.trieNodes.toLocaleString(), 'Posting entries': s.postings.toLocaleString(),
+    'Index RAM (est.)': (s.indexBytes/1048576).toFixed(1) + ' MB', 'Raw text': (s.textChars/1048576).toFixed(1) + ' M chars'});
+}
+async function doc(method) {
+  const d = {id: $('#id').value, title: $('#title').value, description: $('#desc').value, content: $('#content').value};
+  const url = '/api/doc' + (method === 'DELETE' ? '?id=' + encodeURIComponent(d.id) : '');
+  const j = await (await fetch(url, {method, body: method === 'DELETE' ? undefined : JSON.stringify(d)})).json();
+  $('#msg').innerHTML = `<span class="${j.ok ? 'ok' : 'bad'}">${esc(j.message)}</span>`;
+  stats(); search();
+}
+$('#q').oninput = search; $('#k').onchange = search;
+$('#add').onclick = () => doc('POST'); $('#upd').onclick = () => doc('PUT'); $('#del').onclick = () => doc('DELETE');
+$('#clr').onclick = () => ['#id','#title','#desc','#content'].forEach(s => $(s).value = '');
+$('#hits').onclick = async e => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) return; e.preventDefault();
+  const j = await (await fetch('/api/doc?id=' + encodeURIComponent(id))).json();
+  $('#id').value = j.id; $('#title').value = j.title; $('#desc').value = j.description; $('#content').value = j.content;
+};
+$('#cmp').onclick = async () => {
+  const j = await (await fetch(`/api/compare?q=${encodeURIComponent($('#q').value)}&k=${$('#k').value}`)).json();
+  $('#cmpres').innerHTML = j.same
+    ? `<span class="ok">identical to oracle</span> · index ${j.indexMs} ms vs scan ${j.oracleMs} ms (×${j.speedup})`
+    : `<span class="bad">MISMATCH: ${esc(j.diff)}</span>`;
+};
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; $('#imp').textContent = 'importing…';
+  const j = await (await fetch('/api/import?format=' + (f.name.endsWith('.csv') ? 'csv' : 'jsonl'), {method: 'POST', body: await f.text()})).json();
+  $('#imp').textContent = `added ${j.added}, skipped ${j.skipped} (duplicate/empty id or bad line) in ${j.ms} ms`;
+  stats(); search();
+};
+stats(); search();
+</script>
+</body>
+</html>
