@@ -30,14 +30,67 @@ public final class DataLoader {
         if (e.add(d)) rep.added++; else rep.skipped++;   // empty or duplicate id -> skipped
     }
 
-    private static void loadJsonl(BufferedReader br, SearchEngine e, Report rep) throws IOException {
-        for (String line; (line = br.readLine()) != null; ) {
-            if (line.trim().isEmpty()) continue;
-            Map<String, String> m = JsonLite.parseObject(line);
-            if (m == null) { rep.skipped++; continue; }
-            accept(new Document(m.get("id"), m.get("title"), m.get("description"), m.get("content")), e, rep);
+        private static void loadJsonl(BufferedReader br, SearchEngine e, Report rep) throws IOException {
+            for (String line; (line = br.readLine()) != null; ) {
+                if (line.trim().isEmpty()) continue;
+
+                Map<String, String> m = JsonLite.parseObject(line);
+
+                if (m == null) {
+                    rep.skipped++;
+                    continue;
+                }
+
+                Document document = new Document(
+                    m.get("id"),
+                    m.get("title"),
+                    m.get("description"),
+                    m.get("content"),
+
+                    m.get("product_id"),
+                    m.get("sku"),
+                    m.get("sku_type"),
+
+                    m.get("brand"),
+                    m.get("market"),
+
+                    m.get("name"),
+                    m.get("category"),
+                    m.get("subcategory"),
+                    m.get("gender"),
+                    m.get("collection"),
+                    m.get("color"),
+
+                    parseLong(m.get("price")),
+                    parseLong(m.get("original_price")),
+                    m.get("currency"),
+
+                    m.get("listing_status"),
+                    m.get("availability"),
+
+                    m.get("image_url"),
+                    m.get("product_url"),
+                    m.get("source_url"),
+                    m.get("last_checked")
+                );
+
+                accept(document, e, rep);
+            }
         }
-    }
+
+
+        private static long parseLong(String value) {
+            if (value == null || value.trim().isEmpty()) {
+                return -1L;
+            }
+
+            try {
+                return Long.parseLong(value.trim());
+            } catch (NumberFormatException ex) {
+                return -1L;
+            }
+        }
+
 
     private static void loadCsv(BufferedReader br, SearchEngine e, Report rep) throws IOException {
         List<String> row = new ArrayList<>();
