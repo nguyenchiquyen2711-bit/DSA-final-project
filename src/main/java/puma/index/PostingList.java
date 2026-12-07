@@ -1,9 +1,5 @@
 package puma.index;
 
-/**
- * Posting list of one term: document ids in strictly increasing order with packed per-field tf.
- * Bulk load appends in O(1); random insert/delete use binary search + array shift (O(n) worst case).
- */
 public final class PostingList {
     private int[] ids = new int[4];
     private int[] tfs = new int[4];
