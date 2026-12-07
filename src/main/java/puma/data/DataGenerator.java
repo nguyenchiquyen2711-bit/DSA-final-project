@@ -3,11 +3,7 @@ package puma.data;
 import java.io.*;
 import java.util.Random;
 
-/**
- * Synthetic Puma-style catalogue. Usage: DataGenerator <count> <out.jsonl> [seed]
- * Titles/descriptions use real-looking product vocabulary; bodies mix a Zipf-skewed base vocabulary with
- * pseudo-words so the dictionary reaches tens of thousands of terms (like a real corpus).
- */
+
 public final class DataGenerator {
     static final String[] LINE = {"Suede Classic", "RS-X", "Future Rider", "Speedcat", "Palermo", "Deviate Nitro",
         "Velocity Nitro", "Ultraride", "Carina", "Clyde", "King Top", "Future 7", "Drift Cat", "Mayze", "Slipstream",
@@ -51,3 +47,4 @@ public final class DataGenerator {
         System.out.println("wrote " + n + " documents to " + a[1]);
     }
 }
+
