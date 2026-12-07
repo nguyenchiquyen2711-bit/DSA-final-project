@@ -7,7 +7,6 @@ import java.util.Map;
 import puma.model.Document;
 import puma.search.SearchEngine;
 
-/** Imports JSONL (one object per line) or CSV (header: id,title,description,content; RFC-4180 quotes). */
 public final class DataLoader {
     private DataLoader() {}
 
