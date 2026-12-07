@@ -6,15 +6,7 @@ import puma.index.*;
 import puma.model.Document;
 import puma.model.Fields;
 
-/**
- * search(query,k):
- *   1. parse -> completed words (AND) + optional prefix word
- *   2. prefix word: trie expansion, its postings are merged into per-document arrays (stamp trick, no hashing)
- *   3. completed words: iterate the SHORTEST posting list, probe the others by binary search
- *   4. score = sum over query words, over fields, of FIELD_WEIGHT * tf  (title 5, description 3, body 1)
- *   5. keep the best k with a bounded heap; ties -> smaller external id first (deterministic)
- * Methods are synchronized: the scratch arrays are shared, which keeps the per-query cost O(work), not O(N).
- */
+
 public final class SearchEngine {
     private final DocStore store = new DocStore();
     private final InvertedIndex index = new InvertedIndex();
@@ -158,6 +150,20 @@ public final class SearchEngine {
         if (pScore.length >= n) return;
         int m = Math.max(n, pScore.length * 2);
         pScore = new int[m]; pStamp = new int[m]; pMask = new int[m];
+    }
+        /** Autocomplete: the n most frequent dictionary terms starting with the prefix (document frequency, then alphabetical). */
+    public synchronized String[] suggest(String prefix, int n) {
+        ParsedQuery q = QueryParser.parse(prefix);
+        if (q.prefix == null || n <= 0) return new String[0];
+        java.util.ArrayList<Term> terms = new java.util.ArrayList<>();
+        index.trie.expand(q.prefix, terms::add);
+        if (terms.isEmpty()) return new String[0];
+        TopK top = new TopK(Math.min(n, terms.size()), (a, sa, b, sb) -> sa != sb ? sa > sb : terms.get(a).word.compareTo(terms.get(b).word) < 0);
+        for (int i = 0; i < terms.size(); i++) top.offer(i, terms.get(i).postings.size(), 0);
+        int[][] best = top.drainBestFirst();
+        String[] out = new String[best[0].length];
+        for (int i = 0; i < out.length; i++) out[i] = terms.get(best[0][i]).word;
+        return out;
     }
 
     // ---------- statistics for the GUI ----------
