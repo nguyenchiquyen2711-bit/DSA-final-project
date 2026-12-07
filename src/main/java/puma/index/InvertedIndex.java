@@ -4,11 +4,7 @@ import puma.model.Document;
 import puma.model.Fields;
 import puma.text.Tokenizer;
 
-/**
- * Inverted index over title, description and body. Each distinct term owns a PostingList
- * (docId -> packed per-field tf). Index/unindex of ONE document touches only its own terms,
- * so add/update/delete are incremental (no full rebuild).
- */
+
 public final class InvertedIndex {
     public final Trie trie = new Trie();
     private int stampCounter;
