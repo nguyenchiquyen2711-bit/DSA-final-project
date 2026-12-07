@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUMA Shop · DSA demo</title>
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e3e3e3;--soft:#f5f5f5;--red:#e4002b;--ok:#0a7d33}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#f2f2f2;--mute:#9a9a9a;--line:#2e2e2e;--soft:#1c1c1c}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.promo{background:#000;color:#fff;text-align:center;font-size:12px;padding:7px;letter-spacing:.4px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:20px;padding:10px 24px}
+.logo{font-weight:900;font-size:26px;letter-spacing:1px;cursor:pointer;font-style:italic}
+nav{display:flex;gap:18px;font-weight:700;text-transform:uppercase;font-size:13px}nav a{text-decoration:none;cursor:pointer;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--ink)}nav a.sale{color:var(--red)}
+.sw{position:relative;flex:1;max-width:420px;margin-left:auto}
+.sw input{width:100%;padding:10px 14px;border-radius:24px;border:1px solid var(--line);background:var(--soft)}
+#sug{position:absolute;top:44px;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003;display:none;overflow:hidden}
+#sug div{padding:8px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}#sug div:hover{background:var(--soft)}#sug .h{font-size:11px;text-transform:uppercase;color:var(--mute);cursor:default}
+.ic{background:none;border:0;cursor:pointer;font-size:14px;font-weight:700;position:relative;padding:6px}
+.badge{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:3px}
+main{max-width:1280px;margin:auto;padding:20px 24px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:28px}@media(max-width:820px){.layout{grid-template-columns:1fr}.top{flex-wrap:wrap}}
+.fl h4{margin:18px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.fl label{display:block;padding:3px 0;cursor:pointer}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.bar select,.fl input[type=number]{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{cursor:pointer;position:relative}.img{background:var(--soft);aspect-ratio:1;display:grid;place-items:center;border-radius:4px;overflow:hidden;position:relative}
+.img svg{width:82%}.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px}
+.tag.new{background:#000;top:8px}.heart{position:absolute;top:6px;right:8px;background:none;border:0;font-size:20px;cursor:pointer}
+.card .n{font-weight:700;margin-top:8px;font-size:14px}.card .m{color:var(--mute);font-size:12px}
+.pr{font-weight:700}.pr s{color:var(--mute);font-weight:400;margin-left:6px}.pr .d{color:var(--red);margin-left:6px}
+.btn{background:#000;color:#fff;border:0;padding:13px 20px;font-weight:700;cursor:pointer;border-radius:2px;width:100%}
+@media(prefers-color-scheme:dark){.btn{background:#fff;color:#000}}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.sm{padding:6px 12px;width:auto;font-size:13px}
+.ov{position:fixed;inset:0;background:#0007;z-index:40;display:none;justify-content:flex-end}.ov.on{display:flex}
+.modal{background:var(--bg);margin:auto;max-width:980px;width:94%;max-height:92vh;overflow:auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative;border-radius:6px}
+@media(max-width:760px){.modal{grid-template-columns:1fr}}
+.x{position:absolute;right:12px;top:8px;font-size:26px;background:none;border:0;cursor:pointer}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
+.sz{border:1px solid var(--line);padding:10px 0;text-align:center;cursor:pointer;background:var(--bg)}.sz.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.sz.out{color:var(--mute);text-decoration:line-through;cursor:not-allowed;background:var(--soft)}
+.sw2{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);margin-right:4px;vertical-align:middle}
+.drawer{background:var(--bg);width:440px;max-width:100%;height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.li{display:grid;grid-template-columns:84px 1fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}.li .img{aspect-ratio:1}
+.q{display:inline-flex;border:1px solid var(--line);align-items:center}.q button{border:0;background:none;width:28px;height:28px;cursor:pointer;font-size:16px}.q span{width:26px;text-align:center}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .t{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.f input,.f textarea,.f select{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);margin:3px 0}
+.msg{font-size:13px;margin:4px 0}.err{color:var(--red)}.ok{color:var(--ok)}
+.store{border:1px solid var(--line);padding:14px;border-radius:6px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.chip{display:inline-block;font-size:11px;background:var(--soft);padding:2px 8px;border-radius:10px;margin:2px 4px 2px 0}
+.ord{border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
+.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#f2c200;color:#000}.st.CONFIRMED{background:var(--ok);color:#fff}.st.CANCELLED{background:#999;color:#fff}
+h2{margin:0 0 12px}.mute{color:var(--mute)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:18px 24px;text-align:center;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="promo">MIỄN PHÍ GIAO HÀNG TỪ 1.500.000₫ · MÃ <b>PUMA10</b> GIẢM 10% · NHẬN HÀNG TẠI CỬA HÀNG MIỄN PHÍ</div>
+<header>
+  <div class="top">
+    <div class="logo" onclick="go('')">PUMA</div>
+    <nav id="nav"></nav>
+    <div class="sw"><input id="q" placeholder="Tìm sản phẩm, vd: black hoodie" autocomplete="off"><div id="sug"></div></div>
+    <button class="ic" onclick="go('wish')">♡ Yêu thích</button>
+    <button class="ic" onclick="openBag()">🛍 Giỏ <span class="badge" id="cnt">0</span></button>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Dữ liệu mẫu cho đồ án DSA (không phải dữ liệu chính thức của PUMA) · <a href="/lab">DSA Lab: nội bộ search / trie / oracle</a></footer>
+
+<div class="ov" id="pov" onclick="if(event.target===this)closeP()"><div class="modal" id="pm"></div></div>
+<div class="ov" id="bov" onclick="if(event.target===this)closeBag()"><div class="drawer" id="bag"></div></div>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const U=localStorage.puma_u||(localStorage.puma_u='u'+Math.random().toString(36).slice(2,10));
+const vnd=n=>Number(n).toLocaleString('vi-VN')+'₫';
+const api=async(p,o={})=>(await fetch('/api/shop/'+p+(p.includes('?')?'&':'?')+'u='+U,o)).json();
+const COL={Black:'#151515',White:'#f2f2f2',Red:'#e4002b',Blue:'#1e5bd8',Navy:'#14264f',Grey:'#8a8d91',Green:'#1f8a4c',Pink:'#ec6fa4',Yellow:'#f2c200',Orange:'#ee7a1a'};
+function art(p){const c=COL[p.colors[0]]||'#888',d=COL[p.colors[1]||p.colors[0]]||'#888',t=p.name.toLowerCase();
+ if(p.category==='Shoes')return`<svg viewBox="0 0 200 120"><path d="M10 88Q8 62 38 56L68 50Q84 24 110 38L136 60Q186 64 192 90L192 100L10 100Z" fill="${c}"/><path d="M10 92H192V102Q100 110 10 102Z" fill="${d}"/><path d="M70 50L96 70M84 42L108 62" stroke="#fff8" stroke-width="3"/><path d="M40 70Q60 74 80 66" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
+ if(p.category==='Clothing')return`<svg viewBox="0 0 200 130"><path d="M62 18L88 8Q100 26 112 8L138 18L184 52L162 74L144 60V118H56V60L38 74L16 52Z" fill="${c}"/><path d="M88 8Q100 26 112 8" stroke="${d}" stroke-width="5" fill="none"/><path d="M80 52Q100 40 120 52" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
+ return`<svg viewBox="0 0 200 130"><path d="M70 40Q70 10 100 10Q130 10 130 40" stroke="${d}" stroke-width="7" fill="none"/><rect x="48" y="36" width="104" height="84" rx="14" fill="${c}"/><rect x="62" y="66" width="76" height="22" rx="6" fill="${d}"/></svg>`}
+const price=p=>`<div class="pr">${vnd(p.sale)}${p.discount?`<s>${vnd(p.price)}</s><span class="d">-${p.discount}%</span>`:''}</div>`;
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+
+// ---------- state / routing ----------
+const F={q:'',category:'',gender:'',sport:'',min:0,max:'',sort:'relevance',sale:0,page:1};
+let wish=new Set(), route='';
+function go(r,patch){route=r;if(r===''&&patch){Object.assign(F,{q:'',category:'',gender:'',sport:'',min:0,max:'',sale:0,sort:'relevance',page:1},patch);$('#q').value=F.q}location.hash='#/'+r;render()}
+const NAV=[['New',{sort:'newest'}],['Nam',{gender:'Men'}],['Nữ',{gender:'Women'}],['Trẻ em',{gender:'Kids'}],['Thể thao',{category:'Shoes',sport:'Running'}],['Cửa hàng',null,'stores'],['Đơn hàng',null,'orders'],['Sale',{sale:1},'','sale']];
+function nav(){$('#nav').innerHTML=NAV.map((n,i)=>`<a class="${n[3]||''}" onclick='navTo(${i})'>${n[0]}</a>`).join('')}
+function navTo(i){const n=NAV[i];n[1]?go('',n[1]):go(n[2])}
+function render(){({'':shop,stores:storesView,orders:ordersView,wish:wishView}[route]||shop)()}
+
+// ---------- shop listing ----------
+async function shop(){
+ $('#main').innerHTML=`<div class="layout"><aside class="fl">
+  <h4>Danh mục</h4>${['','Shoes','Clothing','Accessories'].map(c=>`<label><input type="radio" name="cat" ${F.category===c?'checked':''} onchange="F.category='${c}';F.page=1;list()"> ${{'':'Tất cả',Shoes:'Giày',Clothing:'Quần áo',Accessories:'Phụ kiện'}[c]}</label>`).join('')}
+  <h4>Môn thể thao</h4><select id="sport" onchange="F.sport=this.value;F.page=1;list()" style="width:100%;padding:7px"><option value="">Tất cả</option>${['Lifestyle','Running','Football','Training','Golf','Basketball','Motorsport'].map(s=>`<option ${F.sport===s?'selected':''}>${s}</option>`).join('')}</select>
+  <h4>Giới tính</h4>${['','Men','Women','Kids'].map(g=>`<label><input type="radio" name="g" ${F.gender===g?'checked':''} onchange="F.gender='${g}';F.page=1;list()"> ${{'':'Tất cả',Men:'Nam',Women:'Nữ',Kids:'Trẻ em'}[g]}</label>`).join('')}
+  <h4>Khoảng giá (₫)</h4><div class="row"><input type="number" id="mn" placeholder="từ" value="${F.min||''}" style="width:90px"><input type="number" id="mx" placeholder="đến" value="${F.max}" style="width:90px"></div>
+  <div class="row" style="margin-top:6px">${[[0,1e6],[1e6,2e6],[2e6,3e6],[3e6,'']].map(r=>`<button class="chip" style="border:0;cursor:pointer" onclick="F.min=${r[0]};F.max='${r[1]}';F.page=1;shop()">${r[1]?`${r[0]/1e6}–${r[1]/1e6}tr`:`>${r[0]/1e6}tr`}</button>`).join('')}</div>
+  <h4>Khác</h4><label><input type="checkbox" ${F.sale?'checked':''} onchange="F.sale=this.checked?1:0;F.page=1;list()"> Đang giảm giá</label>
+  <button class="btn ghost sm" style="margin-top:12px" onclick="go('',{})">Xoá bộ lọc</button>
+ </aside><section><div class="bar"><div><h2 id="ttl" style="margin:0"></h2><div class="mute" id="info"></div></div>
+  <select id="sort" onchange="F.sort=this.value;F.page=1;list()">${[['relevance','Phù hợp nhất'],['newest','Mới nhất'],['price_asc','Giá tăng dần'],['price_desc','Giá giảm dần'],['rating','Đánh giá cao']].map(s=>`<option value="${s[0]}" ${F.sort===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
+  <div class="grid" id="grid"></div><div class="row" id="pager" style="justify-content:center;margin:24px 0"></div></section></div>`;
+ ['#mn','#mx'].forEach(s=>$(s).onchange=()=>{F.min=+$('#mn').value||0;F.max=$('#mx').value;F.page=1;list()});
+ list()}
+async function list(){
+ const qs=new URLSearchParams({q:F.q,category:F.category,gender:F.gender,sport:F.sport,min:F.min||0,sort:F.sort,sale:F.sale,page:F.page,size:24});if(F.max)qs.set('max',F.max);
+ const j=await api('products?'+qs);const w=await api('wishlist');wish=new Set(w.items.map(p=>p.sku));
+ $('#ttl').textContent=F.q?`Kết quả cho “${F.q}”`:'Sản phẩm';
+ $('#info').textContent=`${j.total.toLocaleString()} sản phẩm · ${j.mode==='search'?'inverted index + trie':'cây AVL theo giá'} · ${j.tookMs} ms`;
+ $('#grid').innerHTML=j.items.map(cardH).join('')||'<p class="mute">Không tìm thấy sản phẩm phù hợp.</p>';
+ const pages=Math.ceil(j.total/24);$('#pager').innerHTML=pages>1?`<button class="btn ghost sm" ${F.page<2?'disabled':''} onclick="F.page--;list();scrollTo(0,0)">‹</button><span>Trang ${F.page}/${pages}</span><button class="btn ghost sm" ${F.page>=pages?'disabled':''} onclick="F.page++;list();scrollTo(0,0)">›</button>`:''}
+function cardH(p){return`<div class="card" onclick="openP('${p.sku}')"><div class="img">${art(p)}${p.discount?`<span class="tag">-${p.discount}%</span>`:p.isNew?'<span class="tag new">MỚI</span>':''}<button class="heart" onclick="event.stopPropagation();toggleWish('${p.sku}',this)">${wish.has(p.sku)?'♥':'♡'}</button></div>
+ <div class="n">${esc(p.name)}</div><div class="m">${p.category==='Shoes'?'Giày':p.category==='Clothing'?'Quần áo':'Phụ kiện'} · ${p.colors.length} màu · <span style="color:#f2a900">${stars(p.rating)}</span> ${p.rating}</div>${price(p)}</div>`}
+async function toggleWish(sku,btn){const j=await api('wish?sku='+sku);btn.textContent=j.wished?'♥':'♡';wish[j.wished?'add':'delete'](sku)}
+
+// ---------- search box with live suggestions ----------
+let sT;
+$('#q').oninput=e=>{clearTimeout(sT);sT=setTimeout(async()=>{const v=e.target.value;if(!v.trim()){$('#sug').style.display='none';return}
+ const j=await api('suggest?q='+encodeURIComponent(v));const pre=v.replace(/\S*$/,'');
+ $('#sug').innerHTML=(j.terms.length?'<div class="h">Gợi ý</div>'+j.terms.map(t=>`<div onclick="doSearch('${esc(pre+t)} ')">🔍 ${esc(pre)}<b>${esc(t)}</b></div>`).join(''):'')
+  +(j.products.length?`<div class="h">Sản phẩm (${j.total})</div>`+j.products.map(p=>`<div onclick="openP('${p.sku}');$('#sug').style.display='none'"><span style="width:42px">${art(p)}</span><span>${esc(p.name)}<br><small>${vnd(p.sale)}</small></span></div>`).join(''):'')||'<div class="h">Không có gợi ý</div>';
+ $('#sug').style.display='block'},120)};
+$('#q').onkeydown=e=>{if(e.key==='Enter')doSearch($('#q').value)};
+document.addEventListener('click',e=>{if(!e.target.closest('.sw'))$('#sug').style.display='none'});
+function doSearch(v){$('#q').value=v;$('#sug').style.display='none';go('',{q:v})}
+
+// ---------- product modal ----------
+let cur,curSize='';
+async function openP(sku){const j=await api('product?sku='+sku);if(!j.ok)return;cur=j.product;curSize='';
+ const rv=JSON.parse(localStorage.puma_rv||'[]').filter(x=>x!==sku);rv.unshift(sku);localStorage.puma_rv=JSON.stringify(rv.slice(0,8));
+ const p=cur;$('#pm').innerHTML=`<button class="x" onclick="closeP()">×</button><div><div class="img" style="aspect-ratio:1">${art(p)}</div>
+  ${j.related.length?`<h4>Có thể bạn cũng thích <small class="mute">(AVL: cùng loại, giá ±25%)</small></h4><div class="row">${j.related.map(r=>`<div style="width:22%;cursor:pointer" onclick="openP('${r.sku}')"><div class="img">${art(r)}</div><small>${vnd(r.sale)}</small></div>`).join('')}</div>`:''}</div>
+  <div><div class="mute">${esc(p.gender)} · ${esc(p.sport)} · ${p.sku}</div><h2>${esc(p.name)}</h2>${price(p)}<div class="mute"><span style="color:#f2a900">${stars(p.rating)}</span> ${p.rating} (${p.reviews} đánh giá)</div>
+  <p>${esc(p.description)}</p><div>Màu: ${p.colors.map(c=>`<span class="sw2" style="background:${COL[c]}" title="${c}"></span>${c}`).join(' ')}</div>
+  <h4>Chọn size ${p.category==='Shoes'?'(EU)':''}</h4><div class="sizes">${p.sizes.map(s=>`<div class="sz ${j.onlineStock[s]?'':'out'}" data-s="${s}" onclick="pickSize('${s}')">${s}</div>`).join('')}</div>
+  <button class="btn red" onclick="addBag()">THÊM VÀO GIỎ</button><div class="msg" id="pmsg"></div>
+  <h4>Còn hàng tại cửa hàng</h4><div id="stk" class="mute">Chọn size để xem tồn kho tại cửa hàng gần bạn.</div></div>`;
+ $('#pov').classList.add('on')}
+function closeP(){$('#pov').classList.remove('on')}
+async function pickSize(s){const el=document.querySelector(`.sz[data-s="${s}"]`);if(el.classList.contains('out'))return;curSize=s;document.querySelectorAll('.sz').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
+ const j=await api(`stores?sku=${cur.sku}&size=${s}`);
+ $('#stk').innerHTML=j.stores.slice(0,5).map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(t.name)} <small class="mute">${t.km} km</small></span><b class="${t.stock?'ok':'err'}">${t.stock?(t.stock>3?'Còn hàng':'Còn '+t.stock):'Hết hàng'}</b></div>`).join('')}
+async function addBag(){if(!curSize){$('#pmsg').innerHTML='<span class="err">Vui lòng chọn size</span>';return}
+ const j=await api(`cart/add?sku=${cur.sku}&size=${encodeURIComponent(curSize)}&qty=1`,{method:'POST'});
+ $('#pmsg').innerHTML=j.ok?'<span class="ok">Đã thêm vào giỏ ✓</span>':`<span class="err">${esc(j.message)}</span>`;setCart(j);if(j.ok)setTimeout(()=>{closeP();openBag()},500)}
+
+// ---------- bag drawer + checkout ----------
+let C=null,ship='WEB',storesCache=[];
+function setCart(j){if(j&&j.items){C=j;$('#cnt').textContent=j.count}}
+async function openBag(){setCart(await api('cart?pickup='+(ship!=='WEB'?1:0)));drawBag();$('#bov').classList.add('on')}
+function closeBag(){$('#bov').classList.remove('on')}
+async function bagOp(path,msg){const j=await api(path+(path.includes('?')?'&':'?')+'pickup='+(ship!=='WEB'?1:0),{method:'POST'});setCart(j);drawBag(j.ok===false?j.message:msg)}
+function drawBag(note){const c=C;const pct=Math.min(100,100*(c.subtotal-c.discount)/c.freeShipAt);
+ $('#bag').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Giỏ hàng (${c.count})</h2><button class="x" style="position:static" onclick="closeBag()">×</button></div>
+ ${c.items.length?`<div class="mute" style="font-size:13px">${c.subtotal-c.discount>=c.freeShipAt?'Bạn được miễn phí giao hàng 🎉':`Mua thêm ${vnd(c.freeShipAt-(c.subtotal-c.discount))} để miễn phí giao hàng`}</div><div class="prog"><i style="width:${pct}%"></i></div>`:''}
+ ${c.items.map(i=>`<div class="li"><div class="img">${art(i.product)}</div><div><b>${esc(i.product.name)}</b><div class="mute">Size ${esc(i.size)}</div>${price(i.product)}
+  <div class="row" style="margin-top:6px"><div class="q"><button onclick="bagOp('cart/set?sku=${i.product.sku}&size=${encodeURIComponent(i.size)}&qty=${i.qty-1}')">−</button><span>${i.qty}</span><button onclick="bagOp('cart/set?sku=${i.product.sku}&size=${encodeURIComponent(i.size)}&qty=${i.qty+1}')">+</button></div>
+  <a href="#" class="mute" onclick="event.preventDefault();bagOp('cart/set?sku=${i.product.sku}&size=${encodeURIComponent(i.size)}&qty=0')">Xoá</a></div></div></div>`).join('')||'<p class="mute">Giỏ hàng của bạn đang trống.</p>'}
+ <div class="row"><button class="btn ghost sm" ${c.undo?'':'disabled'} onclick="bagOp('cart/undo','Đã hoàn tác')">↶ Hoàn tác (${c.undo})</button></div>
+ ${c.items.length?`<div class="row"><input id="promo" placeholder="Mã giảm giá (PUMA10, FREESHIP, WELCOME100)" value="${esc(c.promo)}" style="flex:1;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--bg)"><button class="btn sm" onclick="bagOp('cart/promo?code='+encodeURIComponent($('#promo').value),'Đã áp dụng mã')">Áp dụng</button></div>
+ <div class="sum"><div><span>Tạm tính</span><span>${vnd(c.subtotal)}</span></div>${c.discount?`<div class="ok"><span>Giảm giá (${esc(c.promo)})</span><span>−${vnd(c.discount)}</span></div>`:''}<div><span>Vận chuyển</span><span>${c.shipping?vnd(c.shipping):'Miễn phí'}</span></div><div class="t"><span>Tổng cộng</span><span>${vnd(c.total)}</span></div></div>
+ <div class="f"><b>Nhận hàng</b><select id="ful" onchange="ship=this.value;openBag()"><option value="WEB" ${ship==='WEB'?'selected':''}>Giao tận nơi</option>${storesCache.filter(s=>s.services.includes('Click & Collect')).map(s=>`<option value="${s.id}" ${ship===s.id?'selected':''}>Nhận tại ${esc(s.name)}</option>`).join('')}</select>
+  <input id="cn" placeholder="Họ và tên"><input id="cp" placeholder="Số điện thoại">${ship==='WEB'?'<textarea id="ca" rows="2" placeholder="Địa chỉ giao hàng"></textarea>':''}</div>
+ <button class="btn red" onclick="checkout()">ĐẶT HÀNG</button>`:''}<div class="msg ${note&&!/^Đã/.test(note)?'err':'ok'}">${note?esc(note):''}</div>`}
+async function checkout(){const b={name:$('#cn').value,phone:$('#cp').value,address:$('#ca')?$('#ca').value:'',fulfillment:ship};
+ const j=await api('checkout',{method:'POST',body:JSON.stringify(b)});if(!j.ok){drawBag(j.message);return}
+ ship='WEB';setCart(await api('cart'));$('#bag').innerHTML=`<h2>Đặt hàng thành công ✓</h2><p>Mã đơn <b>${j.order.id}</b> đang ở hàng đợi xử lý (FIFO).</p><p>${esc(j.order.where)}</p><p>Tổng: <b>${vnd(j.order.total)}</b></p><button class="btn" onclick="closeBag();go('orders')">Xem đơn hàng</button>`}
+
+// ---------- stores ----------
+let geo={lat:10.7769,lng:106.7009,label:'Quận 1, TP.HCM (mặc định)'};
+async function storesView(){$('#main').innerHTML=`<h2>Tìm cửa hàng PUMA</h2><div class="row" style="margin-bottom:14px"><input id="sq" placeholder="Tìm theo tên, thành phố, dịch vụ (vd: ha noi, click collect)" style="flex:1;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)"><button class="btn sm ghost" onclick="locate()">📍 Dùng vị trí của tôi</button></div><div class="mute" id="geo"></div><div id="sl"></div>`;$('#sq').oninput=sList;sList()}
+function locate(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude,label:'vị trí hiện tại của bạn'};sList()},()=>alert('Không lấy được vị trí')):0}
+async function sList(){const j=await api(`stores?lat=${geo.lat}&lng=${geo.lng}&q=${encodeURIComponent($('#sq').value)}`);$('#geo').textContent='Sắp xếp theo khoảng cách từ '+geo.label+' (haversine + merge sort)';
+ $('#sl').innerHTML=j.stores.map(s=>`<div class="store"><div><b>${esc(s.name)}</b><div class="mute">${esc(s.address)}, ${esc(s.city)} · ${esc(s.hours)} · ${esc(s.phone)}</div>${s.services.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div><b>${s.km} km</b></div></div>`).join('')||'<p class="mute">Không có cửa hàng phù hợp.</p>'}
+
+// ---------- orders ----------
+async function ordersView(){const j=await api('orders');const a=await api('admin/orders');
+ $('#main').innerHTML=`<h2>Đơn hàng của tôi</h2>${j.orders.map(o=>ordH(o,true)).join('')||'<p class="mute">Bạn chưa có đơn hàng nào.</p>'}
+ <div class="ord" style="background:var(--soft)"><b>Khu vực quản trị (demo hàng đợi)</b><p class="mute">Hàng đợi FIFO: ${a.pending} đơn đang chờ. Đơn đã huỷ sẽ bị bỏ qua khi xử lý.</p><button class="btn sm" onclick="proc()">Xử lý đơn kế tiếp</button> <span id="pm2" class="msg"></span></div>`}
+function ordH(o,c){return`<div class="ord"><div class="row" style="justify-content:space-between"><b>${o.id}</b><span class="st ${o.status}">${o.status}</span></div><div class="mute">${new Date(o.createdAt).toLocaleString('vi-VN')} · ${esc(o.where)}</div>
+ ${o.lines.map(l=>`<div class="row" style="justify-content:space-between"><span>${l.qty}× ${esc(l.name)} (${esc(l.size)})</span><span>${vnd(l.qty*l.unit)}</span></div>`).join('')}
+ <div class="row" style="justify-content:space-between"><b>Tổng ${vnd(o.total)}</b>${c&&o.status==='PLACED'?`<button class="btn ghost sm" onclick="cancelO('${o.id}')">Huỷ đơn</button>`:''}</div></div>`}
+async function cancelO(id){const j=await api('cancel?id='+id,{method:'POST'});if(!j.ok)alert(j.message);ordersView()}
+async function proc(){const j=await api('admin/process',{method:'POST'});await ordersView();$('#pm2').textContent=j.message}
+
+// ---------- wishlist ----------
+async function wishView(){const j=await api('wishlist');wish=new Set(j.items.map(p=>p.sku));
+ const rv=JSON.parse(localStorage.puma_rv||'[]');
+ $('#main').innerHTML=`<h2>Yêu thích</h2><div class="grid">${j.items.map(cardH).join('')||'<p class="mute">Chưa có sản phẩm yêu thích. Bấm ♡ trên sản phẩm để lưu.</p>'}</div>
+ ${rv.length?'<h2 style="margin-top:32px">Đã xem gần đây</h2><div class="grid" id="rvg"></div>':''}`;
+ if(rv.length){const ps=await Promise.all(rv.map(s=>api('product?sku='+s)));$('#rvg').innerHTML=ps.filter(x=>x.ok).map(x=>cardH(x.product)).join('')}}
+
+nav();api('stores').then(j=>storesCache=j.stores);api('cart').then(setCart);
+route=location.hash.replace('#/','');render();
+</script>
+</body>
+</html>
