@@ -2,10 +2,6 @@ package puma.text;
 
 import java.util.Locale;
 
-/**
- * Tokenisation rule (documented in README): a token is a maximal run of Unicode letters/digits,
- * lower-cased. Every other character (space, punctuation, '-', '_') is a separator.
- */
 public final class Tokenizer {
     public interface Sink { void token(String token, int start, int end); }
 
