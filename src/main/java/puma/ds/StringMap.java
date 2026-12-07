@@ -1,53 +1,67 @@
 package puma.ds;
 
-public final class StringMap<V> {
-    private static final class Node<V> {
-        final String key; V value; Node<V> next;
-        Node(String k, V v, Node<V> n) { key = k; value = v; next = n; }
+public final class TopK {
+    /** Total order on entries; must be deterministic (ties broken by document id). */
+    public interface Ranker { boolean better(int docA, int scoreA, int docB, int scoreB); }
+
+    private final int k;
+    private final Ranker r;
+    private final int[] doc, score, mask;
+    private int n;
+
+    public TopK(int k, Ranker r) {
+        this.k = k; this.r = r;
+        doc = new int[k]; score = new int[k]; mask = new int[k];
     }
 
-    @SuppressWarnings("unchecked")
-    private Node<V>[] b = (Node<V>[]) new Node[256];
-    private int size;
-
-    private static int hash(String k) { int h = k.hashCode(); return h ^ (h >>> 16); }
-    public int size() { return size; }
-
-    public V get(String key) {
-        for (Node<V> x = b[hash(key) & (b.length - 1)]; x != null; x = x.next) if (x.key.equals(key)) return x.value;
-        return null;
-    }
-
-    public void put(String key, V v) {
-        int i = hash(key) & (b.length - 1);
-        for (Node<V> x = b[i]; x != null; x = x.next) if (x.key.equals(key)) { x.value = v; return; }
-        b[i] = new Node<>(key, v, b[i]);
-        if (++size > b.length * 3 / 4) grow();
-    }
-
-    public V remove(String key) {
-        int i = hash(key) & (b.length - 1);
-        Node<V> prev = null;
-        for (Node<V> x = b[i]; x != null; prev = x, x = x.next)
-            if (x.key.equals(key)) { if (prev == null) b[i] = x.next; else prev.next = x.next; size--; return x.value; }
-        return null;
-    }
-
-    /** Values in unspecified order (copy into a plain array). */
-    @SuppressWarnings("unchecked")
-    public V[] values(V[] into) {
-        java.util.ArrayList<V> l = new java.util.ArrayList<>();
-        for (Node<V> h : b) for (Node<V> x = h; x != null; x = x.next) l.add(x.value);
-        return l.toArray(into);
-    }
-
-    @SuppressWarnings("unchecked")
-    private void grow() {
-        Node<V>[] old = b;
-        b = (Node<V>[]) new Node[old.length * 2];
-        for (Node<V> h : old) for (Node<V> x = h; x != null; ) {
-            Node<V> nx = x.next; int i = hash(x.key) & (b.length - 1);
-            x.next = b[i]; b[i] = x; x = nx;
+    public void offer(int d, int s, int m) {
+        if (n < k) {
+            doc[n] = d; score[n] = s; mask[n] = m;
+            siftUp(n++);
+        } else if (r.better(d, s, doc[0], score[0])) {
+            doc[0] = d; score[0] = s; mask[0] = m;
+            siftDown(0);
         }
+    }
+
+    public int size() { return n; }
+
+    /** Empties the heap; returns {doc[], score[], mask[]} ordered best-first. */
+    public int[][] drainBestFirst() {
+        int cnt = n;
+        int[][] out = { new int[cnt], new int[cnt], new int[cnt] };
+        for (int i = cnt - 1; i >= 0; i--) {   // pop worst first -> fill from the back
+            out[0][i] = doc[0]; out[1][i] = score[0]; out[2][i] = mask[0];
+            n--;
+            if (n > 0) { move(n, 0); siftDown(0); }
+        }
+        return out;
+    }
+
+    // heap order: parent is WORSE than children
+    private boolean worse(int i, int j) { return r.better(doc[j], score[j], doc[i], score[i]); }
+
+    private void siftUp(int i) {
+        while (i > 0) {
+            int p = (i - 1) / 2;
+            if (worse(i, p)) { swap(i, p); i = p; } else break;
+        }
+    }
+
+    private void siftDown(int i) {
+        for (;;) {
+            int l = 2 * i + 1, rr = l + 1, w = i;
+            if (l < n && worse(l, w)) w = l;
+            if (rr < n && worse(rr, w)) w = rr;
+            if (w == i) return;
+            swap(i, w); i = w;
+        }
+    }
+
+    private void move(int from, int to) { doc[to] = doc[from]; score[to] = score[from]; mask[to] = mask[from]; }
+    private void swap(int i, int j) {
+        int t = doc[i]; doc[i] = doc[j]; doc[j] = t;
+        t = score[i]; score[i] = score[j]; score[j] = t;
+        t = mask[i]; mask[i] = mask[j]; mask[j] = t;
     }
 }
