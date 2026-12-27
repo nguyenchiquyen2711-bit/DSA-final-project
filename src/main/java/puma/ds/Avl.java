@@ -1,5 +1,9 @@
 package puma.ds;
 
+/**
+ * AVL tree (self-balancing BST) with long keys. Used for price-range queries: key = price * 100000 + productSlot,
+ * so equal prices never collide. insert/remove O(log n), range(lo,hi) O(log n + m).
+ */
 public final class Avl {
     private static final class Node {
         final long key; final int val; int h = 1; Node l, r;

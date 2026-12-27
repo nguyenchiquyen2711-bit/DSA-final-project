@@ -22,9 +22,33 @@ public final class SelfTest {
 
     public static void main(String[] args) {
         controlled();
+        accentsAndTypos();
         randomVsOracle();
+        bench();
         System.out.println("passed " + pass + ", failed " + fail);
         System.exit(fail == 0 ? 0 : 1);
+    }
+
+    static void bench() {
+        Bench b = Bench.run(3000);
+        check(b.allSame, "Bench 3.000 tài liệu: chỉ mục khớp quét tuần tự");
+        check(b.sameAfterUpdates, "Bench: vẫn khớp sau khi thêm, sửa, xoá tài liệu");
+    }
+
+    static void accentsAndTypos() {
+        SearchEngine e = new SearchEngine();
+        e.add(d("A1", "Giày chạy bộ Speedcat", "Đế êm, bền", "Đen trắng"));
+        e.add(d("A2", "Áo thun Ferrari", "Vải mềm", "giay phu kien"));
+        check(e.search("giay ", 5).totalMatches == 2 && ids(e.search("giay ", 5)).equals(ids(e.search("giày ", 5))), "không dấu cho cùng kết quả với có dấu");
+        check(e.search("GIÀY ", 5).totalMatches == 2, "chữ hoa và dấu");
+        check(e.search("den ", 5).totalMatches == 1, "đ gấp thành d");
+        check(e.search("gia\u0300y ", 5).totalMatches == 2, "dấu tách rời (NFD) giống dấu gộp");
+        check(e.search("giay ", 5).hits[0].titleHtml.contains("<mark>Giày</mark>"), "tô sáng đúng chữ gốc có dấu");
+        check(BruteForceSearcher.diff(e.search("giay ", 10), BruteForceSearcher.search(e.store(), "giay ", 10)) == null, "không dấu khớp quét tuần tự");
+        check(e.search("speedcta", 5).totalMatches == 0 && "speedcat".equals(e.didYouMean("speedcta")), "sửa lỗi đảo hai chữ");
+        check("ferrari ".equals(e.didYouMean("ferari ")), "sửa lỗi thiếu chữ");
+        check(e.didYouMean("giay chay ") == null, "từ đúng không bị sửa");
+        check(e.suggest("gi", 3).length == 1 && e.suggest("gi", 3)[0].equals("giày"), "gợi ý giữ nguyên dấu");
     }
 
     static void controlled() {

@@ -2,207 +2,2042 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PUMA Shop · DSA demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Cửa hàng PUMA minh hoạ: giày, quần áo và phụ kiện thể thao, tìm kiếm gợi ý, giỏ hàng có hoàn tác và nhận hàng tại cửa hàng.">
+<title>PUMA · Cửa hàng trực tuyến</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e3e3e3;--soft:#f5f5f5;--red:#e4002b;--ok:#0a7d33}
-@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#f2f2f2;--mute:#9a9a9a;--line:#2e2e2e;--soft:#1c1c1c}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
-.promo{background:#000;color:#fff;text-align:center;font-size:12px;padding:7px;letter-spacing:.4px}
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:20px;padding:10px 24px}
-.logo{font-weight:900;font-size:26px;letter-spacing:1px;cursor:pointer;font-style:italic}
-nav{display:flex;gap:18px;font-weight:700;text-transform:uppercase;font-size:13px}nav a{text-decoration:none;cursor:pointer;padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover,nav a.on{border-color:var(--ink)}nav a.sale{color:var(--red)}
-.sw{position:relative;flex:1;max-width:420px;margin-left:auto}
-.sw input{width:100%;padding:10px 14px;border-radius:24px;border:1px solid var(--line);background:var(--soft)}
-#sug{position:absolute;top:44px;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003;display:none;overflow:hidden}
-#sug div{padding:8px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}#sug div:hover{background:var(--soft)}#sug .h{font-size:11px;text-transform:uppercase;color:var(--mute);cursor:default}
-.ic{background:none;border:0;cursor:pointer;font-size:14px;font-weight:700;position:relative;padding:6px}
-.badge{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:3px}
-main{max-width:1280px;margin:auto;padding:20px 24px}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:28px}@media(max-width:820px){.layout{grid-template-columns:1fr}.top{flex-wrap:wrap}}
-.fl h4{margin:18px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
-.fl label{display:block;padding:3px 0;cursor:pointer}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
-.bar select,.fl input[type=number]{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.card{cursor:pointer;position:relative}.img{background:var(--soft);aspect-ratio:1;display:grid;place-items:center;border-radius:4px;overflow:hidden;position:relative}
-.img svg{width:82%}.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px}
-.tag.new{background:#000;top:8px}.heart{position:absolute;top:6px;right:8px;background:none;border:0;font-size:20px;cursor:pointer}
-.card .n{font-weight:700;margin-top:8px;font-size:14px}.card .m{color:var(--mute);font-size:12px}
-.pr{font-weight:700}.pr s{color:var(--mute);font-weight:400;margin-left:6px}.pr .d{color:var(--red);margin-left:6px}
-.btn{background:#000;color:#fff;border:0;padding:13px 20px;font-weight:700;cursor:pointer;border-radius:2px;width:100%}
-@media(prefers-color-scheme:dark){.btn{background:#fff;color:#000}}
-.btn.red{background:var(--red);color:#fff}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
-.sm{padding:6px 12px;width:auto;font-size:13px}
-.ov{position:fixed;inset:0;background:#0007;z-index:40;display:none;justify-content:flex-end}.ov.on{display:flex}
-.modal{background:var(--bg);margin:auto;max-width:980px;width:94%;max-height:92vh;overflow:auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative;border-radius:6px}
-@media(max-width:760px){.modal{grid-template-columns:1fr}}
-.x{position:absolute;right:12px;top:8px;font-size:26px;background:none;border:0;cursor:pointer}
-.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
-.sz{border:1px solid var(--line);padding:10px 0;text-align:center;cursor:pointer;background:var(--bg)}.sz.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.sz.out{color:var(--mute);text-decoration:line-through;cursor:not-allowed;background:var(--soft)}
-.sw2{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);margin-right:4px;vertical-align:middle}
-.drawer{background:var(--bg);width:440px;max-width:100%;height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
-.li{display:grid;grid-template-columns:84px 1fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}.li .img{aspect-ratio:1}
-.q{display:inline-flex;border:1px solid var(--line);align-items:center}.q button{border:0;background:none;width:28px;height:28px;cursor:pointer;font-size:16px}.q span{width:26px;text-align:center}
-.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .t{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
-.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
-.f input,.f textarea,.f select{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);margin:3px 0}
-.msg{font-size:13px;margin:4px 0}.err{color:var(--red)}.ok{color:var(--ok)}
-.store{border:1px solid var(--line);padding:14px;border-radius:6px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:8px}
-.chip{display:inline-block;font-size:11px;background:var(--soft);padding:2px 8px;border-radius:10px;margin:2px 4px 2px 0}
-.ord{border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
-.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#f2c200;color:#000}.st.CONFIRMED{background:var(--ok);color:#fff}.st.CANCELLED{background:#999;color:#fff}
-h2{margin:0 0 12px}.mute{color:var(--mute)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:18px 24px;text-align:center;font-size:12px;color:var(--mute)}
+/* Barlow Condensed (SIL OFL 1.1) — lưu cục bộ, có đủ dấu tiếng Việt (subset vietnamese) */
+@font-face { font-family:'Barlow Condensed'; font-style:normal; font-weight:600; font-display:swap;
+  src:url(/fonts/barlow-condensed-vietnamese-600-normal.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed'; font-style:normal; font-weight:600; font-display:swap;
+  src:url(/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed'; font-style:normal; font-weight:700; font-display:swap;
+  src:url(/fonts/barlow-condensed-vietnamese-700-normal.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed'; font-style:normal; font-weight:700; font-display:swap;
+  src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed'; font-style:normal; font-weight:800; font-display:swap;
+  src:url(/fonts/barlow-condensed-vietnamese-800-normal.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed'; font-style:normal; font-weight:800; font-display:swap;
+  src:url(/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed'; font-style:italic; font-weight:800; font-display:swap;
+  src:url(/fonts/barlow-condensed-vietnamese-800-italic.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed'; font-style:italic; font-weight:800; font-display:swap;
+  src:url(/fonts/barlow-condensed-latin-800-italic.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed'; font-style:italic; font-weight:900; font-display:swap;
+  src:url(/fonts/barlow-condensed-vietnamese-900-italic.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed'; font-style:italic; font-weight:900; font-display:swap;
+  src:url(/fonts/barlow-condensed-latin-900-italic.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+/* Bản dự phòng: nếu thiếu thư mục /fonts thì tải cùng bộ font từ CDN (cũng có subset tiếng Việt) */
+@font-face { font-family:'Barlow Condensed Web'; font-style:normal; font-weight:600; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-vietnamese-600-normal.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:normal; font-weight:600; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-latin-600-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:normal; font-weight:700; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-vietnamese-700-normal.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:normal; font-weight:700; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-latin-700-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:normal; font-weight:800; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-vietnamese-800-normal.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:normal; font-weight:800; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-latin-800-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:italic; font-weight:800; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-vietnamese-800-italic.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:italic; font-weight:800; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-latin-800-italic.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:italic; font-weight:900; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-vietnamese-900-italic.woff2) format('woff2'); unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family:'Barlow Condensed Web'; font-style:italic; font-weight:900; font-display:swap;
+  src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/files/barlow-condensed-latin-900-italic.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* ===== Biến màu (tự động theo chế độ sáng/tối) ===== */
+:root { --bg:#fff; --ink:#111; --mute:#6b6b6b; --line:#e3e3e3; --soft:#f5f5f5; --red:#e4002b; --ok:#0a7d33;
+        --font-body: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-display: "Barlow Condensed", "Barlow Condensed Web", "Arial Narrow", "Roboto Condensed", "Segoe UI", Arial, sans-serif; }
+
+/* ===== Nền tảng ===== */
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.55 var(--font-body); background:var(--bg); color:var(--ink);
+       -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+a { color:inherit; }
+button, input, select, textarea { font:inherit; color:inherit; }
+h2 { margin:0 0 12px; }
+h4 { margin:18px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; }
+.mute { color:var(--mute); }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.between { justify-content:space-between; }
+.ok { color:var(--ok); }
+.err { color:var(--red); }
+
+/* ===== Đầu trang ===== */
+.promo { background:#fff; color:#111; border-bottom:1px solid var(--line); text-align:center; font-size:12px; padding:7px; letter-spacing:.4px; }
+header { position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--line); }
+.top { display:flex; align-items:center; gap:20px; padding:10px 24px; }
+.logo { font-weight:900; font-size:26px; font-style:italic; letter-spacing:1px; cursor:pointer; }
+nav { display:flex; gap:18px; font-weight:700; text-transform:uppercase; font-size:13px; }
+nav a { cursor:pointer; text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; }
+nav a:hover { border-color:var(--ink); }
+nav a.sale { color:var(--red); }
+.icon-btn { background:none; border:0; cursor:pointer; font-weight:700; padding:6px; }
+.badge { background:var(--red); color:#fff; border-radius:10px; font-size:11px; padding:1px 6px; margin-left:3px; }
+
+/* ===== Tìm kiếm và gợi ý ===== */
+.search { position:relative; flex:1; max-width:420px; margin-left:auto; }
+.search input { width:100%; padding:10px 14px; border:1px solid var(--line); border-radius:24px; background:var(--soft); }
+#suggest { display:none; position:absolute; top:44px; left:0; right:0; overflow:hidden;
+           background:var(--bg); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px #0003; }
+#suggest .item { display:flex; gap:10px; align-items:center; padding:8px 14px; cursor:pointer; }
+#suggest .item:hover { background:var(--soft); }
+#suggest .head { padding:6px 14px; font-size:11px; text-transform:uppercase; color:var(--mute); }
+#suggest .thumb { width:42px; }
+
+/* ===== Bố cục danh sách ===== */
+main { max-width:1280px; margin:auto; padding:20px 24px; }
+.layout { display:grid; grid-template-columns:230px 1fr; gap:28px; }
+.filters label { display:block; padding:3px 0; cursor:pointer; }
+.filters select, .filters input[type=number], .toolbar select {
+  padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+.toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:18px; }
+.chip { display:inline-block; margin:2px 4px 2px 0; padding:2px 8px; border:0; border-radius:10px;
+        background:var(--soft); font-size:11px; }
+button.chip { cursor:pointer; }
+
+/* ===== Thẻ sản phẩm ===== */
+.card { position:relative; cursor:pointer; }
+.card .name { margin-top:8px; font-weight:700; font-size:14px; }
+.card .meta { color:var(--mute); font-size:12px; }
+.image { position:relative; display:grid; place-items:center; aspect-ratio:1; overflow:hidden;
+         background:var(--soft); border-radius:4px; }
+.image svg { width:82%; }
+.tag { position:absolute; top:8px; left:8px; padding:2px 7px; background:var(--red); color:#fff;
+       font-size:11px; font-weight:700; }
+.tag.new { background:#000; }
+.tag.new.stack { top:36px; }
+.heart { position:absolute; top:6px; right:8px; background:none; border:0; font-size:20px; cursor:pointer; }
+.price { font-weight:700; }
+.price s { margin-left:6px; color:var(--mute); font-weight:400; }
+.price .off { margin-left:6px; color:var(--red); }
+.stars { color:#f2a900; }
+
+/* ===== Nút ===== */
+.btn { width:100%; padding:13px 20px; border:0; border-radius:2px; background:#000; color:#fff;
+       font-weight:700; cursor:pointer; }
+.btn.red { background:var(--red); color:#fff; }
+.btn.ghost { background:none; color:var(--ink); border:1px solid var(--ink); }
+.btn.sm { width:auto; padding:6px 12px; font-size:13px; }
+.btn:disabled { opacity:.4; cursor:not-allowed; }
+
+/* ===== Lớp phủ: chi tiết sản phẩm và giỏ hàng ===== */
+.overlay { display:none; position:fixed; inset:0; z-index:40; background:#0007; justify-content:flex-end; }
+.overlay.on { display:flex; }
+.modal { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:28px; width:94%; max-width:980px;
+         max-height:92vh; margin:auto; padding:24px; overflow:auto; background:var(--bg); border-radius:6px; }
+.close { position:absolute; top:8px; right:12px; background:none; border:0; font-size:26px; cursor:pointer; }
+.sizes { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin:8px 0 14px; }
+.size { padding:10px 0; text-align:center; cursor:pointer; background:var(--bg); border:1px solid var(--line); }
+.size.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.size.out { background:var(--soft); color:var(--mute); text-decoration:line-through; cursor:not-allowed; }
+.dot { display:inline-block; width:18px; height:18px; margin-right:4px; vertical-align:middle;
+       border:1px solid var(--line); border-radius:50%; }
+.drawer { display:flex; flex-direction:column; gap:12px; width:440px; max-width:100%; height:100%;
+          padding:20px; overflow:auto; background:var(--bg); }
+.line { display:grid; grid-template-columns:84px 1fr; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.qty { display:inline-flex; align-items:center; border:1px solid var(--line); }
+.qty button { width:28px; height:28px; border:0; background:none; font-size:16px; cursor:pointer; }
+.qty span { width:26px; text-align:center; }
+.summary div { display:flex; justify-content:space-between; padding:3px 0; }
+.summary .total { margin-top:6px; padding-top:8px; border-top:1px solid var(--line); font-weight:800; font-size:17px; }
+.progress { height:6px; overflow:hidden; background:var(--soft); border-radius:3px; }
+.progress i { display:block; height:100%; background:var(--ok); }
+.form input, .form textarea, .form select, .field {
+  width:100%; margin:3px 0; padding:10px; border:1px solid var(--line); border-radius:4px; background:var(--bg); }
+.note { margin:4px 0; font-size:13px; }
+
+/* ===== Cửa hàng, đơn hàng ===== */
+.store { display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;
+         padding:14px; border:1px solid var(--line); border-radius:6px; }
+.order { margin-bottom:12px; padding:14px; border:1px solid var(--line); border-radius:6px; }
+.status { padding:2px 8px; border-radius:10px; background:#f2c200; color:#000; font-size:11px; font-weight:700; }
+.status.CONFIRMED { background:var(--ok); color:#fff; }
+.status.CANCELLED { background:#999; color:#fff; }
+footer { padding:18px 24px; border-top:1px solid var(--line); text-align:center; font-size:12px; color:var(--mute); }
+
+/* ===== Phong cách PUMA: tiêu đề đậm, nhiều khoảng trắng ===== */
+h2 { text-transform:uppercase; letter-spacing:.5px; font-weight:800; }
+.grid { gap:28px 20px; }
+.hero { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:28px;
+        padding:40px 32px; background:#000; color:#fff; border-radius:4px; }
+.hero small { color:var(--red); font-weight:800; letter-spacing:2px; }
+.hero b { font-size:clamp(28px, 5vw, 52px); line-height:1.05; font-style:italic; text-transform:uppercase; }
+.hero .btn { width:auto; background:var(--red); color:#fff; }
+
+/* ===== Bộ lọc đang áp dụng ===== */
+.applied { display:flex; gap:6px; flex-wrap:wrap; }
+.applied:not(:empty) { margin-bottom:14px; }
+.applied button { padding:4px 10px; border:1px solid var(--ink); border-radius:14px; background:none; font-size:12px; cursor:pointer; }
+.applied button::after { content:" ×"; }
+
+/* ===== Khung chờ khi tải dữ liệu ===== */
+.sk { border-radius:4px; background:linear-gradient(90deg, var(--soft) 25%, var(--line) 50%, var(--soft) 75%);
+      background-size:200% 100%; animation:shimmer 1.2s infinite; }
+.sk.img { aspect-ratio:1; }
+.sk.t { height:12px; margin-top:10px; }
+@keyframes shimmer { to { background-position:-200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation:none; } }
+
+/* ===== Khả năng truy cập ===== */
+:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:8px; top:8px; z-index:99; padding:8px 12px; background:#fff; color:#000; }
+.guide { margin:10px 0; font-size:13px; }
+.guide summary { cursor:pointer; font-weight:700; }
+.guide table { width:100%; margin-top:6px; border-collapse:collapse; }
+.guide th, .guide td { padding:4px 8px; border-bottom:1px solid var(--line); text-align:left; }
+
+/* ===== Engine Insight ===== */
+.insight-btn { position:fixed; right:16px; bottom:16px; z-index:30; padding:10px 14px; border:0; border-radius:24px;
+               background:var(--red); color:#fff; font-weight:700; cursor:pointer; box-shadow:0 4px 14px #0004; }
+#insight { display:none; position:fixed; right:16px; bottom:64px; z-index:30; width:340px; max-width:calc(100vw - 32px);
+           max-height:70vh; overflow:auto; padding:16px; background:var(--bg); border:1px solid var(--line);
+           border-radius:10px; box-shadow:0 8px 28px #0004; font-size:13px; }
+#insight.on { display:block; }
+#insight h3 { margin:0 0 10px; font-size:14px; text-transform:uppercase; }
+#insight dl { display:grid; grid-template-columns:1fr auto; gap:3px 10px; margin:4px 0 12px; }
+#insight dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+#insight .cx { margin:-8px 0 12px; color:var(--mute); font-size:12px; }
+
+/* ===== Kiểu chữ: tiêu đề condensed thể thao, nội dung dễ đọc ===== */
+h2, h4, nav, .logo, .hero b, .tag, .btn, .badge, .status, .promo { font-family:var(--font-display); }
+h2 { font-size:28px; font-weight:800; line-height:1.1; letter-spacing:.3px; }
+h4 { font-size:14px; font-weight:700; letter-spacing:.8px; }
+nav { font-size:16px; font-weight:700; letter-spacing:.6px; }
+.logo { font-size:32px; font-weight:800; }
+.promo { font-size:13px; font-weight:600; letter-spacing:.8px; }
+.btn { font-size:16px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+.btn.sm { font-size:14px; }
+.tag { font-size:13px; font-weight:700; letter-spacing:.5px; }
+.hero b { font-weight:800; letter-spacing:.5px; }
+.card .name { font-weight:600; line-height:1.3; }
+.card .meta, .mute { font-size:13px; }
+.price { font-family:var(--font-display); font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; }
+.price s { font-family:var(--font-body); font-size:13px; }
+.price .off { font-size:15px; }
+.summary, .qty, #insight dd { font-variant-numeric:tabular-nums; }
+
+/* ===== Hình ảnh sản phẩm ===== */
+.image img { width:100%; height:100%; padding:6%; object-fit:contain; mix-blend-mode:multiply; }
+.image:has(> img) { background:#f1f1f1; }
+.hero.photo { background-size:cover; background-position:center; }
+
+/* ===== Banner ảnh toàn chiều rộng ===== */
+body { overflow-x:clip; }
+.banner { position:relative; display:grid; grid-template-columns:1fr 1fr; aspect-ratio:8/3; min-height:320px; max-height:760px;
+          margin:-20px calc(50% - 50vw) 28px; background:#111; overflow:hidden; }
+.banner.single { grid-template-columns:1fr; }
+.banner-img { width:100%; height:100%; object-fit:cover; object-position:72% 50%; display:block; background:#111; }
+.banner::after { content:""; position:absolute; inset:0; pointer-events:none;
+                 background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.50) 0%, rgba(0,0,0,.22) 55%, rgba(0,0,0,.08) 100%); }
+.banner-copy { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center;
+               justify-content:center; gap:clamp(12px, 2vw, 28px); padding:0 5vw; text-align:center; color:#fff;
+               font-family:var(--font-display); }
+.banner-copy b { font-weight:900; font-style:italic; text-transform:uppercase; text-wrap:balance;
+                 font-size:clamp(40px, 7vw, 132px); line-height:1.12; letter-spacing:.01em; padding:.06em 0 .1em;
+                 text-shadow:0 2px 0 rgba(0,0,0,.25), 0 8px 36px rgba(0,0,0,.55); }
+.banner-copy span { display:inline-flex; align-items:center; gap:.9em; font-weight:700; text-transform:uppercase;
+                    font-size:clamp(14px, 1.8vw, 28px); letter-spacing:.42em; padding-left:.42em; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+.banner-copy span::before, .banner-copy span::after { content:""; width:clamp(24px, 4.5vw, 72px); height:3px; background:var(--red); }
+.banner-copy .btn { width:auto; margin-top:clamp(4px, 1vw, 14px); padding:.7em 2.2em; border-radius:0; background:#fff; color:#000;
+                    font-family:inherit; font-weight:800; font-size:clamp(16px, 1.7vw, 24px); text-transform:uppercase; letter-spacing:.12em;
+                    clip-path:polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition:background .18s, color .18s, transform .18s; }
+.banner-copy .btn:hover { background:var(--red); color:#fff; transform:translateY(-2px); }
+.banner-copy > * { animation:bannerIn .7s cubic-bezier(.2,.7,.2,1) both; }
+.banner-copy > span { animation-delay:.12s; } .banner-copy > .btn { animation-delay:.24s; }
+@keyframes bannerIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .banner-copy > * { animation:none; } }
+@media (max-width:640px) {
+  .banner { grid-template-columns:1fr; aspect-ratio:auto; height:320px; }
+  .banner-img:nth-child(2) { display:none; }
+  .banner-copy span { letter-spacing:.3em; }
+}
+
+.gallery { display:grid; grid-template-columns:64px 1fr; gap:10px; }
+.thumbs { display:flex; flex-direction:column; gap:8px; }
+.thumbs button { aspect-ratio:1; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:4px;
+                 background:#f1f1f1; cursor:pointer; }
+.thumbs button[aria-current="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.thumbs img { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+@media (max-width: 760px) {
+  .gallery { grid-template-columns:1fr; }
+  .thumbs { flex-direction:row; order:2; }
+  .thumbs button { width:56px; }
+}
+
+/* ===== Điện thoại: thanh điều hướng đáy, bộ lọc dạng bảng trượt ===== */
+.tabbar, .filter-toggle, .sheet-close { display:none; }
+.tabbar { position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--bg); border-top:1px solid var(--line); }
+.tabbar button { flex:1; padding:12px 4px; border:0; background:none; font-size:12px; font-weight:700; cursor:pointer; }
+@media (max-width: 820px) {
+  .layout { grid-template-columns:1fr; }
+  .top { flex-wrap:wrap; gap:10px; padding:10px 14px; }
+  .search { order:3; flex-basis:100%; max-width:none; }
+  nav { order:4; flex-basis:100%; overflow-x:auto; white-space:nowrap; }
+  .desktop { display:none; }
+  main { padding:16px 14px 90px; }
+  .tabbar { display:flex; }
+  .filter-toggle, .sheet-close { display:inline-block; }
+  .filters { position:fixed; left:0; right:0; bottom:0; z-index:35; max-height:78vh; overflow:auto;
+             padding:16px 20px 24px; background:var(--bg); border-radius:14px 14px 0 0;
+             box-shadow:0 -8px 28px #0006; transform:translateY(110%); transition:transform .25s; }
+  .filters.open { transform:none; }
+  .insight-btn { bottom:62px; }
+  #insight { bottom:110px; }
+}
+@media (max-width: 760px) {
+  .modal { grid-template-columns:1fr; width:100%; height:100%; max-height:100vh; padding:16px 16px 0; border-radius:0; }
+  .sticky-add { position:sticky; bottom:0; padding:12px 0; background:var(--bg); }
+}
+
+/* =====================================================================
+   v7 · Mượt hơn: chuyển động có chủ đích, bề mặt nhiều lớp, cảm giác bấm rõ ràng
+   ===================================================================== */
+:root { --ease:cubic-bezier(.2,.7,.2,1); --sh1:0 1px 2px #0000000d, 0 4px 14px #0000000f; --sh2:0 2px 4px #0000000d, 0 16px 40px #00000026; }
+html { scroll-padding-top:110px; }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+body { text-wrap:pretty; }
+h2, h4, .banner-copy b { text-wrap:balance; }
+input[type=radio], input[type=checkbox] { accent-color:var(--red); width:16px; height:16px; }
+
+/* Đầu trang */
+header { background:#ffffffeb; border-bottom:0; box-shadow:0 1px 0 var(--line); backdrop-filter:saturate(1.6) blur(14px); transition:box-shadow .25s; }
+header.scrolled { box-shadow:0 1px 0 var(--line), 0 10px 28px #0000001a; }
+nav a { position:relative; border:0; }
+nav a::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease); }
+nav a:hover::after { transform:scaleX(1); }
+.icon-btn { align-items:center; gap:6px; min-height:40px; padding:6px 12px; border-radius:20px; transition:background-color .2s, transform .15s var(--ease); }
+.icon-btn:hover { background:var(--soft); }
+.icon-btn:active { transform:scale(.95); }
+.icon-btn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+@media (min-width:821px) { .icon-btn { display:inline-flex; } }
+.badge { display:inline-grid; place-items:center; min-width:20px; height:20px; font-variant-numeric:tabular-nums; }
+.badge.bump { animation:bump .45s var(--ease); }
+@keyframes bump { 40% { transform:scale(1.4); } }
+
+/* Tìm kiếm và gợi ý */
+.search input { padding:11px 16px; transition:box-shadow .2s, background-color .2s, border-color .2s; }
+.search input:focus { outline:0; border-color:var(--ink); background:var(--bg); box-shadow:0 0 0 4px #0000000f; }
+#suggest { top:50px; padding:6px; border:0; border-radius:16px; box-shadow:var(--sh2); transform-origin:top; animation:pop .18s var(--ease); max-height:70vh; overflow:auto; }
+@keyframes pop { from { opacity:0; transform:translateY(-6px) scale(.98); } }
+#suggest .item { min-height:44px; border-radius:10px; transition:background-color .12s; }
+#suggest .item.act, #suggest .item:hover { background:var(--soft); }
+#suggest .item svg { width:16px; height:16px; flex:none; fill:none; stroke:var(--mute); stroke-width:2; stroke-linecap:round; }
+#suggest .thumb .image, #suggest .thumb img { border-radius:8px; }
+
+/* Lọc nhanh, chip, bộ lọc */
+.quick { display:flex; gap:8px; margin:0 -2px; padding:2px 2px 16px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; }
+.quick::-webkit-scrollbar { display:none; }
+.quick .chip { flex:none; margin:0; padding:8px 18px; scroll-snap-align:start; font:700 15px var(--font-display); letter-spacing:.6px; text-transform:uppercase; }
+.chip { min-height:30px; padding:5px 12px; border-radius:16px; transition:background-color .2s, color .2s, transform .15s var(--ease); }
+button.chip:hover { background:#e8e8e8; }
+button.chip:active { transform:scale(.94); }
+.chip.on, button.chip.on:hover { background:var(--ink); color:#fff; }
+.filters label { display:flex; align-items:center; gap:8px; min-height:34px; }
+.filters select, .filters input[type=number], .toolbar select { min-height:40px; border-radius:10px; transition:border-color .15s, box-shadow .15s; }
+.filters select:focus, .filters input:focus, .toolbar select:focus { outline:0; border-color:var(--ink); box-shadow:0 0 0 3px #00000014; }
+@media (min-width:821px) { .filters { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; padding-right:6px; scrollbar-width:thin; } }
+.applied button { min-height:32px; transition:background-color .2s, color .2s, transform .15s var(--ease); }
+.applied button:hover { background:var(--ink); color:#fff; }
+.applied button:active { transform:scale(.95); }
+
+/* Lưới sản phẩm và thẻ */
+.grid { transition:opacity .2s; }
+.grid.busy { opacity:.4; pointer-events:none; }
+.empty { grid-column:1/-1; padding:56px 0; text-align:center; color:var(--mute); }
+.card { animation:rise .45s var(--ease) backwards; animation-delay:calc(var(--i, 0) * 35ms); transition:transform .2s var(--ease); }
+.card:active { transform:scale(.985); }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } }
+.card .image { border-radius:14px; transition:box-shadow .3s var(--ease); }
+.card:hover .image { box-shadow:var(--sh1); }
+.image img { opacity:0; animation:show 0s 2.5s forwards; transition:opacity .4s, transform .6s var(--ease); }
+.image img.ld { opacity:1; }
+@keyframes show { to { opacity:1; } }
+.card:hover .image img { transform:scale(1.06); }
+.tag { border-radius:4px; }
+.heart { display:grid; place-items:center; top:8px; right:8px; width:40px; height:40px; padding:0; border-radius:50%; background:#ffffffe0; backdrop-filter:blur(6px); box-shadow:var(--sh1); font-size:0; transition:transform .15s var(--ease), background-color .2s; }
+.heart svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; transition:fill .2s, stroke .2s; }
+.heart:hover { transform:scale(1.08); }
+.heart:active { transform:scale(.9); }
+.heart.on svg { fill:var(--red); stroke:var(--red); }
+.heart.pop svg { animation:pop2 .45s var(--ease); }
+@keyframes pop2 { 40% { transform:scale(1.4); } }
+.sk { border-radius:14px; }
+.grid.busy ~ #pager { opacity:.4; }
+
+/* Nút: phản hồi khi bấm, trạng thái đang xử lý */
+.btn { position:relative; border-radius:10px; transition:transform .15s var(--ease), background-color .2s, color .2s, box-shadow .2s, opacity .2s; }
+.btn:hover:not(:disabled) { box-shadow:var(--sh1); }
+.btn:active:not(:disabled) { transform:scale(.97); }
+.btn:not(.red):not(.ghost):hover:not(:disabled) { background:#2b2b2b; }
+.btn.red:hover:not(:disabled) { background:#c70025; }
+.btn.ghost:hover:not(:disabled) { background:var(--ink); color:#fff; }
+.btn.busy { pointer-events:none; color:transparent; }
+.btn.busy::after { content:""; position:absolute; inset:0; margin:auto; width:18px; height:18px; border:2px solid #fff; border-right-color:transparent; border-radius:50%; animation:spin .6s linear infinite; }
+.btn.ghost.busy::after { border-color:var(--ink); border-right-color:transparent; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.btn.done { background:var(--ok); }
+.btn.done:hover:not(:disabled) { background:var(--ok); }
+.banner-copy .btn { border-radius:0; }
+
+/* Lớp phủ: hiện và đóng mượt */
+.overlay { background:#0000006b; backdrop-filter:blur(3px); }
+.overlay.on { animation:fade .22s ease-out; }
+.overlay.on .modal { animation:modalIn .34s var(--ease); }
+.overlay.on .drawer { animation:drawerIn .36s var(--ease); }
+.overlay.out { animation:fade .19s ease-in reverse forwards; }
+.overlay.out .modal { animation:modalOut .19s ease-in forwards; }
+.overlay.out .drawer { animation:drawerOut .19s ease-in forwards; }
+@keyframes fade { from { opacity:0; } }
+@keyframes modalIn { from { opacity:0; transform:translateY(20px) scale(.98); } }
+@keyframes modalOut { to { opacity:0; transform:translateY(10px) scale(.99); } }
+@keyframes drawerIn { from { transform:translateX(100%); } }
+@keyframes drawerOut { to { transform:translateX(40%); opacity:0; } }
+.modal { border-radius:20px; box-shadow:var(--sh2); }
+.drawer { border-radius:20px 0 0 20px; padding-bottom:calc(20px + env(safe-area-inset-bottom)); }
+.close { display:grid; place-items:center; top:12px; right:12px; width:40px; height:40px; border-radius:50%; line-height:1; transition:background-color .2s, transform .15s var(--ease); }
+.close:hover { background:var(--soft); }
+.close:active { transform:scale(.9); }
+@media (max-width:760px) { .modal { border-radius:0; } .drawer { border-radius:0; } }
+
+/* Chi tiết sản phẩm, giỏ hàng, biểu mẫu */
+.size { padding:12px 0; border-radius:10px; font-weight:600; transition:border-color .15s, background-color .15s, color .15s, transform .15s var(--ease); }
+.size:hover:not(.out) { border-color:var(--ink); }
+.size:active:not(.out) { transform:scale(.94); }
+.size.on { background:var(--ink); color:#fff; box-shadow:none; }
+.sizes.shake { animation:shake .4s; }
+@keyframes shake { 20%, 60% { transform:translateX(-6px); } 40%, 80% { transform:translateX(6px); } }
+.thumbs button { border-radius:10px; transition:border-color .15s, transform .15s var(--ease); }
+.thumbs button:active { transform:scale(.94); }
+.qty { border-radius:10px; overflow:hidden; }
+.qty button { width:36px; height:36px; transition:background-color .15s, transform .12s var(--ease); }
+.qty button:hover { background:var(--soft); }
+.qty button:active { transform:scale(.85); }
+.line { animation:rise .35s var(--ease) backwards; }
+.progress { height:8px; border-radius:4px; }
+.progress i { border-radius:4px; background:linear-gradient(90deg, var(--ok), #22b455); animation:grow .8s var(--ease); }
+@keyframes grow { from { width:0; } }
+.form input, .form textarea, .form select, .field { padding:12px; border-radius:10px; transition:border-color .15s, box-shadow .15s; }
+.form input:focus, .form textarea:focus, .form select:focus, .field:focus { outline:0; border-color:var(--ink); box-shadow:0 0 0 3px #00000014; }
+.form [aria-invalid="true"] { border-color:var(--red); box-shadow:0 0 0 3px #e4002b1f; }
+.fe { margin:0 0 6px; color:var(--red); font-size:12px; }
+.store, .order { border-radius:14px; transition:box-shadow .2s; }
+.store:hover, .order:hover { box-shadow:var(--sh1); }
+.ok-mark svg { width:72px; height:72px; fill:none; stroke:var(--ok); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.ok-mark circle { stroke-dasharray:151; stroke-dashoffset:151; animation:draw .6s var(--ease) forwards; }
+.ok-mark path { stroke-dasharray:40; stroke-dashoffset:40; animation:draw .4s .35s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset:0; } }
+
+/* Thông báo nhanh */
+#toast { position:fixed; left:50%; bottom:24px; z-index:60; transform:translateX(-50%); pointer-events:none; }
+.toast { display:flex; align-items:center; gap:14px; padding:12px 18px; border-radius:12px; background:#111; color:#fff; font-size:14px; box-shadow:var(--sh2); pointer-events:auto; animation:rise .3s var(--ease); transition:opacity .2s, transform .2s; }
+.toast.out { opacity:0; transform:translateY(8px); }
+.toast button { padding:6px; border:0; background:none; color:#ff8a9d; font-weight:700; cursor:pointer; }
+
+/* Banner khi chưa có ảnh: nền đen, vệt đỏ chéo và chữ PUMA mờ phía sau */
+.banner.single:not(:has(.banner-img)) { background:linear-gradient(115deg, #0b0b0b 80%, var(--red) 80.2%, var(--red) 86%, #0b0b0b 86.2%); }
+.banner.single:not(:has(.banner-img))::before { content:"PUMA"; position:absolute; left:-2vw; bottom:-5vw; font:900 italic 30vw/1 var(--font-display); letter-spacing:-.02em; color:#ffffff0f; pointer-events:none; }
+
+/* Điện thoại */
+.tabbar { padding-bottom:env(safe-area-inset-bottom); background:#ffffffeb; border-top:0; box-shadow:0 -1px 0 var(--line); backdrop-filter:blur(14px); }
+.tabbar button { min-height:52px; transition:color .2s, transform .12s var(--ease); }
+.tabbar button:active { transform:scale(.92); }
+@media (max-width:820px) {
+  .filters { border-radius:20px 20px 0 0; padding-bottom:calc(24px + env(safe-area-inset-bottom)); transition:transform .38s var(--ease); }
+  .filters::before { content:""; display:block; width:40px; height:4px; margin:-6px auto 12px; border-radius:2px; background:var(--line); }
+  #toast { bottom:calc(72px + env(safe-area-inset-bottom)); }
+}
+.insight-btn { border-radius:22px; transition:transform .15s var(--ease); }
+.insight-btn:active { transform:scale(.95); }
+
+@media (prefers-reduced-motion:reduce) {
+  *, ::before, ::after { animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; }
+}
+
+/* =====================================================================
+   v7.1 · Chữ tiếng Việt và hiệu ứng bấm
+   ===================================================================== */
+/* Chữ hoa có dấu chồng (Ể, Ộ, Ữ...) cần dòng cao hơn để không bị cắt hoặc dính vào dòng trên */
+h2 { line-height:1.3; }
+h4 { line-height:1.45; }
+nav a, .tag, .status, .quick .chip, .banner-copy span { line-height:1.5; }
+.promo { line-height:1.6; }
+.logo, .price { line-height:1.3; }
+.btn, .card .name { line-height:1.4; }
+.banner-copy b { line-height:1.25; padding:.12em 0 .14em; }
+
+/* Gợn sóng khi bấm */
+.btn, .icon-btn, .chip, .tabbar button, .applied button { position:relative; overflow:hidden; }
+.rip { position:absolute; border-radius:50%; background:currentColor; opacity:.28; transform:scale(0); pointer-events:none; animation:rip .6s ease-out forwards; }
+@keyframes rip { to { transform:scale(1); opacity:0; } }
+
+/* Đặt hàng xong */
+.cf { position:fixed; z-index:80; border-radius:2px; pointer-events:none; }
+#bag.done { align-items:center; justify-content:center; text-align:center; }
+#bag.done .row { justify-content:center; width:100%; }
+.ok-mark { animation:badge .6s var(--ease); }
+@keyframes badge { from { transform:scale(.4); opacity:0; } }
+.ok-mark ~ * { animation:rise .5s var(--ease) backwards; animation-delay:.45s; }
+.ok-mark ~ h2 { animation-delay:.3s; }
+
+/* =====================================================================
+   v8 · Cửa hàng như trang thật: ảnh chụp, hero có ảnh, thẻ sản phẩm thương mại, chân trang đầy đủ
+   ===================================================================== */
+:root { --paper:#f4f4f2; --line:#e4e4e0; --mute:#5c5c5c; --r:12px; --gut:max(20px, calc((100vw - 1376px) / 2)); }
+body { font-size:16px; line-height:1.55; }
+/* Sản phẩm chưa có ảnh: chữ PUMA đen trên nền trắng */
+.ph, .ph-art { display:grid; place-items:center; width:100%; height:100%; box-sizing:border-box; overflow:hidden; background:#fff; color:#111; user-select:none; }
+.ph-art b, .ph { font:900 italic clamp(32px, 7vw, 64px)/1 var(--font-display); letter-spacing:.02em; color:#111; }
+.image:has(> .ph-art), .image:has(> .ph) { background:#fff; }
+.card .ph-art, #gallery-main .ph-art { min-height:160px; }
+.line .ph-art b, .rel .ph-art b { font-size:22px; }
+#suggest .thumb .ph-art { aspect-ratio:1; }
+#suggest .thumb .ph-art b { font-size:13px; }
+
+/* Đầu trang */
+.promo { background:var(--ink); color:#fff; border:0; padding:10px 16px; font-size:14px; }
+header { background:#fffffff2; }
+.top { padding-inline:var(--gut); }
+.logo { position:relative; padding-right:18px; font-size:40px; font-weight:900; }
+.logo::after { content:""; position:absolute; right:2px; top:16%; bottom:16%; width:5px; background:var(--red); transform:skewX(-18deg); }
+header #nav { gap:28px; font-size:17px; }
+header #nav a::after { height:3px; background:var(--red); }
+.search input { padding:12px 20px; border-color:transparent; background:var(--paper); }
+.search input:focus { background:#fff; }
+.icon-btn { font-weight:600; }
+main { max-width:none; padding:24px var(--gut) 72px; }
+
+/* Hero có ảnh chụp: một khoảnh khắc chuyển động khi vào trang */
+.hero8 { display:grid; grid-template-columns:5fr 7fr; min-height:min(640px, 80vh); margin:-24px calc(var(--gut) * -1) 0; background:var(--ink); color:#fff; overflow:hidden; }
+.hero8 .copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:24px; padding:clamp(32px, 5vw, 80px) clamp(24px, 4vw, 72px) clamp(32px, 5vw, 80px) var(--gut); }
+.hero8 h1 { margin:0; padding:.06em 0; font:900 italic clamp(48px, 6.4vw, 104px)/1.1 var(--font-display); text-transform:uppercase; text-wrap:balance; }
+.hero8 p { max-width:32ch; margin:0; color:#d2d2d2; font-size:18px; }
+.hero8 .btn { width:auto; padding:16px 40px; border-radius:0; background:#fff; color:#000; font-size:18px; }
+.hero8 .btn:hover:not(:disabled) { background:var(--red); color:#fff; }
+.hero8 .copy > * { animation:bannerIn .7s var(--ease) both; }
+.hero8 .copy > p { animation-delay:.1s; } .hero8 .copy > .btn { animation-delay:.2s; }
+.hero8 .shots { display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:1fr 1fr; background:var(--paper); clip-path:polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+.hero8 .shots img { width:100%; height:100%; padding:8%; object-fit:contain; mix-blend-mode:multiply; animation:shotIn .9s .15s var(--ease) both; }
+.hero8 .shots img:first-child { grid-row:1 / 3; padding:14% 8% 14% 22%; }
+.hero8 .shots img:nth-child(3) { animation-delay:.3s; }
+@keyframes shotIn { from { opacity:0; transform:translateX(28px); } }
+.facts { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin:0 calc(var(--gut) * -1) 32px; padding:22px var(--gut); background:var(--paper); }
+.facts b { display:block; font:700 19px/1.3 var(--font-display); letter-spacing:.4px; text-transform:uppercase; }
+.facts span { color:var(--mute); font-size:15px; }
+
+/* Lọc theo môn thể thao: có ảnh thật */
+.quick { gap:12px; padding:0 0 28px; }
+.quick .chip { display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 22px 8px 8px; border-radius:999px; background:var(--paper); font-size:17px; }
+.quick .chip:not(:has(img)) { padding-left:22px; }
+.quick .chip img { width:40px; height:40px; border-radius:50%; background:#fff; object-fit:contain; mix-blend-mode:multiply; }
+
+/* Bố cục, bộ lọc, thẻ sản phẩm */
+.filters h4 { margin:22px 0 8px; padding-top:18px; border-top:1px solid var(--line); font-size:15px; }
+.filters h4:first-child { margin-top:0; padding-top:0; border:0; }
+.toolbar h2 { font-size:36px; }
+.grid { grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:40px 20px; }
+.card .image, .image:has(> img) { border-radius:var(--r); background:var(--paper); }
+.image img { padding:9%; transition:opacity .4s, transform .5s var(--ease); }
+.card:hover .image img { transform:scale(1.06); }
+.card .name { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.8em; margin-top:12px; font-size:15px; font-weight:600; }
+.card .meta { margin:2px 0 6px; }
+.tag { top:12px; left:12px; padding:3px 9px; border-radius:2px; }
+.tag.new.stack { top:42px; }
+.heart { top:10px; right:10px; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#fff; box-shadow:var(--sh1); font-size:18px; }
+.price { font-size:20px; }
+.price .off { font-weight:700; }
+
+/* Chân trang đầy đủ */
+footer { margin-top:24px; padding:56px var(--gut) 32px; background:var(--ink); color:#b9b9b9; font-size:14px; text-align:left; border:0; }
+footer .cols { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; }
+footer .brand { margin-bottom:12px; font:900 italic 42px/1 var(--font-display); color:#fff; }
+footer p { max-width:36ch; margin:0; }
+footer h5 { margin:0 0 12px; font:700 16px var(--font-display); letter-spacing:.6px; text-transform:uppercase; color:#fff; }
+footer a, footer span { display:block; padding:4px 0; color:inherit; text-decoration:none; }
+footer a { cursor:pointer; } footer a:hover { color:#fff; }
+footer .legal { margin-top:40px; padding-top:20px; border-top:1px solid #2c2c2c; font-size:13px; }
+
+@media (min-width:821px) { .layout { grid-template-columns:240px 1fr; gap:48px; } }
+@media (max-width:820px) {
+  main { padding:16px var(--gut) 96px; }
+  .hero8 { grid-template-columns:1fr; min-height:0; margin-top:-16px; }
+  .hero8 .copy { padding:40px var(--gut) 32px; }
+  .hero8 .shots { min-height:300px; clip-path:none; }
+  .facts { grid-template-columns:1fr; gap:14px; }
+  footer { padding-bottom:96px; }
+  footer .cols { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:520px) {
+  .grid { grid-template-columns:repeat(2, 1fr); gap:28px 12px; }
+  .card .name { font-size:14px; } .price { font-size:17px; }
+}
+@media (hover:none) { .card:hover .image img { transform:none; } }
+
+/* =====================================================================
+   v9 · Sống động: hiện dần khi cuộn, nghiêng 3D, parallax hero, dải môn thể thao, zoom ảnh chi tiết
+   ===================================================================== */
+#progress { position:fixed; top:0; left:0; right:0; z-index:70; height:3px; background:var(--red); transform:scaleX(var(--p, 0)); transform-origin:left; pointer-events:none; }
+header .logo { transform-origin:left center; transition:transform .3s var(--ease); }
+header.scrolled .logo { transform:scale(.84); }
+
+/* Chỉ bật khi trình duyệt hỗ trợ và người dùng không yêu cầu giảm chuyển động */
+.js-reveal main .card:not(.in), .js-reveal main [data-reveal]:not(.in) { opacity:0; }
+.js-reveal main .card { animation:none; }
+.js-reveal main .card.in, .js-reveal main [data-reveal].in { animation:revealUp .7s var(--ease) var(--d, 0ms) backwards; }
+@keyframes revealUp { from { opacity:0; transform:translateY(28px); } }
+
+.image img { transform:scale(1.08); }
+.image img.ld { opacity:1; transform:none; }
+
+.hero8 .shots img { translate:calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -10px); transition:translate .35s var(--ease); }
+.hero8 .shots img:nth-child(2) { translate:calc(var(--mx, 0) * -26px) calc(var(--my, 0) * -16px); }
+.hero8 .shots img:nth-child(3) { translate:calc(var(--mx, 0) * -38px) calc(var(--my, 0) * -22px); }
+
+.marquee { overflow:hidden; margin:0 calc(var(--gut) * -1); padding:14px 0; background:#fff; border-bottom:1px solid var(--line); }
+.marquee .track { display:flex; width:max-content; animation:marq 40s linear infinite; }
+.marquee:hover .track { animation-play-state:paused; }
+.marquee span { flex:none; padding:0 28px; font:900 italic 34px/1.3 var(--font-display); text-transform:uppercase; letter-spacing:.02em; }
+.marquee i { flex:none; align-self:center; width:6px; height:28px; background:var(--red); transform:skewX(-18deg); }
+@keyframes marq { to { transform:translateX(-50%); } }
+
+.quick .chip img { transition:transform .3s var(--ease); }
+.quick .chip:hover img { transform:rotate(-10deg) scale(1.12); }
+
+@media (hover:hover) and (pointer:fine) {
+  .card .image { transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:transform .25s var(--ease), box-shadow .3s var(--ease); }
+  .card:hover .image { box-shadow:var(--sh2); }
+  .card .image::after { content:"Xem nhanh"; position:absolute; left:12px; right:12px; bottom:12px; padding:11px; background:var(--ink); color:#fff; text-align:center; font:700 15px/1.2 var(--font-display); letter-spacing:.8px; text-transform:uppercase; transform:translateY(140%); transition:transform .3s var(--ease); pointer-events:none; }
+  .card:hover .image::after, .card:focus-visible .image::after { transform:none; }
+  #gallery-main { cursor:zoom-in; }
+  #gallery-main:hover img { transform:scale(1.9); transform-origin:var(--zx, 50%) var(--zy, 50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee .track { animation:none; }
+  .hero8 .shots img, .hero8 .shots img:nth-child(n) { translate:none; }
+  .image img, .image img.ld { transform:none; }
+  header.scrolled .logo { transform:none; }
+}
+/* v10 · Tài khoản, thanh toán, đánh giá */
+.modal.auth { grid-template-columns:1fr; max-width:420px; gap:12px; align-content:start; }
+.auth h2 { margin:0; }
+.auth .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); }
+.auth .tabs button { flex:1; padding:10px; border:0; border-bottom:3px solid transparent; background:none; font-weight:600; color:var(--mute); cursor:pointer; }
+.auth .tabs button[aria-selected=true] { color:var(--ink); border-color:var(--red); }
+.auth form { display:grid; gap:12px; }
+.auth label { display:grid; gap:4px; font-size:14px; font-weight:600; }
+.auth input { padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-weight:400; }
+.auth .err { min-height:20px; font-size:14px; color:var(--red); }
+.pay { display:grid; gap:8px; margin:10px 0 0; padding:0; border:0; }
+.pay legend { padding:0; font-weight:600; }
+.pay label { display:flex; align-items:center; gap:8px; cursor:pointer; }
+.rv-list { display:grid; gap:12px; margin:10px 0; }
+.rv { padding-bottom:10px; border-bottom:1px solid var(--line); }
+.rv-form { display:grid; gap:8px; margin-top:10px; }
+.rv-form textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; }
 </style>
 </head>
 <body>
-<div class="promo">MIỄN PHÍ GIAO HÀNG TỪ 1.500.000₫ · MÃ <b>PUMA10</b> GIẢM 10% · NHẬN HÀNG TẠI CỬA HÀNG MIỄN PHÍ</div>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<div class="promo">
+  Miễn phí vận chuyển cho đơn hàng từ 1.500.000₫ · Nhập mã PUMA10 để được giảm 10%
+  · Nhận hàng tại cửa hàng không phát sinh phí
+</div>
+
 <header>
   <div class="top">
-    <div class="logo" onclick="go('')">PUMA</div>
+    <div class="logo" role="button" tabindex="0" aria-label="PUMA, về trang chủ" data-act="home">PUMA</div>
     <nav id="nav"></nav>
-    <div class="sw"><input id="q" placeholder="Tìm sản phẩm, vd: black hoodie" autocomplete="off"><div id="sug"></div></div>
-    <button class="ic" onclick="go('wish')">♡ Yêu thích</button>
-    <button class="ic" onclick="openBag()">🛍 Giỏ <span class="badge" id="cnt">0</span></button>
+    <div class="search">
+      <input id="q" type="search" autocomplete="off" aria-label="Tìm kiếm sản phẩm" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" enterkeyhint="search"
+             placeholder="Tìm kiếm sản phẩm, ví dụ: black hoodie">
+      <div id="suggest" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
+    </div>
+    <button class="icon-btn desktop" id="account-btn" data-act="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span id="account-label">Đăng nhập</span></button>
+    <button class="icon-btn desktop" data-act="route" data-route="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.6 2.5 9.2 2.5 6.6 4.5 4.8 6.9 4.8c1.9 0 3.7 1 5.1 3 1.4-2 3.2-3 5.1-3 2.4 0 4.4 1.8 4.4 4.4 0 3.4-2.5 6.8-9.5 11.3z"/></svg>Yêu thích</button>
+    <button class="icon-btn desktop" data-act="open-bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11zM9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Giỏ hàng <span class="badge cart-count">0</span></button>
   </div>
 </header>
-<main id="main"></main>
-<footer>Dữ liệu mẫu cho đồ án DSA (không phải dữ liệu chính thức của PUMA) · <a href="/lab">DSA Lab: nội bộ search / trie / oracle</a></footer>
 
-<div class="ov" id="pov" onclick="if(event.target===this)closeP()"><div class="modal" id="pm"></div></div>
-<div class="ov" id="bov" onclick="if(event.target===this)closeBag()"><div class="drawer" id="bag"></div></div>
+<main id="main" tabindex="-1"></main>
+
+<footer>
+  <div class="cols">
+    <div><div class="brand">PUMA</div><p>Cửa hàng minh hoạ cho đồ án Cấu trúc dữ liệu và Giải thuật: tìm kiếm gợi ý, giỏ hàng có hoàn tác, đặt hàng và nhận tại cửa hàng.</p></div>
+    <div><h5>Mua sắm</h5><a role="button" tabindex="0" data-act="home">Tất cả sản phẩm</a><a role="button" tabindex="0" data-act="route" data-route="wish">Yêu thích</a><a role="button" tabindex="0" data-act="open-bag">Giỏ hàng</a></div>
+    <div><h5>Ưu đãi</h5><span>Miễn phí vận chuyển từ 1.500.000₫</span><span>Mã PUMA10 giảm 10%</span><span>Nhận tại cửa hàng, không phí</span></div>
+    <div><h5>Dự án</h5><a href="/lab">Trang kỹ thuật DSA Lab</a></div>
+  </div>
+  <div class="legal">Dữ liệu minh hoạ phục vụ đồ án Cấu trúc dữ liệu và Giải thuật, không phải dữ liệu chính thức của PUMA. Ảnh sản phẩm thuộc về PUMA.</div>
+</footer>
+
+<nav class="tabbar" aria-label="Điều hướng nhanh">
+  <button data-act="home">Trang chủ</button>
+  <button data-act="toggle-filters">Bộ lọc</button>
+  <button data-act="route" data-route="wish">Yêu thích</button>
+  <button data-act="open-bag">Giỏ hàng <span class="badge cart-count">0</span></button>
+  <button data-act="account">Tài khoản</button>
+</nav>
+
+<button class="insight-btn" data-act="toggle-insight" aria-controls="insight">⚙ Engine Insight</button>
+<aside id="insight" aria-live="polite"></aside>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="overlay" id="product-overlay">
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm"></div>
+</div>
+<div class="overlay" id="bag-overlay"><aside class="drawer" id="bag"></aside></div>
+<div class="overlay" id="auth-overlay"><div class="modal auth" id="auth-modal" role="dialog" aria-modal="true" aria-label="Tài khoản"></div></div>
 
 <script>
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const U=localStorage.puma_u||(localStorage.puma_u='u'+Math.random().toString(36).slice(2,10));
-const vnd=n=>Number(n).toLocaleString('vi-VN')+'₫';
-const api=async(p,o={})=>(await fetch('/api/shop/'+p+(p.includes('?')?'&':'?')+'u='+U,o)).json();
-const COL={Black:'#151515',White:'#f2f2f2',Red:'#e4002b',Blue:'#1e5bd8',Navy:'#14264f',Grey:'#8a8d91',Green:'#1f8a4c',Pink:'#ec6fa4',Yellow:'#f2c200',Orange:'#ee7a1a'};
-function art(p){const c=COL[p.colors[0]]||'#888',d=COL[p.colors[1]||p.colors[0]]||'#888',t=p.name.toLowerCase();
- if(p.category==='Shoes')return`<svg viewBox="0 0 200 120"><path d="M10 88Q8 62 38 56L68 50Q84 24 110 38L136 60Q186 64 192 90L192 100L10 100Z" fill="${c}"/><path d="M10 92H192V102Q100 110 10 102Z" fill="${d}"/><path d="M70 50L96 70M84 42L108 62" stroke="#fff8" stroke-width="3"/><path d="M40 70Q60 74 80 66" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
- if(p.category==='Clothing')return`<svg viewBox="0 0 200 130"><path d="M62 18L88 8Q100 26 112 8L138 18L184 52L162 74L144 60V118H56V60L38 74L16 52Z" fill="${c}"/><path d="M88 8Q100 26 112 8" stroke="${d}" stroke-width="5" fill="none"/><path d="M80 52Q100 40 120 52" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
- return`<svg viewBox="0 0 200 130"><path d="M70 40Q70 10 100 10Q130 10 130 40" stroke="${d}" stroke-width="7" fill="none"/><rect x="48" y="36" width="104" height="84" rx="14" fill="${c}"/><rect x="62" y="66" width="76" height="22" rx="6" fill="${d}"/></svg>`}
-const price=p=>`<div class="pr">${vnd(p.sale)}${p.discount?`<s>${vnd(p.price)}</s><span class="d">-${p.discount}%</span>`:''}</div>`;
-const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+'use strict';
 
-// ---------- state / routing ----------
-const F={q:'',category:'',gender:'',sport:'',min:0,max:'',sort:'relevance',sale:0,page:1};
-let wish=new Set(), route='';
-function go(r,patch){route=r;if(r===''&&patch){Object.assign(F,{q:'',category:'',gender:'',sport:'',min:0,max:'',sale:0,sort:'relevance',page:1},patch);$('#q').value=F.q}location.hash='#/'+r;render()}
-const NAV=[['New',{sort:'newest'}],['Nam',{gender:'Men'}],['Nữ',{gender:'Women'}],['Trẻ em',{gender:'Kids'}],['Thể thao',{category:'Shoes',sport:'Running'}],['Cửa hàng',null,'stores'],['Đơn hàng',null,'orders'],['Sale',{sale:1},'','sale']];
-function nav(){$('#nav').innerHTML=NAV.map((n,i)=>`<a class="${n[3]||''}" onclick='navTo(${i})'>${n[0]}</a>`).join('')}
-function navTo(i){const n=NAV[i];n[1]?go('',n[1]):go(n[2])}
-function render(){({'':shop,stores:storesView,orders:ordersView,wish:wishView}[route]||shop)()}
+/* =====================================================================
+   1. NỘI DUNG HIỂN THỊ (toàn bộ câu chữ tập trung tại đây để dễ rà soát)
+   ===================================================================== */
+const TEXT = {
+  allOption: 'Tất cả',
+  nav: ['Mới về', 'Nam', 'Nữ', 'Thể thao', 'Cửa hàng', 'Đơn hàng', 'Khuyến mãi'],
+  filter: {
+    category: 'Danh mục', sport: 'Môn thể thao', gender: 'Giới tính', price: 'Khoảng giá (₫)',
+    promo: 'Khuyến mãi', onSale: 'Chỉ hiển thị sản phẩm giảm giá', reset: 'Đặt lại bộ lọc',
+    from: 'Từ', to: 'Đến',
+  },
+  sort: {
+    relevance: 'Phù hợp nhất', newest: 'Mới nhất', price_asc: 'Giá: thấp đến cao',
+    price_desc: 'Giá: cao đến thấp', rating: 'Đánh giá cao nhất',
+  },
+  list: {
+    title: 'Sản phẩm', searchTitle: 'Kết quả tìm kiếm cho',
+    modeSearch: 'chỉ mục đảo ngược và cây Trie', modeBrowse: 'cây AVL theo giá',
+    empty: 'Không tìm thấy sản phẩm phù hợp với tiêu chí đã chọn.',
+    page: 'Trang', newTag: 'Mới', reviews: 'đánh giá', colors: 'màu',
+  },
+  suggest: { terms: 'Từ khoá gợi ý', products: 'Sản phẩm phù hợp', none: 'Không có gợi ý phù hợp' },
+  detail: {
+    related: 'Sản phẩm tương tự', color: 'Màu sắc', size: 'Chọn kích cỡ', sizeShoes: 'Chọn kích cỡ (EU)',
+    add: 'Thêm vào giỏ hàng', chooseSize: 'Vui lòng chọn kích cỡ.',
+    added: 'Đã thêm sản phẩm vào giỏ hàng.',
+    stockTitle: 'Tình trạng tại cửa hàng',
+    stockHint: 'Chọn kích cỡ để xem tình trạng tồn kho tại các cửa hàng.',
+    inStock: 'Còn hàng', outOfStock: 'Hết hàng', onlyLeft: n => `Còn ${n} sản phẩm`,
+  },
+  bag: {
+    title: 'Giỏ hàng', empty: 'Giỏ hàng hiện đang trống.', size: 'Kích cỡ', remove: 'Xoá',
+    undo: 'Hoàn tác', undone: 'Đã hoàn tác thao tác gần nhất.',
+    freeShip: 'Đơn hàng của quý khách được miễn phí vận chuyển.',
+    needMore: v => `Mua thêm ${v} để được miễn phí vận chuyển.`,
+    promoPlaceholder: 'Nhập mã khuyến mãi', apply: 'Áp dụng', applied: 'Đã áp dụng mã khuyến mãi.',
+    subtotal: 'Tạm tính', discount: 'Khuyến mãi', shipping: 'Phí vận chuyển',
+    free: 'Miễn phí', total: 'Tổng cộng',
+    receive: 'Hình thức nhận hàng', delivery: 'Giao hàng tận nơi', pickupAt: 'Nhận tại cửa hàng',
+    name: 'Họ và tên', phone: 'Số điện thoại', address: 'Địa chỉ giao hàng', place: 'Đặt hàng',
+    doneTitle: 'Đặt hàng thành công',
+    doneBody: id => `Đơn hàng ${id} đã được ghi nhận và đang chờ xử lý.`,
+    viewOrders: 'Xem đơn hàng', continueShopping: 'Tiếp tục mua sắm',
+  },
+  stores: {
+    title: 'Hệ thống cửa hàng', search: 'Tìm theo tên cửa hàng, khu vực hoặc dịch vụ',
+    locate: 'Sử dụng vị trí hiện tại', locateFail: 'Không thể xác định vị trí của quý khách.',
+    sortedFrom: place => `Sắp xếp theo khoảng cách từ: ${place}`,
+    defaultPlace: 'Quận 1, TP. Hồ Chí Minh (mặc định)', currentPlace: 'vị trí hiện tại',
+    empty: 'Không có cửa hàng phù hợp với từ khoá đã nhập.',
+  },
+  orders: {
+    title: 'Đơn hàng của tôi', empty: 'Quý khách chưa có đơn hàng nào.', cancel: 'Huỷ đơn hàng',
+    total: 'Tổng cộng', adminTitle: 'Quản trị đơn hàng (minh hoạ)', process: 'Xử lý đơn kế tiếp',
+    queue: n => `Số đơn đang chờ trong hàng đợi FIFO: ${n}. Đơn đã huỷ sẽ được bỏ qua khi xử lý.`,
+  },
+  wish: {
+    title: 'Danh sách yêu thích', empty: 'Danh sách yêu thích hiện đang trống.',
+    recent: 'Sản phẩm đã xem gần đây',
+  },
+};
+/* Bổ sung nội dung cho giao diện di động, hướng dẫn kích cỡ và Engine Insight */
+Object.assign(TEXT.filter, { show: 'Xem kết quả', open: 'Bộ lọc', onSaleShort: 'Đang giảm giá',
+  onlyNew: 'Chỉ hàng mới về', onlyNewShort: 'Hàng mới về' });
+TEXT.list.newTitle = 'Hàng mới về';
+TEXT.hero = { kicker: 'Bộ sưu tập mới', title: 'Sẵn sàng cho mọi chuyển động', cta: 'MUA NGAY' };
+TEXT.guide = {
+  title: 'Bảng quy đổi kích cỡ', size: 'Kích cỡ', foot: 'Chiều dài bàn chân (ước tính)', chest: 'Vòng ngực',
+  note: 'Số đo mang tính tham khảo, vui lòng đối chiếu với bảng kích cỡ chính thức của nhà sản xuất.',
+};
+TEXT.insight = {
+  title: 'Cơ chế vận hành', last: 'Truy vấn gần nhất', structure: 'Cấu trúc sử dụng', time: 'Thời gian xử lý',
+  results: 'Số kết quả', search: 'Chỉ mục đảo ngược + Trie', browse: 'Cây AVL (khoảng giá)',
+  avl: 'Cây AVL theo giá', nodes: 'Số nút', height: 'Chiều cao', ideal: 'Chiều cao lý thuyết (log₂ n)',
+  avlCx: 'Lọc khoảng giá: O(log n + m)', index: 'Chỉ mục tìm kiếm', docs: 'Tài liệu', terms: 'Từ vựng',
+  trie: 'Nút Trie', postings: 'Mục posting', trieCx: 'Gợi ý theo tiền tố: duyệt cây con của Trie',
+  queue: 'Hàng đợi đơn hàng (FIFO)', pending: 'Đơn đang chờ', queueCx: 'Thêm và lấy đơn: O(1)',
+  stack: 'Ngăn xếp hoàn tác giỏ hàng', depth: 'Thao tác có thể hoàn tác', stackCx: 'Hoàn tác: O(1)',
+};
+const CLOTHING_CHEST = { XS: '82–88', S: '88–94', M: '94–102', L: '102–110', XL: '110–118', XXL: '118–126' };
 
-// ---------- shop listing ----------
-async function shop(){
- $('#main').innerHTML=`<div class="layout"><aside class="fl">
-  <h4>Danh mục</h4>${['','Shoes','Clothing','Accessories'].map(c=>`<label><input type="radio" name="cat" ${F.category===c?'checked':''} onchange="F.category='${c}';F.page=1;list()"> ${{'':'Tất cả',Shoes:'Giày',Clothing:'Quần áo',Accessories:'Phụ kiện'}[c]}</label>`).join('')}
-  <h4>Môn thể thao</h4><select id="sport" onchange="F.sport=this.value;F.page=1;list()" style="width:100%;padding:7px"><option value="">Tất cả</option>${['Lifestyle','Running','Football','Training','Golf','Basketball','Motorsport'].map(s=>`<option ${F.sport===s?'selected':''}>${s}</option>`).join('')}</select>
-  <h4>Giới tính</h4>${['','Men','Women','Kids'].map(g=>`<label><input type="radio" name="g" ${F.gender===g?'checked':''} onchange="F.gender='${g}';F.page=1;list()"> ${{'':'Tất cả',Men:'Nam',Women:'Nữ',Kids:'Trẻ em'}[g]}</label>`).join('')}
-  <h4>Khoảng giá (₫)</h4><div class="row"><input type="number" id="mn" placeholder="từ" value="${F.min||''}" style="width:90px"><input type="number" id="mx" placeholder="đến" value="${F.max}" style="width:90px"></div>
-  <div class="row" style="margin-top:6px">${[[0,1e6],[1e6,2e6],[2e6,3e6],[3e6,'']].map(r=>`<button class="chip" style="border:0;cursor:pointer" onclick="F.min=${r[0]};F.max='${r[1]}';F.page=1;shop()">${r[1]?`${r[0]/1e6}–${r[1]/1e6}tr`:`>${r[0]/1e6}tr`}</button>`).join('')}</div>
-  <h4>Khác</h4><label><input type="checkbox" ${F.sale?'checked':''} onchange="F.sale=this.checked?1:0;F.page=1;list()"> Đang giảm giá</label>
-  <button class="btn ghost sm" style="margin-top:12px" onclick="go('',{})">Xoá bộ lọc</button>
- </aside><section><div class="bar"><div><h2 id="ttl" style="margin:0"></h2><div class="mute" id="info"></div></div>
-  <select id="sort" onchange="F.sort=this.value;F.page=1;list()">${[['relevance','Phù hợp nhất'],['newest','Mới nhất'],['price_asc','Giá tăng dần'],['price_desc','Giá giảm dần'],['rating','Đánh giá cao']].map(s=>`<option value="${s[0]}" ${F.sort===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
-  <div class="grid" id="grid"></div><div class="row" id="pager" style="justify-content:center;margin:24px 0"></div></section></div>`;
- ['#mn','#mx'].forEach(s=>$(s).onchange=()=>{F.min=+$('#mn').value||0;F.max=$('#mx').value;F.page=1;list()});
- list()}
-async function list(){
- const qs=new URLSearchParams({q:F.q,category:F.category,gender:F.gender,sport:F.sport,min:F.min||0,sort:F.sort,sale:F.sale,page:F.page,size:24});if(F.max)qs.set('max',F.max);
- const j=await api('products?'+qs);const w=await api('wishlist');wish=new Set(w.items.map(p=>p.sku));
- $('#ttl').textContent=F.q?`Kết quả cho “${F.q}”`:'Sản phẩm';
- $('#info').textContent=`${j.total.toLocaleString()} sản phẩm · ${j.mode==='search'?'inverted index + trie':'cây AVL theo giá'} · ${j.tookMs} ms`;
- $('#grid').innerHTML=j.items.map(cardH).join('')||'<p class="mute">Không tìm thấy sản phẩm phù hợp.</p>';
- const pages=Math.ceil(j.total/24);$('#pager').innerHTML=pages>1?`<button class="btn ghost sm" ${F.page<2?'disabled':''} onclick="F.page--;list();scrollTo(0,0)">‹</button><span>Trang ${F.page}/${pages}</span><button class="btn ghost sm" ${F.page>=pages?'disabled':''} onclick="F.page++;list();scrollTo(0,0)">›</button>`:''}
-function cardH(p){return`<div class="card" onclick="openP('${p.sku}')"><div class="img">${art(p)}${p.discount?`<span class="tag">-${p.discount}%</span>`:p.isNew?'<span class="tag new">MỚI</span>':''}<button class="heart" onclick="event.stopPropagation();toggleWish('${p.sku}',this)">${wish.has(p.sku)?'♥':'♡'}</button></div>
- <div class="n">${esc(p.name)}</div><div class="m">${p.category==='Shoes'?'Giày':p.category==='Clothing'?'Quần áo':'Phụ kiện'} · ${p.colors.length} màu · <span style="color:#f2a900">${stars(p.rating)}</span> ${p.rating}</div>${price(p)}</div>`}
-async function toggleWish(sku,btn){const j=await api('wish?sku='+sku);btn.textContent=j.wished?'♥':'♡';wish[j.wished?'add':'delete'](sku)}
+const LABEL = {
+  category: { Shoes: 'Giày', Clothing: 'Trang phục', Accessories: 'Phụ kiện' },
+  gender: { Men: 'Nam', Women: 'Nữ', Unisex: 'Unisex' },
+  status: { PLACED: 'Chờ xác nhận', CONFIRMED: 'Đã xác nhận', CANCELLED: 'Đã huỷ' },
+  service: {
+    'Click & Collect': 'Nhận hàng tại cửa hàng', 'Free returns': 'Đổi trả miễn phí',
+    'Size exchange': 'Đổi kích cỡ', 'Outlet prices': 'Giá outlet',
+  },
+};
+const SPORTS = ['Lifestyle', 'Running', 'Football', 'Training', 'Golf', 'Basketball', 'Motorsport'];
+const PRICE_PRESETS = [[0, 1e6], [1e6, 2e6], [2e6, 3e6], [3e6, '']];
+const COLORS = {
+  Black: '#151515', White: '#f2f2f2', Red: '#e4002b', Blue: '#1e5bd8', Navy: '#14264f',
+  Grey: '#8a8d91', Green: '#1f8a4c', Pink: '#ec6fa4', Yellow: '#f2c200', Orange: '#ee7a1a',
+};
+const NAV_ITEMS = [   // [bộ lọc áp dụng, tuyến trang, lớp CSS]
+  [{ isNew: 1, sort: 'newest' }, '', ''], [{ gender: 'Men' }, '', ''], [{ gender: 'Women' }, '', ''],
+  [{ category: 'Shoes', sport: 'Running' }, '', ''],
+  [null, 'stores', ''], [null, 'orders', ''], [{ sale: 1 }, '', 'sale'],
+];
 
-// ---------- search box with live suggestions ----------
-let sT;
-$('#q').oninput=e=>{clearTimeout(sT);sT=setTimeout(async()=>{const v=e.target.value;if(!v.trim()){$('#sug').style.display='none';return}
- const j=await api('suggest?q='+encodeURIComponent(v));const pre=v.replace(/\S*$/,'');
- $('#sug').innerHTML=(j.terms.length?'<div class="h">Gợi ý</div>'+j.terms.map(t=>`<div onclick="doSearch('${esc(pre+t)} ')">🔍 ${esc(pre)}<b>${esc(t)}</b></div>`).join(''):'')
-  +(j.products.length?`<div class="h">Sản phẩm (${j.total})</div>`+j.products.map(p=>`<div onclick="openP('${p.sku}');$('#sug').style.display='none'"><span style="width:42px">${art(p)}</span><span>${esc(p.name)}<br><small>${vnd(p.sale)}</small></span></div>`).join(''):'')||'<div class="h">Không có gợi ý</div>';
- $('#sug').style.display='block'},120)};
-$('#q').onkeydown=e=>{if(e.key==='Enter')doSearch($('#q').value)};
-document.addEventListener('click',e=>{if(!e.target.closest('.sw'))$('#sug').style.display='none'});
-function doSearch(v){$('#q').value=v;$('#sug').style.display='none';go('',{q:v})}
+/* =====================================================================
+   2. TIỆN ÍCH
+   ===================================================================== */
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const vnd = n => Number(n).toLocaleString('vi-VN') + '₫';
+const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
 
-// ---------- product modal ----------
-let cur,curSize='';
-async function openP(sku){const j=await api('product?sku='+sku);if(!j.ok)return;cur=j.product;curSize='';
- const rv=JSON.parse(localStorage.puma_rv||'[]').filter(x=>x!==sku);rv.unshift(sku);localStorage.puma_rv=JSON.stringify(rv.slice(0,8));
- const p=cur;$('#pm').innerHTML=`<button class="x" onclick="closeP()">×</button><div><div class="img" style="aspect-ratio:1">${art(p)}</div>
-  ${j.related.length?`<h4>Có thể bạn cũng thích <small class="mute">(AVL: cùng loại, giá ±25%)</small></h4><div class="row">${j.related.map(r=>`<div style="width:22%;cursor:pointer" onclick="openP('${r.sku}')"><div class="img">${art(r)}</div><small>${vnd(r.sale)}</small></div>`).join('')}</div>`:''}</div>
-  <div><div class="mute">${esc(p.gender)} · ${esc(p.sport)} · ${p.sku}</div><h2>${esc(p.name)}</h2>${price(p)}<div class="mute"><span style="color:#f2a900">${stars(p.rating)}</span> ${p.rating} (${p.reviews} đánh giá)</div>
-  <p>${esc(p.description)}</p><div>Màu: ${p.colors.map(c=>`<span class="sw2" style="background:${COL[c]}" title="${c}"></span>${c}`).join(' ')}</div>
-  <h4>Chọn size ${p.category==='Shoes'?'(EU)':''}</h4><div class="sizes">${p.sizes.map(s=>`<div class="sz ${j.onlineStock[s]?'':'out'}" data-s="${s}" onclick="pickSize('${s}')">${s}</div>`).join('')}</div>
-  <button class="btn red" onclick="addBag()">THÊM VÀO GIỎ</button><div class="msg" id="pmsg"></div>
-  <h4>Còn hàng tại cửa hàng</h4><div id="stk" class="mute">Chọn size để xem tồn kho tại cửa hàng gần bạn.</div></div>`;
- $('#pov').classList.add('on')}
-function closeP(){$('#pov').classList.remove('on')}
-async function pickSize(s){const el=document.querySelector(`.sz[data-s="${s}"]`);if(el.classList.contains('out'))return;curSize=s;document.querySelectorAll('.sz').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
- const j=await api(`stores?sku=${cur.sku}&size=${s}`);
- $('#stk').innerHTML=j.stores.slice(0,5).map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(t.name)} <small class="mute">${t.km} km</small></span><b class="${t.stock?'ok':'err'}">${t.stock?(t.stock>3?'Còn hàng':'Còn '+t.stock):'Hết hàng'}</b></div>`).join('')}
-async function addBag(){if(!curSize){$('#pmsg').innerHTML='<span class="err">Vui lòng chọn size</span>';return}
- const j=await api(`cart/add?sku=${cur.sku}&size=${encodeURIComponent(curSize)}&qty=1`,{method:'POST'});
- $('#pmsg').innerHTML=j.ok?'<span class="ok">Đã thêm vào giỏ ✓</span>':`<span class="err">${esc(j.message)}</span>`;setCart(j);if(j.ok)setTimeout(()=>{closeP();openBag()},500)}
+/* localStorage có thể bị chặn (ví dụ trình duyệt nhúng)
+   nên mọi thao tác đều có phương án dự phòng. */
+const storage = {
+  get(key, fallback) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return v === null ? fallback : v; }
+    catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* bỏ qua */ }
+  },
+};
+const USER_ID = storage.get('puma_user', null) || 'u' + Math.random().toString(36).slice(2, 10);
+storage.set('puma_user', USER_ID);
 
-// ---------- bag drawer + checkout ----------
-let C=null,ship='WEB',storesCache=[];
-function setCart(j){if(j&&j.items){C=j;$('#cnt').textContent=j.count}}
-async function openBag(){setCart(await api('cart?pickup='+(ship!=='WEB'?1:0)));drawBag();$('#bov').classList.add('on')}
-function closeBag(){$('#bov').classList.remove('on')}
-async function bagOp(path,msg){const j=await api(path+(path.includes('?')?'&':'?')+'pickup='+(ship!=='WEB'?1:0),{method:'POST'});setCart(j);drawBag(j.ok===false?j.message:msg)}
-function drawBag(note){const c=C;const pct=Math.min(100,100*(c.subtotal-c.discount)/c.freeShipAt);
- $('#bag').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Giỏ hàng (${c.count})</h2><button class="x" style="position:static" onclick="closeBag()">×</button></div>
- ${c.items.length?`<div class="mute" style="font-size:13px">${c.subtotal-c.discount>=c.freeShipAt?'Bạn được miễn phí giao hàng 🎉':`Mua thêm ${vnd(c.freeShipAt-(c.subtotal-c.discount))} để miễn phí giao hàng`}</div><div class="prog"><i style="width:${pct}%"></i></div>`:''}
- ${c.items.map(i=>`<div class="li"><div class="img">${art(i.product)}</div><div><b>${esc(i.product.name)}</b><div class="mute">Size ${esc(i.size)}</div>${price(i.product)}
-  <div class="row" style="margin-top:6px"><div class="q"><button onclick="bagOp('cart/set?sku=${i.product.sku}&size=${encodeURIComponent(i.size)}&qty=${i.qty-1}')">−</button><span>${i.qty}</span><button onclick="bagOp('cart/set?sku=${i.product.sku}&size=${encodeURIComponent(i.size)}&qty=${i.qty+1}')">+</button></div>
-  <a href="#" class="mute" onclick="event.preventDefault();bagOp('cart/set?sku=${i.product.sku}&size=${encodeURIComponent(i.size)}&qty=0')">Xoá</a></div></div></div>`).join('')||'<p class="mute">Giỏ hàng của bạn đang trống.</p>'}
- <div class="row"><button class="btn ghost sm" ${c.undo?'':'disabled'} onclick="bagOp('cart/undo','Đã hoàn tác')">↶ Hoàn tác (${c.undo})</button></div>
- ${c.items.length?`<div class="row"><input id="promo" placeholder="Mã giảm giá (PUMA10, FREESHIP, WELCOME100)" value="${esc(c.promo)}" style="flex:1;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--bg)"><button class="btn sm" onclick="bagOp('cart/promo?code='+encodeURIComponent($('#promo').value),'Đã áp dụng mã')">Áp dụng</button></div>
- <div class="sum"><div><span>Tạm tính</span><span>${vnd(c.subtotal)}</span></div>${c.discount?`<div class="ok"><span>Giảm giá (${esc(c.promo)})</span><span>−${vnd(c.discount)}</span></div>`:''}<div><span>Vận chuyển</span><span>${c.shipping?vnd(c.shipping):'Miễn phí'}</span></div><div class="t"><span>Tổng cộng</span><span>${vnd(c.total)}</span></div></div>
- <div class="f"><b>Nhận hàng</b><select id="ful" onchange="ship=this.value;openBag()"><option value="WEB" ${ship==='WEB'?'selected':''}>Giao tận nơi</option>${storesCache.filter(s=>s.services.includes('Click & Collect')).map(s=>`<option value="${s.id}" ${ship===s.id?'selected':''}>Nhận tại ${esc(s.name)}</option>`).join('')}</select>
-  <input id="cn" placeholder="Họ và tên"><input id="cp" placeholder="Số điện thoại">${ship==='WEB'?'<textarea id="ca" rows="2" placeholder="Địa chỉ giao hàng"></textarea>':''}</div>
- <button class="btn red" onclick="checkout()">ĐẶT HÀNG</button>`:''}<div class="msg ${note&&!/^Đã/.test(note)?'err':'ok'}">${note?esc(note):''}</div>`}
-async function checkout(){const b={name:$('#cn').value,phone:$('#cp').value,address:$('#ca')?$('#ca').value:'',fulfillment:ship};
- const j=await api('checkout',{method:'POST',body:JSON.stringify(b)});if(!j.ok){drawBag(j.message);return}
- ship='WEB';setCart(await api('cart'));$('#bag').innerHTML=`<h2>Đặt hàng thành công ✓</h2><p>Mã đơn <b>${j.order.id}</b> đang ở hàng đợi xử lý (FIFO).</p><p>${esc(j.order.where)}</p><p>Tổng: <b>${vnd(j.order.total)}</b></p><button class="btn" onclick="closeBag();go('orders')">Xem đơn hàng</button>`}
+let TOKEN = storage.get('puma_token', '');
+async function api(path, options = {}) {
+  const separator = path.includes('?') ? '&' : '?';
+  const headers = { ...(options.headers || {}), ...(TOKEN ? { 'X-Token': TOKEN } : {}) };
+  const response = await fetch(`/api/shop/${path}${separator}u=${USER_ID}`, { ...options, headers });
+  return response.json();
+}
+const post = path => api(path, { method: 'POST' });
 
-// ---------- stores ----------
-let geo={lat:10.7769,lng:106.7009,label:'Quận 1, TP.HCM (mặc định)'};
-async function storesView(){$('#main').innerHTML=`<h2>Tìm cửa hàng PUMA</h2><div class="row" style="margin-bottom:14px"><input id="sq" placeholder="Tìm theo tên, thành phố, dịch vụ (vd: ha noi, click collect)" style="flex:1;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)"><button class="btn sm ghost" onclick="locate()">📍 Dùng vị trí của tôi</button></div><div class="mute" id="geo"></div><div id="sl"></div>`;$('#sq').oninput=sList;sList()}
-function locate(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude,label:'vị trí hiện tại của bạn'};sList()},()=>alert('Không lấy được vị trí')):0}
-async function sList(){const j=await api(`stores?lat=${geo.lat}&lng=${geo.lng}&q=${encodeURIComponent($('#sq').value)}`);$('#geo').textContent='Sắp xếp theo khoảng cách từ '+geo.label+' (haversine + merge sort)';
- $('#sl').innerHTML=j.stores.map(s=>`<div class="store"><div><b>${esc(s.name)}</b><div class="mute">${esc(s.address)}, ${esc(s.city)} · ${esc(s.hours)} · ${esc(s.phone)}</div>${s.services.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div><b>${s.km} km</b></div></div>`).join('')||'<p class="mute">Không có cửa hàng phù hợp.</p>'}
+/* =====================================================================
+   3. TRẠNG THÁI ỨNG DỤNG
+   ===================================================================== */
+const DEFAULT_FILTERS = {
+  q: '', category: '', gender: '', sport: '', min: 0, max: '', sort: 'relevance', sale: 0, isNew: 0, page: 1,
+};
+const state = {
+  route: '',
+  filters: { ...DEFAULT_FILTERS },
+  wish: new Set(),
+  cart: null,
+  fulfillment: 'WEB',
+  stores: [],
+  product: null,
+  imageIndex: new Map(),   // khoá ảnh (chữ thường) -> danh sách tệp, theo thứ tự
+  catalog: {},            // sku -> sản phẩm đã hiển thị (dùng cho ảnh dự phòng)
+  size: '',
+  geo: { lat: 10.7769, lng: 106.7009, label: TEXT.stores.defaultPlace },
+};
 
-// ---------- orders ----------
-async function ordersView(){const j=await api('orders');const a=await api('admin/orders');
- $('#main').innerHTML=`<h2>Đơn hàng của tôi</h2>${j.orders.map(o=>ordH(o,true)).join('')||'<p class="mute">Bạn chưa có đơn hàng nào.</p>'}
- <div class="ord" style="background:var(--soft)"><b>Khu vực quản trị (demo hàng đợi)</b><p class="mute">Hàng đợi FIFO: ${a.pending} đơn đang chờ. Đơn đã huỷ sẽ bị bỏ qua khi xử lý.</p><button class="btn sm" onclick="proc()">Xử lý đơn kế tiếp</button> <span id="pm2" class="msg"></span></div>`}
-function ordH(o,c){return`<div class="ord"><div class="row" style="justify-content:space-between"><b>${o.id}</b><span class="st ${o.status}">${o.status}</span></div><div class="mute">${new Date(o.createdAt).toLocaleString('vi-VN')} · ${esc(o.where)}</div>
- ${o.lines.map(l=>`<div class="row" style="justify-content:space-between"><span>${l.qty}× ${esc(l.name)} (${esc(l.size)})</span><span>${vnd(l.qty*l.unit)}</span></div>`).join('')}
- <div class="row" style="justify-content:space-between"><b>Tổng ${vnd(o.total)}</b>${c&&o.status==='PLACED'?`<button class="btn ghost sm" onclick="cancelO('${o.id}')">Huỷ đơn</button>`:''}</div></div>`}
-async function cancelO(id){const j=await api('cancel?id='+id,{method:'POST'});if(!j.ok)alert(j.message);ordersView()}
-async function proc(){const j=await api('admin/process',{method:'POST'});await ordersView();$('#pm2').textContent=j.message}
+/* =====================================================================
+   4. THÀNH PHẦN GIAO DIỆN DÙNG CHUNG
+   ===================================================================== */
+const SHAPES = {
+  Shoes: (a, b) => `<svg viewBox="0 0 200 120">
+    <path d="M10 88Q8 62 38 56L68 50Q84 24 110 38L136 60Q186 64 192 90L192 100L10 100Z" fill="${a}"/>
+    <path d="M10 92H192V102Q100 110 10 102Z" fill="${b}"/>
+    <path d="M70 50L96 70M84 42L108 62" stroke="#fff8" stroke-width="3"/>
+    <path d="M40 70Q60 74 80 66" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+  Clothing: (a, b) => `<svg viewBox="0 0 200 130">
+    <path d="M62 18L88 8Q100 26 112 8L138 18L184 52L162 74L144 60V118H56V60L38 74L16 52Z" fill="${a}"/>
+    <path d="M88 8Q100 26 112 8" stroke="${b}" stroke-width="5" fill="none"/>
+    <path d="M80 52Q100 40 120 52" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+  Accessories: (a, b) => `<svg viewBox="0 0 200 130">
+    <path d="M70 40Q70 10 100 10Q130 10 130 40" stroke="${b}" stroke-width="7" fill="none"/>
+    <rect x="48" y="36" width="104" height="84" rx="14" fill="${a}"/>
+    <rect x="62" y="66" width="76" height="22" rx="6" fill="${b}"/></svg>`,
+};
 
-// ---------- wishlist ----------
-async function wishView(){const j=await api('wishlist');wish=new Set(j.items.map(p=>p.sku));
- const rv=JSON.parse(localStorage.puma_rv||'[]');
- $('#main').innerHTML=`<h2>Yêu thích</h2><div class="grid">${j.items.map(cardH).join('')||'<p class="mute">Chưa có sản phẩm yêu thích. Bấm ♡ trên sản phẩm để lưu.</p>'}</div>
- ${rv.length?'<h2 style="margin-top:32px">Đã xem gần đây</h2><div class="grid" id="rvg"></div>':''}`;
- if(rv.length){const ps=await Promise.all(rv.map(s=>api('product?sku='+s)));$('#rvg').innerHTML=ps.filter(x=>x.ok).map(x=>cardH(x.product)).join('')}}
+/* Hình minh hoạ SVG: dùng khi chưa có ảnh thật hoặc ảnh tải lỗi. */
+function svgImage(p) {
+  // Chưa có ảnh: chữ PUMA đen trên nền trắng (không lấy ảnh của sản phẩm khác để tránh gán sai).
+  return `<div class="ph-art" role="img" aria-label="Chưa có ảnh: ${esc(p.name)}"><b>PUMA</b></div>`;
+}
 
-nav();api('stores').then(j=>storesCache=j.stores);api('cart').then(setCart);
-route=location.hash.replace('#/','');render();
+/* Lập chỉ mục ảnh từ thư mục web/images. Quy ước tên tệp: MÃ.jpg, MÃ_2.jpg (ảnh phụ),
+   loại-màu.jpg (ví dụ shoes-black.jpg), loại.jpg (ví dụ shoes.jpg), hero.jpg (banner). */
+function indexImages(files) {
+  const groups = new Map();
+  files.forEach(file => {
+    const dot = file.lastIndexOf('.');
+    if (dot < 1 || !/\.(?:jpe?g|png|webp|avif|svg)$/i.test(file)) return;
+    const stem = file.slice(0, dot);
+    // First index the complete filename stem. This is important for PUMA SKUs
+    // such as 410661_01: the final _01 is part of the SKU, not an image number.
+    const exactKey = stem.toLowerCase();
+    if (!groups.has(exactKey)) groups.set(exactKey, []);
+    groups.get(exactKey).push([1, file]);
+
+    // Also keep the legacy convention BASE_2.jpg for extra gallery angles.
+    const extra = stem.match(/^(.+?)_(\d+)$/);
+    if (extra) {
+      const baseKey = extra[1].toLowerCase();
+      if (!groups.has(baseKey)) groups.set(baseKey, []);
+      groups.get(baseKey).push([Number(extra[2]), file]);
+    }
+  });
+  groups.forEach((list, key) => state.imageIndex.set(key, list.sort((a, b) => a[0] - b[0]).map(x => x[1])));
+}
+
+/* Thứ tự ưu tiên: ảnh riêng theo mã, rồi theo loại và màu, cuối cùng theo loại. */
+function photosFor(p) {
+  const type = p.category.toLowerCase();
+  const keys = [p.sku, ...p.colors.map(c => `${type}-${c}`), type].map(k => k.toLowerCase());
+  for (const key of keys) if (state.imageIndex.has(key)) return state.imageIndex.get(key);
+  return [];
+}
+
+/* Ảnh chụp thật: sản phẩm chưa có ảnh riêng dùng ảnh của sản phẩm thật cùng loại, môn và giới tính.
+   Muốn đúng từng sản phẩm: đặt web/images/MÃ.jpg hoặc điền cột image trong data/puma_products.jsonl. */
+const REUSE_REAL_PHOTOS = false; // Không dùng ảnh sản phẩm khác thay thế vì gây trùng lặp.
+const POOL = [["Shoes","Lifestyle","Unisex","396463/11"],["Shoes","Lifestyle","Unisex","402681/02"],["Shoes","Lifestyle","Women","408841/01"],["Shoes","Running","Men","312127/03"],["Shoes","Running","Men","312909/01"],["Shoes","Motorsport","Unisex","309404/01"],["Shoes","Lifestyle","Women","401287/07"],["Shoes","Lifestyle","Women","404642/02"],["Shoes","Football","Unisex","108883/05"],["Shoes","Lifestyle","Unisex","404484/30"],["Shoes","Lifestyle","Unisex","313502/09"],["Shoes","Lifestyle","Unisex","403777/01"],["Shoes","Lifestyle","Women","404620/10"],["Shoes","Lifestyle","Unisex","403777/03"],["Shoes","Lifestyle","Unisex","396464/01"],["Shoes","Running","Men","312959/01"],["Shoes","Lifestyle","Unisex","395018/02"],["Shoes","Lifestyle","Unisex","404484/24"],["Shoes","Lifestyle","Unisex","404484/31"],["Shoes","Lifestyle","Women","407665/01"],["Shoes","Lifestyle","Unisex","403692/05"],["Shoes","Lifestyle","Unisex","397452/31"],["Clothing","Motorsport","Unisex","713827/16"],["Shoes","Running","Women","309834/02"],["Shoes","Running","Men","312123/09"],["Shoes","Lifestyle","Unisex","314129/03"],["Shoes","Lifestyle","Unisex","404484/03"],["Shoes","Lifestyle","Unisex","408241/02"],["Shoes","Lifestyle","Unisex","406667/01"],["Shoes","Training","Men","314156/01"],["Clothing","Motorsport","Unisex","714032/01"],["Clothing","Motorsport","Unisex","637132/01"],["Clothing","Golf","Men","638722/01"],["Clothing","Golf","Men","638722/02"],["Clothing","Running","Men","526600/73"],["Clothing","Motorsport","Unisex","637821/06"],["Clothing","Motorsport","Unisex","637821/07"],["Clothing","Motorsport","Men","637820/07"],["Clothing","Motorsport","Men","637820/06"],["Clothing","Motorsport","Men","714444/01"],["Clothing","Motorsport","Men","714262/01"],["Clothing","Motorsport","Men","637016/02"],["Clothing","Motorsport","Men","637016/01"],["Clothing","Motorsport","Men","637876/01"],["Clothing","Motorsport","Men","637876/04"],["Clothing","Motorsport","Men","636567/02"],["Clothing","Golf","Women","637749/03"],["Clothing","Lifestyle","Women","638476/87"],["Clothing","Lifestyle","Women","638476/76"],["Clothing","Motorsport","Unisex","638558/01"],["Clothing","Motorsport","Unisex","638558/03"],["Clothing","Running","Women","526652/24"],["Clothing","Lifestyle","Women","638886/02"],["Clothing","Lifestyle","Women","638886/57"],["Clothing","Lifestyle","Women","638886/52"],["Clothing","Lifestyle","Women","691702/29"],["Clothing","Lifestyle","Women","691702/88"],["Clothing","Training","Women","527457/24"],["Clothing","Lifestyle","Women","636666/49"],["Clothing","Lifestyle","Women","636644/88"],["Clothing","Lifestyle","Men","634746/07"],["Clothing","Lifestyle","Men","682532/02"]];
+const PHOTO = id => `https://images.puma.com/image/upload/f_auto,q_auto,w_600,b_rgb:FAFAFA/global/${id}/fnd/VNM/fmt/png`;
+function poolPick(p) {
+  const h = [...p.sku].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const tests = [r => r[0] === p.category && r[1] === p.sport && (r[2] === p.gender || r[2] === 'Unisex'),
+                 r => r[0] === p.category && r[1] === p.sport, r => r[0] === p.category];
+  for (const t of tests) { const m = POOL.filter(t); if (m.length) return PHOTO(m[h % m.length][3]); }
+  return '';
+}
+const sportThumb = s => {
+  const r = POOL.find(x => x[1] === s && x[0] === 'Shoes') || POOL.find(x => x[1] === s);
+  return r ? `<img src="${PHOTO(r[3])}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
+};
+/* Ảnh lỗi tải: thay bằng ô trung tính, không để icon ảnh vỡ */
+addEventListener('error', e => {
+  const t = e.target;
+  if (!t || t.tagName !== 'IMG' || !t.dataset.sku || t.dataset.failed) return;
+  const p = state.catalog[t.dataset.sku], src = t.getAttribute('src') || '';
+  // Ảnh trong web/images lỗi: thử lại bằng URL ảnh trong dữ liệu trước khi dùng ô trung tính
+  if (p && p.image && /^https?:/i.test(p.image) && !/^https?:/i.test(src)) { t.referrerPolicy = 'no-referrer'; t.src = p.image; return; }
+  t.dataset.failed = 1;
+  if (p) { t.outerHTML = svgImage(p); return; }
+  const ph = document.createElement('span'); ph.className = 'ph'; ph.setAttribute('aria-hidden', 'true'); ph.textContent = 'PUMA';
+  t.replaceWith(ph);
+}, true);
+
+function productImage(p) {
+  state.catalog[p.sku] = p;
+  const photos = photosFor(p);
+  // Prefer a local project image when present; otherwise use the verified URL stored in JSONL.
+  if (photos.length) {
+    return `<img src="/images/${esc(photos[0])}" alt="${esc(p.name)}" width="400" height="400"
+                 loading="lazy" decoding="async" data-sku="${p.sku}">`;
+  }
+  if (p.image && /^https?:\/\//i.test(p.image)) {
+    return `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="400" height="400"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" data-sku="${p.sku}">`;
+  }
+  const alt = REUSE_REAL_PHOTOS && poolPick(p);
+  if (alt) return `<img src="${alt}" alt="${esc(p.name)}" width="400" height="400"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" data-sku="${p.sku}">`;
+  return svgImage(p);
+}
+
+function gallery(p) {
+  const photos = photosFor(p);
+  const main = `<div class="image" id="gallery-main">${productImage(p)}</div>`;
+  if (photos.length < 2) return main;
+  const thumbs = photos.map((file, i) => `
+    <button data-act="thumb" data-src="${esc(file)}" aria-current="${i === 0}" aria-label="Ảnh ${i + 1}">
+      <img src="/images/${esc(file)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+  return `<div class="gallery"><div class="thumbs">${thumbs}</div>${main}</div>`;
+}
+
+function priceHtml(p) {
+  const old = p.discount ? `<s>${vnd(p.price)}</s><span class="off">-${p.discount}%</span>` : '';
+  return `<div class="price">${vnd(p.sale)}${old}</div>`;
+}
+
+function productCard(p, i = 0) {
+  const tag = (p.discount ? `<span class="tag">-${p.discount}%</span>` : '')
+            + (p.isNew ? `<span class="tag new${p.discount ? ' stack' : ''}">${TEXT.list.newTag}</span>` : '');
+  const on = state.wish.has(p.sku);
+  return `
+    <div class="card" role="button" tabindex="0" data-act="open-product" data-sku="${p.sku}" style="--i:${Math.min(i, 11)}">
+      <div class="image">
+        ${productImage(p)}${tag}
+        <button class="heart${on ? ' on' : ''}" data-act="wish" data-sku="${p.sku}" aria-pressed="${on}" aria-label="Yêu thích">${HEART}</button>
+      </div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="meta">
+        ${LABEL.category[p.category]}${p.colors.length ? ` · ${p.colors.length} ${TEXT.list.colors}` : ''}${p.reviews ? ` ·
+        <span class="stars">${stars(p.rating)}</span> ${p.rating.toFixed(1)}` : ''}
+      </div>
+      ${priceHtml(p)}
+    </div>`;
+}
+
+function radioGroup(name, current, options) {
+  return options.map(([value, label]) => `
+    <label><input type="radio" name="${name}" data-filter="${name}" value="${value}"
+      ${current === value ? 'checked' : ''}> ${label}</label>`).join('');
+}
+
+/* =====================================================================
+   5. TRANG DANH SÁCH SẢN PHẨM
+   ===================================================================== */
+function renderShop() {
+  const f = state.filters;
+  const categories = [['', TEXT.allOption], ...Object.entries(LABEL.category)];
+  const genders = [['', TEXT.allOption], ['Men', LABEL.gender.Men], ['Women', LABEL.gender.Women]];
+  const sports = SPORTS.map(s => `<option ${f.sport === s ? 'selected' : ''}>${s}</option>`).join('');
+  const presets = PRICE_PRESETS.map(([lo, hi]) => `
+    <button class="chip" data-act="price-preset" data-min="${lo}" data-max="${hi}">
+      ${hi ? `${lo / 1e6}–${hi / 1e6} triệu` : `Trên ${lo / 1e6} triệu`}</button>`).join('');
+  const sorts = Object.entries(TEXT.sort).map(([value, label]) =>
+    `<option value="${value}" ${f.sort === value ? 'selected' : ''}>${label}</option>`).join('');
+
+  $('#main').innerHTML = `
+    ${heroHtml(f)}
+    ${sportChips(f)}
+    <div class="layout">
+      <aside class="filters">
+        <h4>${TEXT.filter.category}</h4>${radioGroup('category', f.category, categories)}
+        <h4>${TEXT.filter.sport}</h4>
+        <select data-filter="sport" style="width:100%">
+          <option value="">${TEXT.allOption}</option>${sports}
+        </select>
+        <h4>${TEXT.filter.gender}</h4>${radioGroup('gender', f.gender, genders)}
+        <h4>${TEXT.filter.price}</h4>
+        <div class="row">
+          <input type="number" data-filter="min" placeholder="${TEXT.filter.from}" value="${f.min || ''}" style="flex:1; min-width:0">
+          <input type="number" data-filter="max" placeholder="${TEXT.filter.to}" value="${f.max}" style="flex:1; min-width:0">
+        </div>
+        <div style="margin-top:6px">${presets}</div>
+        <h4>${TEXT.filter.promo}</h4>
+        <label><input type="checkbox" data-filter="sale" ${f.sale ? 'checked' : ''}> ${TEXT.filter.onSale}</label>
+        <label><input type="checkbox" data-filter="isNew" ${f.isNew ? 'checked' : ''}> ${TEXT.filter.onlyNew}</label>
+        <button class="btn ghost sm" style="margin-top:12px" data-act="reset">${TEXT.filter.reset}</button>
+        <button class="btn red sheet-close" style="margin-top:12px" data-act="toggle-filters">${TEXT.filter.show}</button>
+      </aside>
+      <section>
+        <div class="toolbar">
+          <div><h2 id="title" style="margin:0"></h2><div class="mute" id="info"></div></div>
+          <div class="row">
+            <button class="btn ghost sm filter-toggle" data-act="toggle-filters">${TEXT.filter.open}</button>
+            <select data-filter="sort" aria-label="Sắp xếp">${sorts}</select>
+          </div>
+        </div>
+        <div class="applied" id="applied"></div>
+        <div class="grid" id="grid"></div>
+        <div class="row" id="pager" style="justify-content:center; margin:24px 0"></div>
+      </section>
+    </div>`;
+  loadProducts();
+}
+
+async function loadProducts() {
+  const f = state.filters, token = state.req = (state.req || 0) + 1;
+  const first = $('#grid');
+  // Lần tải sau chỉ làm mờ lưới cũ (không nháy khung chờ); lần đầu mới hiện khung chờ.
+  if (first.querySelector('.card')) first.classList.add('busy'); else first.innerHTML = skeletons();
+  const query = new URLSearchParams({
+    q: f.q, category: f.category, gender: f.gender, sport: f.sport,
+    min: f.min || 0, sort: (f.sort === 'relevance' && !f.q) ? 'newest' : f.sort, sale: f.sale, isNew: f.isNew, page: f.page, size: 24,
+  });
+  if (f.max) query.set('max', f.max);
+  const data = await api('products?' + query);
+  const grid = $('#grid');
+  if (token !== state.req || !grid) return;   // đã có truy vấn mới hơn hoặc đã rời trang
+
+  const mode = data.mode === 'search' ? TEXT.list.modeSearch : TEXT.list.modeBrowse;
+  $('#title').textContent = f.q ? `${TEXT.list.searchTitle} “${f.q}”` : f.isNew ? TEXT.list.newTitle : TEXT.list.title;
+  state.lastQuery = { mode: data.mode, ms: data.tookMs, total: data.total };
+  renderApplied();
+  renderInsight();
+  $('#info').textContent = `${data.total.toLocaleString('vi-VN')} sản phẩm · Truy vấn bằng ${mode} · ${data.tookMs} ms`;
+  grid.classList.remove('busy');
+  grid.innerHTML = data.items.map(productCard).join('') ||
+    `<div class="empty"><p>${TEXT.list.empty}</p><button class="btn ghost sm" data-act="reset">${TEXT.filter.reset}</button></div>`;
+  if (!data.items.length && f.q) api('suggest?q=' + encodeURIComponent(f.q)).then(sg => {
+    const box = grid.querySelector('.empty');
+    if (sg.didYouMean && box) box.insertAdjacentHTML('afterbegin', `<p>Ý bạn là <button class="btn ghost sm" data-act="search" data-term="${esc(sg.didYouMean)} ">${esc(sg.didYouMean)}</button>?</p>`);
+  });
+  renderPager(Math.ceil(data.total / 24));
+}
+
+function renderPager(pages) {
+  const page = state.filters.page;
+  $('#pager').innerHTML = pages < 2 ? '' : `
+    <button class="btn ghost sm" data-act="page" data-delta="-1" ${page < 2 ? 'disabled' : ''}>‹</button>
+    <span>${TEXT.list.page} ${page}/${pages}</span>
+    <button class="btn ghost sm" data-act="page" data-delta="1" ${page >= pages ? 'disabled' : ''}>›</button>`;
+}
+
+/* =====================================================================
+   6. GỢI Ý TÌM KIẾM
+   ===================================================================== */
+let suggestTimer;
+
+async function showSuggestions(text) {
+  const box = $('#suggest'), input = $('#q');
+  if (!text.trim()) { box.style.display = 'none'; return; }
+  const token = state.sug = (state.sug || 0) + 1;
+  const data = await api('suggest?q=' + encodeURIComponent(text));
+  if (token !== state.sug) return;
+  const prefix = text.replace(/\S*$/, '');
+  let n = 0;
+
+  const terms = data.terms.map(t => `
+    <div class="item" role="option" id="sg-${n++}" data-act="search" data-term="${esc(prefix + t)} ">
+      ${SEARCH}<span>${esc(prefix)}<b>${esc(t)}</b></span></div>`).join('');
+  const products = data.products.map(p => `
+    <div class="item" role="option" id="sg-${n++}" data-act="open-product" data-sku="${p.sku}">
+      <span class="thumb">${productImage(p)}</span>
+      <span>${esc(p.name)}<br><small>${vnd(p.sale)}</small></span></div>`).join('');
+
+  const dym = data.didYouMean ? `
+    <div class="item" role="option" id="sg-${n++}" data-act="search" data-term="${esc(data.didYouMean)} ">
+      ${SEARCH}<span>Ý bạn là <b>${esc(data.didYouMean)}</b>?</span></div>` : '';
+  box.innerHTML =
+    dym + (terms ? `<div class="head">${TEXT.suggest.terms}</div>${terms}` : '') +
+    (products ? `<div class="head">${TEXT.suggest.products} (${data.total})</div>${products}` : '') ||
+    `<div class="head">${TEXT.suggest.none}</div>`;
+  input.removeAttribute('aria-activedescendant');
+  box.style.display = 'block';
+}
+
+function search(text) {
+  $('#q').value = text;
+  $('#suggest').style.display = 'none';
+  goShop({ q: text });
+}
+
+/* =====================================================================
+   7. CHI TIẾT SẢN PHẨM
+   ===================================================================== */
+async function openProduct(sku) {
+  const data = await api('product?sku=' + sku);
+  if (!data.ok) return;
+  const p = state.product = data.product;
+  state.size = '';
+
+  const recent = storage.get('puma_recent', []).filter(s => s !== sku);
+  storage.set('puma_recent', [sku, ...recent].slice(0, 8));
+
+  const related = data.related.map(r => `
+    <div class="rel" style="width:22%; cursor:pointer" data-act="open-product" data-sku="${r.sku}">
+      <div class="image">${productImage(r)}</div><small>${vnd(r.sale)}</small></div>`).join('');
+  const colors = p.colors.map(c => `<span class="dot" style="background:${COLORS[c]}"></span>${c}`).join(' &nbsp; ');
+  const sizes = p.sizes.map(s => `
+    <div class="size ${data.onlineStock[s] ? '' : 'out'}" role="button" tabindex="0"
+         aria-disabled="${!data.onlineStock[s]}" data-act="size" data-size="${s}">${s}</div>`).join('');
+
+  $('#product-modal').innerHTML = `
+    <button class="close" data-act="close-product" aria-label="Đóng">×</button>
+    <div>
+      ${gallery(p)}
+      ${related ? `<h4>${TEXT.detail.related}</h4><div class="row">${related}</div>` : ''}
+    </div>
+    <div>
+      <div class="mute">${LABEL.gender[p.gender]} · ${esc(p.sport)} · ${p.sku}</div>
+      <h2>${esc(p.name)}</h2>
+      ${priceHtml(p)}
+      ${p.reviews ? `<div class="mute"><span class="stars">${stars(p.rating)}</span> ${p.rating.toFixed(1)} (${p.reviews} ${TEXT.list.reviews})</div>` : ''}
+      ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+      ${/^https?:\/\//i.test(p.url) ? `<a class="mute" href="${esc(p.url)}" target="_blank" rel="noopener">Xem trên vn.puma.com ↗</a>` : ''}
+      ${p.colors.length ? `<div>${TEXT.detail.color}: ${colors}</div>` : ''}
+      <h4>${p.category === 'Shoes' ? TEXT.detail.sizeShoes : TEXT.detail.size}</h4>
+      <div class="sizes">${sizes}</div>
+      ${sizeGuide(p)}
+      <div class="sticky-add"><button class="btn red" data-act="add-to-bag">${TEXT.detail.add}</button></div>
+      <div class="note" id="product-note" role="status"></div>
+      <h4>${TEXT.detail.stockTitle}</h4>
+      <div class="mute" id="stock">${TEXT.detail.stockHint}</div>
+      <h4>Đánh giá từ khách hàng</h4>
+      <div id="reviews" class="mute">Đang tải…</div>
+    </div>`;
+  setOverlay('#product-overlay', true);
+  loadReviews(p.sku);
+  $('#product-modal .close').focus();
+}
+
+async function chooseSize(size) {
+  const element = document.querySelector(`.size[data-size="${size}"]`);
+  if (element.classList.contains('out')) return;
+  state.size = size;
+  document.querySelectorAll('.size').forEach(e => e.classList.toggle('on', e.dataset.size === size));
+
+  const data = await api(`stores?sku=${state.product.sku}&size=${encodeURIComponent(size)}`);
+  $('#stock').innerHTML = data.stores.slice(0, 5).map(s => {
+    const label = !s.stock ? TEXT.detail.outOfStock : s.stock > 3 ? TEXT.detail.inStock : TEXT.detail.onlyLeft(s.stock);
+    return `<div class="row between" style="padding:4px 0">
+      <span>${esc(s.name)} <small class="mute">${s.km} km</small></span>
+      <b class="${s.stock ? 'ok' : 'err'}">${label}</b></div>`;
+  }).join('');
+}
+
+async function addToBag() {
+  const note = $('#product-note'), btn = $('[data-act="add-to-bag"]');
+  if (!state.size) {
+    const box = $('.sizes');
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    note.innerHTML = `<span class="err">${TEXT.detail.chooseSize}</span>`;
+    return;
+  }
+  btn.classList.add('busy');
+  const data = await post(`cart/add?sku=${state.product.sku}&size=${encodeURIComponent(state.size)}&qty=1`);
+  btn.classList.remove('busy');
+  setCart(data);
+  if (!data.ok) { note.innerHTML = `<span class="err">${esc(data.message)}</span>`; return; }
+  note.textContent = '';
+  btn.classList.add('done'); btn.textContent = '✓ Đã thêm vào giỏ';
+  flyToCart();
+  setTimeout(() => { closeProduct(); openBag(); }, 700);
+}
+
+const closeProduct = () => setOverlay('#product-overlay', false);
+
+async function toggleWish(sku) {
+  const paint = on => document.querySelectorAll(`.heart[data-sku="${sku}"]`).forEach(b => {
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    b.classList.remove('pop'); void b.offsetWidth; if (on) b.classList.add('pop');
+  });
+  const was = state.wish.has(sku);
+  was ? state.wish.delete(sku) : state.wish.add(sku);
+  paint(!was);                                           // phản hồi ngay, không tải lại danh sách
+  const data = await api('wish?sku=' + sku);
+  data.wished ? state.wish.add(sku) : state.wish.delete(sku);
+  paint(data.wished);
+  toast(data.wished ? 'Đã thêm vào yêu thích.' : 'Đã bỏ khỏi yêu thích.');
+  if (state.route === 'wish' && !data.wished) renderWishlist();
+}
+
+/* =====================================================================
+   8. GIỎ HÀNG VÀ ĐẶT HÀNG
+   ===================================================================== */
+function setCart(data) {
+  if (!data || !data.items) return;
+  state.cart = data;
+  document.querySelectorAll('.cart-count').forEach(e => {
+    if (e.textContent != data.count) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
+    e.textContent = data.count; });
+  renderInsight();
+}
+
+const pickupFlag = () => (state.fulfillment !== 'WEB' ? 1 : 0);
+
+async function openBag() {
+  setCart(await api('cart?pickup=' + pickupFlag()));
+  renderBag();
+  setOverlay('#bag-overlay', true);
+}
+
+async function cartAction(path, successText) {
+  const joiner = path.includes('?') ? '&' : '?';
+  const data = await post(`${path}${joiner}pickup=${pickupFlag()}`);
+  setCart(data);
+  renderBag(data.ok === false ? { text: data.message, type: 'err' } : { text: successText, type: 'ok' });
+}
+
+function bagLine(item) {
+  const key = `data-sku="${item.product.sku}" data-size="${esc(item.size)}"`;
+  return `
+    <div class="line">
+      <div class="image">${productImage(item.product)}</div>
+      <div>
+        <b>${esc(item.product.name)}</b>
+        <div class="mute">${TEXT.bag.size} ${esc(item.size)}</div>
+        ${priceHtml(item.product)}
+        <div class="row" style="margin-top:6px">
+          <div class="qty">
+            <button data-act="qty" ${key} data-qty="${item.qty - 1}" aria-label="Giảm">−</button>
+            <span>${item.qty}</span>
+            <button data-act="qty" ${key} data-qty="${item.qty + 1}" aria-label="Tăng">+</button>
+          </div>
+          <a href="#" class="mute" data-act="qty" ${key} data-qty="0">${TEXT.bag.remove}</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function checkoutForm() {
+  const pickupStores = state.stores.filter(s => s.services.includes('Click & Collect'));
+  const options = pickupStores.map(s => `
+    <option value="${s.id}" ${state.fulfillment === s.id ? 'selected' : ''}>
+      ${TEXT.bag.pickupAt}: ${esc(s.name)}</option>`).join('');
+  const address = state.fulfillment === 'WEB'
+    ? `<textarea id="f-address" rows="2" autocomplete="street-address" aria-label="${TEXT.bag.address}" placeholder="${TEXT.bag.address}"></textarea>` : '';
+  return `
+    <div class="form">
+      <b>${TEXT.bag.receive}</b>
+      <select data-act="fulfillment">
+        <option value="WEB" ${state.fulfillment === 'WEB' ? 'selected' : ''}>${TEXT.bag.delivery}</option>${options}
+      </select>
+      <input id="f-name" autocomplete="name" aria-label="${TEXT.bag.name}" placeholder="${TEXT.bag.name}" value="${state.me ? esc(state.me.name) : ''}">
+      <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="${TEXT.bag.phone}" placeholder="${TEXT.bag.phone}">
+      ${address}
+      ${payFields()}
+    </div>
+    <button class="btn red" data-act="checkout">${TEXT.bag.place}</button>`;
+}
+
+function renderBag(note) {
+  const c = state.cart;
+  const payable = c.subtotal - c.discount;
+  const percent = Math.min(100, (100 * payable) / c.freeShipAt);
+  const shipText = payable >= c.freeShipAt ? TEXT.bag.freeShip : TEXT.bag.needMore(vnd(c.freeShipAt - payable));
+  const hasItems = c.items.length > 0;
+  const discountRow = c.discount
+    ? `<div class="ok"><span>${TEXT.bag.discount} (${esc(c.promo)})</span><span>−${vnd(c.discount)}</span></div>` : '';
+  const shipBar = `
+    <div class="mute" style="font-size:13px">${shipText}</div>
+    <div class="progress"><i style="width:${percent}%"></i></div>`;
+
+  const summary = `
+    <div class="summary">
+      <div><span>${TEXT.bag.subtotal}</span><span>${vnd(c.subtotal)}</span></div>
+      ${discountRow}
+      <div><span>${TEXT.bag.shipping}</span><span>${c.shipping ? vnd(c.shipping) : TEXT.bag.free}</span></div>
+      <div class="total"><span>${TEXT.bag.total}</span><span>${vnd(c.total)}</span></div>
+    </div>`;
+  const promoRow = `
+    <div class="row">
+      <input class="field" id="promo" style="flex:1; width:auto"
+             placeholder="${TEXT.bag.promoPlaceholder}" value="${esc(c.promo)}">
+      <button class="btn sm" data-act="promo">${TEXT.bag.apply}</button>
+    </div>`;
+
+  $('#bag').classList.remove('done');
+  $('#bag').innerHTML = `
+    <div class="row between">
+      <h2 style="margin:0">${TEXT.bag.title} (${c.count})</h2>
+      <button class="close" style="position:static" data-act="close-bag" aria-label="Đóng">×</button>
+    </div>
+    ${hasItems ? shipBar : ''}
+    ${c.items.map(bagLine).join('') || `<p class="mute">${TEXT.bag.empty}</p>`}
+    <div>
+      <button class="btn ghost sm" data-act="undo" ${c.undo ? '' : 'disabled'}>
+        ↶ ${TEXT.bag.undo} (${c.undo})</button>
+    </div>
+    ${hasItems ? promoRow + summary + checkoutForm() : ''}
+    <div class="note ${note ? (note.type === 'err' ? 'err' : 'ok') : ''}">${note ? esc(note.text) : ''}</div>`;
+}
+
+async function checkout() {
+  const btn = $('[data-act="checkout"]');
+  const val = id => ($(id) ? $(id).value.trim() : '');
+  document.querySelectorAll('.fe').forEach(e => e.remove());
+  document.querySelectorAll('.form [aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+  const bad = [
+    ['#f-name', val('#f-name').length < 2, 'Vui lòng nhập họ và tên.'],
+    ['#f-phone', val('#f-phone').replace(/\D/g, '').length < 9, 'Số điện thoại cần có ít nhất 9 chữ số.'],
+    ['#f-address', !!$('#f-address') && val('#f-address').length < 5, 'Vui lòng nhập địa chỉ giao hàng.'],
+  ].filter(x => x[1]);
+  bad.forEach(([id, , msg]) => {
+    $(id).setAttribute('aria-invalid', 'true');
+    $(id).insertAdjacentHTML('afterend', `<div class="fe" role="alert">${msg}</div>`);
+  });
+  if (bad.length) { $(bad[0][0]).focus(); return; }
+
+  btn.classList.add('busy');
+  const body = {
+    name: val('#f-name'), phone: val('#f-phone'),
+    address: val('#f-address'), fulfillment: state.fulfillment,
+    payment: (document.querySelector('input[name="pay"]:checked') || {}).value,
+  };
+  const data = await api('checkout', { method: 'POST', body: JSON.stringify(body) });
+  btn.classList.remove('busy');
+  if (!data.ok) {                                        // báo lỗi tại chỗ, giữ nguyên dữ liệu đã nhập
+    const note = $('#bag .note'); note.className = 'note err'; note.textContent = data.message; return;
+  }
+
+  btn.classList.add('done'); btn.textContent = '✓ Đã đặt hàng';
+  state.fulfillment = 'WEB';
+  setCart(await api('cart'));
+  await new Promise(r => setTimeout(r, 450));
+  $('#bag').classList.add('done');
+  $('#bag').innerHTML = `
+    <div class="ok-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg></div>
+    <h2>${TEXT.bag.doneTitle}</h2>
+    <p>${TEXT.bag.doneBody(`<b>${data.order.id}</b>`)}</p>
+    <p>${esc(data.order.where)}</p>
+    <p>${TEXT.bag.total}: <b>${vnd(data.order.total)}</b></p>
+    <p>Thanh toán: ${esc(PAY[data.order.payment] || '')}${PAY_NOTE[data.order.payment] ? ` — ${PAY_NOTE[data.order.payment]}` : ''}</p>
+    <div class="row">
+      <button class="btn" data-act="to-orders">${TEXT.bag.viewOrders}</button>
+      <button class="btn ghost" data-act="close-bag">${TEXT.bag.continueShopping}</button>
+    </div>`;
+  celebrate();
+}
+
+/* =====================================================================
+   9. CỬA HÀNG, ĐƠN HÀNG, YÊU THÍCH
+   ===================================================================== */
+function renderStores() {
+  $('#main').innerHTML = `
+    <h2>${TEXT.stores.title}</h2>
+    <div class="row" style="margin-bottom:14px">
+      <input class="field" id="store-query" style="flex:1; width:auto" placeholder="${TEXT.stores.search}">
+      <button class="btn ghost sm" data-act="locate">${TEXT.stores.locate}</button>
+    </div>
+    <div class="mute" id="geo-note"></div><div id="store-list"></div>`;
+  loadStores();
+}
+
+async function loadStores() {
+  const { lat, lng, label } = state.geo;
+  const text = encodeURIComponent($('#store-query').value);
+  const data = await api(`stores?lat=${lat}&lng=${lng}&q=${text}`);
+  $('#geo-note').textContent = TEXT.stores.sortedFrom(label);
+  $('#store-list').innerHTML = data.stores.map(s => `
+    <div class="store">
+      <div>
+        <b>${esc(s.name)}</b>
+        <div class="mute">${esc(s.address)}, ${esc(s.city)} · ${esc(s.hours)} · ${esc(s.phone)}</div>
+        ${s.services.map(x => `<span class="chip">${LABEL.service[x] || esc(x)}</span>`).join('')}
+      </div>
+      <b>${s.km} km</b>
+    </div>`).join('') || `<p class="mute">${TEXT.stores.empty}</p>`;
+}
+
+function locate() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      state.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: TEXT.stores.currentPlace };
+      loadStores();
+    },
+    () => alert(TEXT.stores.locateFail));
+}
+
+function orderCard(o) {
+  const lines = o.lines.map(l => `
+    <div class="row between">
+      <span>${l.qty} × ${esc(l.name)} (${esc(l.size)})</span><span>${vnd(l.qty * l.unit)}</span>
+    </div>`).join('');
+  const cancel = o.status === 'PLACED'
+    ? `<button class="btn ghost sm" data-act="cancel-order" data-id="${o.id}">${TEXT.orders.cancel}</button>` : '';
+  return `
+    <div class="order">
+      <div class="row between"><b>${o.id}</b><span class="status ${o.status}">${LABEL.status[o.status]}</span></div>
+      <div class="mute">${new Date(o.createdAt).toLocaleString('vi-VN')} · ${esc(o.where)} · ${esc(PAY[o.payment] || '')}</div>
+      ${lines}
+      <div class="row between"><b>${TEXT.orders.total}: ${vnd(o.total)}</b>${cancel}</div>
+    </div>`;
+}
+
+async function renderOrders(adminNote) {
+  const admin = isAdmin();
+  const [mine, all] = await Promise.all([api('orders'), admin ? api('admin/orders') : null]);
+  const adminBox = admin ? `
+    <div class="order" style="background:var(--soft)">
+      <b>${TEXT.orders.adminTitle}</b>
+      <p class="mute">${TEXT.orders.queue(all.pending)}</p>
+      <button class="btn sm" data-act="process-order">${TEXT.orders.process}</button>
+      <span class="note">${adminNote ? esc(adminNote) : ''}</span>
+    </div>` : '<p class="mute">Quản trị đơn hàng chỉ dành cho tài khoản quản trị. <a href="#" data-act="account">Đăng nhập</a></p>';
+  $('#main').innerHTML = `
+    <h2>${TEXT.orders.title}</h2>
+    ${mine.orders.map(orderCard).join('') || `<p class="mute">${TEXT.orders.empty}</p>`}
+    ${adminBox}`;
+  renderInsight();
+}
+
+async function renderWishlist() {
+  const data = await api('wishlist');
+  state.wish = new Set(data.items.map(p => p.sku));
+  const recent = storage.get('puma_recent', []);
+  $('#main').innerHTML = `
+    <h2>${TEXT.wish.title}</h2>
+    <div class="grid">${data.items.map(productCard).join('') || `<p class="mute">${TEXT.wish.empty}</p>`}</div>
+    ${recent.length ? `<h2 style="margin-top:32px">${TEXT.wish.recent}</h2><div class="grid" id="recent"></div>` : ''}`;
+  if (!recent.length) return;
+  const items = await Promise.all(recent.map(sku => api('product?sku=' + sku)));
+  $('#recent').innerHTML = items.filter(i => i.ok).map(i => productCard(i.product)).join('');
+}
+
+/* =====================================================================
+   9b. TRẢI NGHIỆM BỔ SUNG: banner, bộ lọc đang chọn, khung chờ, kích cỡ, Engine Insight
+   ===================================================================== */
+/* Dán link ảnh (https://...) vào đây để dùng trực tiếp, không cần tải về. Tối đa 2 link.
+   Để trống [] thì dùng hero.jpg (và hero_2.jpg nếu có) trong web/images. */
+const HERO_URLS = [];
+
+function marquee() {
+  const row = SPORTS.map(x => `<span>${x}</span><i></i>`).join('');
+  return `<div class="marquee" aria-hidden="true"><div class="track">${row}${row}</div></div>`;
+}
+
+function heroSplit() {
+  const pick = sp => POOL.find(r => r[0] === 'Shoes' && r[1] === sp) || POOL.find(r => r[0] === 'Shoes');
+  const shots = ['Running', 'Football', 'Lifestyle'].map(pick).filter(Boolean).map(r =>
+    `<img src="${PHOTO(r[3])}" alt="" width="600" height="600" decoding="async" referrerpolicy="no-referrer">`).join('');
+  return `
+    <section class="hero8">
+      <div class="copy">
+        <h1>${TEXT.hero.title}</h1>
+        <p>${TEXT.hero.kicker}</p>
+        <button class="btn" data-act="nav" data-i="0">${TEXT.hero.cta}</button>
+      </div>
+      <div class="shots" aria-hidden="true">${shots}</div>
+    </section>
+    ${marquee()}
+    <div class="facts">
+      <div data-reveal><b>Miễn phí vận chuyển</b><span>Cho đơn hàng từ 1.500.000₫</span></div>
+      <div data-reveal><b>Giảm 10% với mã PUMA10</b><span>Nhập mã ở bước giỏ hàng</span></div>
+      <div data-reveal><b>Nhận tại cửa hàng</b><span>Không phát sinh phí</span></div>
+    </div>`;
+}
+
+function heroHtml(f) {
+  const active = f.q || f.category || f.gender || f.sport || f.min || f.max || f.sale || f.isNew || f.sort !== 'relevance';
+  if (active) return '';
+  const local = (state.imageIndex.get('hero') || []).map(p => '/images/' + p);
+  const photos = (HERO_URLS.length ? HERO_URLS : local).slice(0, 2);
+  if (photos.length < 2) return heroSplit();
+  const panels = photos.map(u =>
+    `<img class="banner-img" src="${esc(u)}" alt="" referrerpolicy="no-referrer" decoding="async">`).join('');
+  return `
+    <section class="banner${photos.length < 2 ? ' single' : ''}">
+      ${panels}
+      <div class="banner-copy">
+        <b>${TEXT.hero.title}</b>
+        <span>${TEXT.hero.kicker}</span>
+        <button class="btn" data-act="nav" data-i="0">${TEXT.hero.cta}</button>
+      </div>
+    </section>`;
+}
+
+function renderApplied() {
+  const f = state.filters;
+  const chips = [];
+  if (f.q) chips.push(['q', `“${f.q}”`]);
+  if (f.category) chips.push(['category', LABEL.category[f.category]]);
+  if (f.gender) chips.push(['gender', LABEL.gender[f.gender]]);
+  if (f.sport) chips.push(['sport', f.sport]);
+  if (f.min || f.max) chips.push(['price', `${f.min ? vnd(f.min) : '0₫'} – ${f.max ? vnd(f.max) : '∞'}`]);
+  if (f.sale) chips.push(['sale', TEXT.filter.onSaleShort]);
+  if (f.isNew) chips.push(['isNew', TEXT.filter.onlyNewShort]);
+  $('#applied').innerHTML = chips.map(([key, label]) =>
+    `<button data-act="clear-filter" data-key="${key}" aria-label="Bỏ bộ lọc ${esc(label)}">${esc(label)}</button>`).join('');
+}
+
+function skeletons(count = 8) {
+  const card = '<div><div class="sk img"></div><div class="sk t"></div><div class="sk t" style="width:60%"></div></div>';
+  return card.repeat(count);
+}
+
+function sizeGuide(p) {
+  if (p.category === 'Accessories') return '';
+  const shoes = p.category === 'Shoes';
+  const rows = p.sizes.map(s => {
+    const value = shoes ? ((Number(s) - 1.5) / 1.5).toFixed(1) : (CLOTHING_CHEST[s] || '–');
+    return `<tr><td>${s}</td><td>${value} cm</td></tr>`;
+  }).join('');
+  return `
+    <details class="guide">
+      <summary>${TEXT.guide.title}</summary>
+      <table>
+        <tr><th>${TEXT.guide.size}</th><th>${shoes ? TEXT.guide.foot : TEXT.guide.chest}</th></tr>${rows}
+      </table>
+      <div class="mute">${TEXT.guide.note}</div>
+    </details>`;
+}
+
+function setOverlay(selector, on) {
+  const el = $(selector);
+  const sync = () => {
+    const open = !!document.querySelector('.overlay.on:not(.out)');
+    document.body.style.overflow = open ? 'hidden' : '';
+    ['#main', 'header', 'footer', '.tabbar', '.insight-btn'].forEach(q => { const n = $(q); if (n) n.inert = open; });
+  };
+  if (on) {
+    if (!el.classList.contains('on') && document.activeElement !== document.body) state.opener = document.activeElement;
+    clearTimeout(el._t);
+    el.classList.remove('out'); el.classList.add('on'); sync();
+    const close = el.querySelector('.close'); if (close) close.focus({ preventScroll: true });
+    return;
+  }
+  if (!el.classList.contains('on') || el.classList.contains('out')) return;
+  el.classList.add('out'); sync();                       // chạy hiệu ứng đóng rồi mới ẩn
+  el._t = setTimeout(() => {
+    el.classList.remove('on', 'out'); sync();
+    const o = state.opener;
+    if (o && o.isConnected && !document.querySelector('.overlay.on')) o.focus({ preventScroll: true });
+  }, 190);
+}
+
+async function renderInsight() {
+  const panel = $('#insight');
+  if (!panel.classList.contains('on')) return;
+  const [info, stats] = await Promise.all([api('insight'), fetch('/api/stats').then(r => r.json())]);
+  const T = TEXT.insight, q = state.lastQuery || {};
+  const undo = state.cart ? state.cart.undo : 0;
+  const n = x => Number(x).toLocaleString('vi-VN');
+  const block = (title, rows, note) => `
+    <b>${title}</b>
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${note ? `<div class="cx">${note}</div>` : ''}`;
+
+  panel.innerHTML = `<h3>${T.title}</h3>` +
+    block(T.last, [[T.structure, q.mode === 'search' ? T.search : T.browse],
+                   [T.time, `${q.ms ?? '–'} ms`], [T.results, q.total === undefined ? '–' : n(q.total)]]) +
+    block(T.avl, [[T.nodes, n(info.products)], [T.height, info.avlHeight],
+                  [T.ideal, Math.log2(Math.max(info.products, 1)).toFixed(1)]], T.avlCx) +
+    block(T.index, [[T.docs, n(stats.docs)], [T.terms, n(stats.terms)],
+                    [T.trie, n(stats.trieNodes)], [T.postings, n(stats.postings)]], T.trieCx) +
+    block(T.queue, [[T.pending, info.pending]], T.queueCx) +
+    block(T.stack, [[T.depth, undo]], T.stackCx);
+}
+
+/* =====================================================================
+   10. ĐIỀU HƯỚNG
+   ===================================================================== */
+const VIEWS = { '': renderShop, stores: renderStores, orders: renderOrders, wish: renderWishlist };
+
+function goRoute(route) {
+  state.route = route;
+  location.hash = '#/' + route;
+  (VIEWS[route] || renderShop)();
+}
+
+function goShop(patch = {}) {
+  state.filters = { ...DEFAULT_FILTERS, ...patch };
+  $('#q').value = state.filters.q;
+  goRoute('');
+}
+
+function renderNav() {
+  $('#nav').innerHTML = TEXT.nav.map((label, i) =>
+    `<a class="${NAV_ITEMS[i][2]}" href="#" data-act="nav" data-i="${i}">${label}</a>`).join('');
+}
+
+/* =====================================================================
+   11. XỬ LÝ SỰ KIỆN (một điểm vào duy nhất, tra cứu theo data-act)
+   ===================================================================== */
+/* =====================================================================
+   Tài khoản, thanh toán, đánh giá (cần đăng nhập để quản trị và đánh giá; khách vẫn mua hàng được)
+   ===================================================================== */
+state.me = null;
+state.authMode = 'login';
+const PAY = { cod: 'Thanh toán khi nhận hàng (COD)', bank: 'Chuyển khoản ngân hàng', card: 'Thẻ ngân hàng (mô phỏng)', store: 'Thanh toán tại cửa hàng' };
+const PAY_NOTE = { bank: 'Cửa hàng sẽ gọi số điện thoại của bạn để hướng dẫn chuyển khoản.', card: 'Bản minh hoạ chỉ ghi nhận lựa chọn thẻ, chưa trừ tiền thật.' };
+const isAdmin = () => !!state.me && state.me.role === 'admin';
+const closeAuth = () => setOverlay('#auth-overlay', false);
+const field = sel => $(sel).value.trim();
+
+function payFields() {
+  const keys = state.fulfillment === 'WEB' ? ['cod', 'bank', 'card'] : ['store', 'bank', 'card'];
+  return `<fieldset class="pay"><legend>Phương thức thanh toán</legend>${keys.map((k, i) =>
+    `<label><input type="radio" name="pay" value="${k}" ${i === 0 ? 'checked' : ''}> ${PAY[k]}</label>`).join('')}</fieldset>`;
+}
+
+function updateAccountButton() {
+  $('#account-label').textContent = state.me ? state.me.name.split(' ').pop() : 'Đăng nhập';
+}
+
+async function loadMe() {
+  const r = await api('auth/me');
+  state.me = r.user || null;
+  if (!state.me && TOKEN) { TOKEN = ''; storage.set('puma_token', ''); }
+  updateAccountButton();
+}
+
+function renderAuth(error) {
+  const m = $('#auth-modal'), reg = state.authMode === 'register';
+  if (state.me) {
+    m.innerHTML = `<button class="close" data-act="close-auth" aria-label="Đóng">×</button>
+      <h2>Xin chào, ${esc(state.me.name)}</h2>
+      <div class="mute">${esc(state.me.email)}${isAdmin() ? ' · quản trị viên' : ''}</div>
+      <button class="btn" data-act="to-orders-auth">Đơn hàng của tôi</button>
+      <button class="btn ghost" data-act="logout">Đăng xuất</button>`;
+    return;
+  }
+  m.innerHTML = `<button class="close" data-act="close-auth" aria-label="Đóng">×</button>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="${!reg}" data-act="auth-mode" data-mode="login">Đăng nhập</button>
+      <button role="tab" aria-selected="${reg}" data-act="auth-mode" data-mode="register">Đăng ký</button>
+    </div>
+    <form id="auth-form" novalidate>
+      ${reg ? '<label>Họ và tên<input id="a-name" autocomplete="name"></label>' : ''}
+      <label>${reg ? 'Email' : 'Email hoặc tên đăng nhập'}<input id="a-email" ${reg ? 'type="email"' : ''} autocomplete="username"></label>
+      <label>Mật khẩu${reg ? ' (từ 6 ký tự)' : ''}<input id="a-pass" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
+      <div class="err" role="alert">${error ? esc(error) : ''}</div>
+      <button class="btn red" type="submit">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
+    </form>`;
+}
+
+async function refreshAfterAuth() {
+  const [cart, wl] = await Promise.all([api('cart'), api('wishlist')]);
+  setCart(cart);
+  state.wish = new Set(wl.items.map(p => p.sku));
+  if (state.product && $('#reviews')) loadReviews(state.product.sku);
+}
+
+async function authSubmit() {
+  const reg = state.authMode === 'register';
+  const body = { email: field('#a-email'), password: $('#a-pass').value, guest: USER_ID };
+  if (reg) body.name = field('#a-name');
+  const r = await api('auth/' + state.authMode, { method: 'POST', body: JSON.stringify(body) });
+  if (!r.ok) {
+    renderAuth(r.message);
+    $('#a-email').value = body.email;
+    if (reg) $('#a-name').value = body.name;
+    return;
+  }
+  TOKEN = r.token; storage.set('puma_token', TOKEN);
+  state.me = r.user; updateAccountButton(); closeAuth();
+  await refreshAfterAuth();
+  toast(`Xin chào ${r.user.name}`);
+  (VIEWS[state.route] || renderShop)();
+}
+
+async function logout() {
+  await api('auth/logout', { method: 'POST' });
+  TOKEN = ''; storage.set('puma_token', ''); state.me = null; updateAccountButton(); closeAuth();
+  await refreshAfterAuth();
+  if (state.route === 'orders') goShop(); else (VIEWS[state.route] || renderShop)();
+}
+
+async function loadReviews(sku) {
+  const r = await api('reviews?sku=' + encodeURIComponent(sku));
+  const box = $('#reviews');
+  if (!box || !state.product || state.product.sku !== sku) return;
+  const list = r.items.map(x => `
+    <div class="rv"><b>${esc(x.name)}</b> <span class="stars">${stars(x.rating)}</span>
+      <span class="mute">${new Date(x.at).toLocaleDateString('vi-VN')}</span>${x.text ? `<div>${esc(x.text)}</div>` : ''}</div>`).join('');
+  const mine = r.items.find(x => x.mine);
+  const form = state.me ? `
+    <form id="rv-form" class="rv-form">
+      <label>Điểm đánh giá <select id="rv-rating">${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${mine && mine.rating === n ? 'selected' : ''}>${n} sao</option>`).join('')}</select></label>
+      <textarea id="rv-text" rows="3" maxlength="600" aria-label="Nhận xét" placeholder="Chia sẻ trải nghiệm của bạn (không bắt buộc)">${mine ? esc(mine.text) : ''}</textarea>
+      <button class="btn sm" type="submit">${mine ? 'Cập nhật đánh giá' : 'Gửi đánh giá'}</button><div class="note" id="rv-note" role="status"></div>
+    </form>` : '<p class="mute"><a href="#" data-act="account">Đăng nhập</a> để viết đánh giá.</p>';
+  box.className = '';
+  box.innerHTML = `${r.count ? `<div><span class="stars">${stars(r.avg)}</span> <b>${r.avg.toFixed(1)}</b> (${r.count} đánh giá từ khách hàng của cửa hàng)</div>` : '<p class="mute">Chưa có đánh giá nào.</p>'}
+    <div class="rv-list">${list}</div>${form}`;
+}
+
+async function submitReview() {
+  const sku = state.product.sku;
+  const r = await api('reviews/add?sku=' + encodeURIComponent(sku), { method: 'POST', body: JSON.stringify({ rating: $('#rv-rating').value, text: $('#rv-text').value }) });
+  if (!r.ok) { $('#rv-note').className = 'note err'; $('#rv-note').textContent = r.message; return; }
+  toast('Cảm ơn bạn đã đánh giá');
+  loadReviews(sku);
+}
+
+const ACTIONS = {
+  home: () => goShop(),
+  account: () => { state.authMode = 'login'; renderAuth(); setOverlay('#auth-overlay', true); },
+  'close-auth': () => closeAuth(),
+  'auth-mode': d => { state.authMode = d.mode; renderAuth(); },
+  logout: () => logout(),
+  'to-orders-auth': () => { closeAuth(); goRoute('orders'); },
+  nav: d => { const [filters, route] = NAV_ITEMS[d.i]; filters ? goShop(filters) : goRoute(route); },
+  route: d => goRoute(d.route),
+  reset: () => goShop(),
+  page: d => { state.filters.page += Number(d.delta); loadProducts(); scrollTo(0, 0); },
+  'price-preset': d => { Object.assign(state.filters, { min: Number(d.min), max: d.max, page: 1 }); renderShop(); },
+  search: d => search(d.term),
+  'open-product': d => { $('#suggest').style.display = 'none'; openProduct(d.sku); },
+  'close-product': closeProduct,
+  size: d => chooseSize(d.size),
+  'add-to-bag': addToBag,
+  wish: d => toggleWish(d.sku),
+  'open-bag': openBag,
+  'close-bag': () => setOverlay('#bag-overlay', false),
+  qty: async d => {
+    await cartAction(`cart/set?sku=${d.sku}&size=${encodeURIComponent(d.size)}&qty=${d.qty}`, '');
+    if (d.qty === '0') toast(TEXT.bag.removed, TEXT.bag.undo, () => ACTIONS.undo());
+  },
+  undo: () => cartAction('cart/undo', TEXT.bag.undone),
+  promo: () => cartAction('cart/promo?code=' + encodeURIComponent($('#promo').value), TEXT.bag.applied),
+  checkout,
+  'to-orders': () => { setOverlay('#bag-overlay', false); goRoute('orders'); },
+  locate,
+  thumb: d => {
+    $('#gallery-main img').src = '/images/' + d.src;
+    document.querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-current', b.dataset.src === d.src));
+  },
+  'toggle-filters': () => {
+    if (state.route !== '') goShop(state.filters);
+    const sheet = $('.filters');
+    if (sheet) sheet.classList.toggle('open');
+  },
+  'toggle-insight': d => {
+    const panel = $('#insight');
+    panel.classList.toggle('on');
+    document.querySelector('.insight-btn').setAttribute('aria-expanded', panel.classList.contains('on'));
+    renderInsight();
+  },
+  'clear-filter': d => {
+    const f = state.filters;
+    if (d.key === 'price') Object.assign(f, { min: 0, max: '' });
+    else f[d.key] = DEFAULT_FILTERS[d.key];
+    if (d.key === 'q') $('#q').value = '';
+    f.page = 1;
+    renderShop();
+  },
+  'cancel-order': async d => { const r = await post('cancel?id=' + d.id); if (!r.ok) alert(r.message); renderOrders(); },
+  'process-order': async () => { const r = await post('admin/process'); renderOrders(r.message); },
+};
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'auth-form') { e.preventDefault(); authSubmit(); }
+  else if (e.target.id === 'rv-form') { e.preventDefault(); submitReview(); }
+});
+
+document.addEventListener('click', event => {
+  if (event.target.id === 'product-overlay') return closeProduct();
+  if (event.target.id === 'bag-overlay') return ACTIONS['close-bag']();
+  if (event.target.id === 'auth-overlay') return closeAuth();
+  if (!event.target.closest('.search')) $('#suggest').style.display = 'none';
+  const element = event.target.closest('[data-act]');
+  if (!element || element.tagName === 'SELECT') return;
+  if (element.tagName === 'A') event.preventDefault();
+  ACTIONS[element.dataset.act](element.dataset);
+});
+
+document.addEventListener('change', event => {
+  const el = event.target;
+  if (el.dataset.act === 'fulfillment') { state.fulfillment = el.value; openBag(); return; }
+  const name = el.dataset.filter;
+  if (!name) return;
+  state.filters[name] = el.type === 'checkbox' ? Number(el.checked) : el.value;
+  if (name === 'min') state.filters.min = Number(el.value) || 0;
+  state.filters.page = 1;
+  loadProducts();
+});
+
+document.addEventListener('input', event => {
+  if (event.target.id === 'q') {
+    clearTimeout(suggestTimer);
+    suggestTimer = setTimeout(() => showSuggestions(event.target.value), 120);
+  } else if (event.target.id === 'store-query') {
+    loadStores();
+  }
+});
+
+
+
+/* Bàn phím: Esc đóng lớp phủ; Enter hoặc Space kích hoạt phần tử có role="button" */
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeProduct(); ACTIONS['close-bag'](); return; }
+  const isActivation = event.key === 'Enter' || event.key === ' ';
+  if (isActivation && event.target.matches('[role="button"]')) { event.preventDefault(); event.target.click(); }
+});
+
+/* Ảnh lỗi hoặc thiếu tệp: tự động quay về hình minh hoạ SVG (sự kiện error không nổi bọt nên dùng capture). */
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (img.tagName !== 'IMG' || !img.dataset.sku) return;
+  const product = state.catalog[img.dataset.sku];
+  if (product) img.outerHTML = svgImage(product);
+}, true);
+
+/* =====================================================================
+   12. KHỞI TẠO
+   ===================================================================== */
+async function init() {
+  renderNav();
+  await loadMe();
+  const [stores, cart, wishlist, images] =
+    await Promise.all([api('stores'), api('cart'), api('wishlist'), api('images')]);
+  state.stores = stores.stores;
+  indexImages(images.files);
+  state.wish = new Set(wishlist.items.map(p => p.sku));
+  setCart(cart);
+  // Back/Forward and manually edited #/route links: render the route the address bar now shows.
+window.addEventListener('hashchange', () => {
+  const route = location.hash.replace('#/', '');
+  if (route !== state.route) { state.route = route; (VIEWS[route] || renderShop)(); }
+});
+goRoute(location.hash.replace('#/', ''));
+}
+/* =====================================================================
+   13. TRẢI NGHIỆM MƯỢT HƠN: biểu tượng, thông báo nhanh, bàn phím, hiệu ứng tải ảnh
+   ===================================================================== */
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.6 2.5 9.2 2.5 6.6 4.5 4.8 6.9 4.8c1.9 0 3.7 1 5.1 3 1.4-2 3.2-3 5.1-3 2.4 0 4.4 1.8 4.4 4.4 0 3.4-2.5 6.8-9.5 11.3z"/></svg>';
+const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
+TEXT.bag.removed = 'Đã xoá sản phẩm khỏi giỏ hàng.';
+
+function toast(text, label, action) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = text;
+  if (label) {
+    const b = document.createElement('button');
+    b.textContent = label; b.onclick = () => { action(); el.remove(); };
+    el.append(b);
+  }
+  $('#toast').replaceChildren(el);
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 220); }, 3200);
+}
+
+/* Lọc nhanh theo môn thể thao: một chạm, có thể cuộn ngang trên điện thoại */
+function sportChips(f) {
+  return `<div class="quick" role="group" aria-label="${TEXT.filter.sport}">${SPORTS.map(s =>
+    `<button class="chip${f.sport === s ? ' on' : ''}" aria-pressed="${f.sport === s}" data-act="sport" data-v="${s}">${sportThumb(s)}${s}</button>`).join('')}</div>`;
+}
+ACTIONS.sport = d => {
+  state.filters.sport = state.filters.sport === d.v ? '' : d.v;
+  state.filters.page = 1;
+  renderShop(); scrollTo(0, 0);
+  const on = $('.quick .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+};
+
+/* Ô tìm kiếm: mũi tên lên/xuống chọn gợi ý, Enter mở, Esc đóng, phím "/" để nhảy vào ô tìm */
+$('#q').addEventListener('keydown', e => {
+  const box = $('#suggest'), items = [...box.querySelectorAll('.item')];
+  if (e.key === 'Escape') { box.style.display = 'none'; return; }
+  const open = box.style.display === 'block' && items.length;
+  const cur = items.findIndex(x => x.classList.contains('act'));
+  if (open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault();
+    let i = cur + (e.key === 'ArrowDown' ? 1 : -1);
+    if (i >= items.length) i = -1; else if (i < -1) i = items.length - 1;
+    items.forEach((x, k) => x.classList.toggle('act', k === i));
+    if (i >= 0) { $('#q').setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView({ block: 'nearest' }); }
+    else $('#q').removeAttribute('aria-activedescendant');
+  } else if (e.key === 'Enter') {
+    if (open && cur >= 0) { e.preventDefault(); items[cur].click(); } else search($('#q').value);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }
+});
+new MutationObserver(() => $('#q').setAttribute('aria-expanded', $('#suggest').style.display === 'block'))
+  .observe($('#suggest'), { attributes: true, attributeFilter: ['style'] });
+
+/* Ảnh hiện dần khi tải xong (sự kiện load không nổi bọt nên dùng capture); đầu trang đổ bóng khi cuộn */
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ld'); }, true);
+addEventListener('scroll', () => $('header').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* =====================================================================
+   14. HIỆU ỨNG BẤM NÚT, BAY VÀO GIỎ, ĂN MỪNG KHI ĐẶT HÀNG XONG
+   ===================================================================== */
+const NO_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
+const PRESSABLE = '.btn, .icon-btn, .chip, .tabbar button, .applied button';
+
+/* Gợn sóng lan ra từ điểm bấm */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest(PRESSABLE);
+  if (!el || el.disabled || NO_MOTION.matches) return;
+  const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, ripple = document.createElement('span');
+  ripple.className = 'rip';
+  ripple.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  el.append(ripple);
+  ripple.onanimationend = () => ripple.remove();
+  if (navigator.vibrate && el.classList.contains('red')) navigator.vibrate(10);
+}, { passive: true });
+
+/* Ảnh sản phẩm bay về biểu tượng giỏ hàng khi thêm thành công */
+function flyToCart() {
+  const img = $('#gallery-main img') || $('#gallery-main svg');
+  const target = [...document.querySelectorAll('.cart-count')].find(x => x.offsetParent);
+  if (!img || !target || NO_MOTION.matches) return;
+  const a = img.getBoundingClientRect(), b = target.getBoundingClientRect(), clone = img.cloneNode(true);
+  Object.assign(clone.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px',
+    margin: 0, opacity: 1, zIndex: 70, pointerEvents: 'none', objectFit: 'contain', mixBlendMode: 'normal' });
+  document.body.append(clone);
+  const dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
+  clone.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.06)`, opacity: .5 }],
+    { duration: 650, easing: 'cubic-bezier(.5,0,.75,0)' }).onfinish = () => clone.remove();
+}
+
+/* Pháo giấy bung ra từ dấu tích khi đặt hàng thành công */
+function celebrate() {
+  if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  const mark = $('#bag .ok-mark');
+  if (!mark || NO_MOTION.matches) return;
+  const r = mark.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const colors = ['#e4002b', '#111111', '#f2c200', '#8a8d91', '#ff8a9d'];
+  for (let i = 0; i < 48; i++) {
+    const piece = document.createElement('i'), angle = Math.random() * Math.PI * 2, speed = 90 + Math.random() * 200;
+    const dx = Math.cos(angle) * speed, dy = Math.sin(angle) * speed - 90;
+    piece.className = 'cf';
+    piece.style.cssText = `left:${x}px;top:${y}px;background:${colors[i % colors.length]};width:${6 + Math.random() * 6}px;height:${10 + Math.random() * 8}px`;
+    document.body.append(piece);
+    piece.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx * 1.15}px,${dy + 280}px) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+    ], { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => piece.remove();
+  }
+}
+
+init();
+
+/* =====================================================================
+   v9 · Hiệu ứng: tiến độ cuộn, hiện thẻ khi cuộn tới, nghiêng 3D, parallax hero, zoom ảnh chi tiết
+   ===================================================================== */
+const MOTION_OK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER_OK = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const revealIO = MOTION_OK && 'IntersectionObserver' in window
+  ? new IntersectionObserver(list => list.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); revealIO.unobserve(x.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+  : null;
+function revealCards() {
+  if (!revealIO) return;
+  document.querySelectorAll('main .card:not(.in), main [data-reveal]:not(.in)').forEach((el, i) => {
+    el.style.setProperty('--d', (i % 4) * 70 + 'ms');
+    revealIO.observe(el);
+  });
+}
+if (revealIO) {
+  document.documentElement.classList.add('js-reveal');
+  new MutationObserver(revealCards).observe(document.getElementById('main'), { childList: true, subtree: true });
+}
+
+const progressBar = Object.assign(document.createElement('div'), { id: 'progress' });
+document.body.append(progressBar);
+let progressTick = false;
+addEventListener('scroll', () => {
+  if (progressTick) return;
+  progressTick = true;
+  requestAnimationFrame(() => {
+    const h = document.documentElement;
+    progressBar.style.setProperty('--p', (scrollY / Math.max(1, h.scrollHeight - innerHeight)).toFixed(4));
+    progressTick = false;
+  });
+}, { passive: true });
+
+if (MOTION_OK && HOVER_OK) {
+  const at = (e, sel) => e.target && e.target.closest ? e.target.closest(sel) : null;
+  const rel = (el, e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  document.addEventListener('pointermove', e => {
+    let el = at(e, 'main .card .image');
+    if (el) { const [x, y] = rel(el, e); el.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg'); }
+    if ((el = at(e, '.hero8'))) { const [x, y] = rel(el, e); el.style.setProperty('--mx', (x - .5).toFixed(3)); el.style.setProperty('--my', (y - .5).toFixed(3)); }
+    if ((el = at(e, '#gallery-main'))) { const [x, y] = rel(el, e); el.style.setProperty('--zx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--zy', (y * 100).toFixed(1) + '%'); }
+  });
+  document.addEventListener('pointerout', e => {
+    const el = at(e, 'main .card .image');
+    if (el && !el.contains(e.relatedTarget)) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
+  });
+}
 </script>
 </body>
 </html>

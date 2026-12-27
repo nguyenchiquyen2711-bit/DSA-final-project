@@ -1,5 +1,6 @@
 package puma.ds;
 
+/** FIFO queue on a circular array (used for the order-processing queue). O(1) enqueue/dequeue. */
 public final class Queue<T> {
     private Object[] a = new Object[16];
     private int head, n;

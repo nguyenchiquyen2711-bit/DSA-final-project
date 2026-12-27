@@ -4,7 +4,11 @@ import puma.model.Document;
 import puma.model.Fields;
 import puma.text.Tokenizer;
 
-
+/**
+ * Inverted index over title, description and body. Each distinct term owns a PostingList
+ * (docId -> packed per-field tf). Index/unindex of ONE document touches only its own terms,
+ * so add/update/delete are incremental (no full rebuild).
+ */
 public final class InvertedIndex {
     public final Trie trie = new Trie();
     private int stampCounter;
@@ -30,9 +34,11 @@ public final class InvertedIndex {
         distinctN = 0;
         for (int f = 0; f < 3; f++) {
             final int field = f;
-            Tokenizer.scan(d.field(f), (tok, s, e) -> {
+            final String text = d.field(f);
+            Tokenizer.scan(text, (tok, s, e) -> {
                 Term t = create ? trie.getOrCreate(tok) : trie.find(tok);
                 if (t == null) return;
+                if (create && t.display == null) t.display = text.substring(s, e).toLowerCase(java.util.Locale.ROOT);
                 if (t.stamp != stamp) {
                     t.stamp = stamp; t.tf[0] = t.tf[1] = t.tf[2] = 0;
                     if (distinctN == distinct.length) {

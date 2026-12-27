@@ -6,7 +6,15 @@ import puma.index.*;
 import puma.model.Document;
 import puma.model.Fields;
 
-
+/**
+ * search(query,k):
+ *   1. parse -> completed words (AND) + optional prefix word
+ *   2. prefix word: trie expansion, its postings are merged into per-document arrays (stamp trick, no hashing)
+ *   3. completed words: iterate the SHORTEST posting list, probe the others by binary search
+ *   4. score = sum over query words, over fields, of FIELD_WEIGHT * tf  (title 5, description 3, body 1)
+ *   5. keep the best k with a bounded heap; ties -> smaller external id first (deterministic)
+ * Methods are synchronized: the scratch arrays are shared, which keeps the per-query cost O(work), not O(N).
+ */
 public final class SearchEngine {
     private final DocStore store = new DocStore();
     private final InvertedIndex index = new InvertedIndex();
@@ -151,7 +159,8 @@ public final class SearchEngine {
         int m = Math.max(n, pScore.length * 2);
         pScore = new int[m]; pStamp = new int[m]; pMask = new int[m];
     }
-        /** Autocomplete: the n most frequent dictionary terms starting with the prefix (document frequency, then alphabetical). */
+
+    /** Autocomplete: the n most frequent dictionary terms starting with the prefix (document frequency, then alphabetical). */
     public synchronized String[] suggest(String prefix, int n) {
         ParsedQuery q = QueryParser.parse(prefix);
         if (q.prefix == null || n <= 0) return new String[0];
@@ -162,8 +171,57 @@ public final class SearchEngine {
         for (int i = 0; i < terms.size(); i++) top.offer(i, terms.get(i).postings.size(), 0);
         int[][] best = top.drainBestFirst();
         String[] out = new String[best[0].length];
-        for (int i = 0; i < out.length; i++) out[i] = terms.get(best[0][i]).word;
+        for (int i = 0; i < out.length; i++) out[i] = terms.get(best[0][i]).display != null ? terms.get(best[0][i]).display : terms.get(best[0][i]).word;
         return out;
+    }
+
+    /** Document frequency of a completed word (0 when unknown); used by the DSA Lab to explain a query. */
+    public synchronized int df(String word) {
+        Term t = index.trie.find(puma.text.Tokenizer.normalize(word));
+        return t == null ? 0 : t.postings.size();
+    }
+
+    /**
+     * "Did you mean": replaces every unknown word with the closest dictionary term (smallest edit distance, then the
+     * most documents, then alphabetical). Returns null when every word is known or nothing is close enough.
+     */
+    public synchronized String didYouMean(String query) {
+        ParsedQuery q = QueryParser.parse(query);
+        if (q.isEmpty()) return null;
+        StringBuilder out = new StringBuilder();
+        boolean changed = false;
+        for (int i = 0; i <= q.completed.length; i++) {
+            boolean last = i == q.completed.length;
+            String w = last ? q.prefix : q.completed[i];
+            if (w == null) break;
+            String shown = w;
+            if (!(last ? hasPrefix(w) : df(w) > 0)) {
+                String c = closest(w);
+                if (c != null) { shown = c; changed = true; }
+            }
+            out.append(shown);
+            if (!last) out.append(' ');
+        }
+        return changed ? out.toString() : null;
+    }
+
+    private boolean hasPrefix(String p) {
+        boolean[] found = {false};
+        index.trie.expand(p, t -> found[0] = true);
+        return found[0];
+    }
+
+    private String closest(String w) {
+        int max = w.length() <= 2 ? 0 : w.length() <= 5 ? 1 : 2;
+        if (max == 0) return null;
+        Term[] best = new Term[1];
+        int[] bd = {Integer.MAX_VALUE};
+        index.trie.fuzzy(w, max, (t, d) -> {
+            Term b = best[0];
+            int df = t.postings.size();
+            if (b == null || d < bd[0] || (d == bd[0] && (df > b.postings.size() || (df == b.postings.size() && t.word.compareTo(b.word) < 0)))) { best[0] = t; bd[0] = d; }
+        });
+        return best[0] == null ? null : best[0].display != null ? best[0].display : best[0].word;
     }
 
     // ---------- statistics for the GUI ----------

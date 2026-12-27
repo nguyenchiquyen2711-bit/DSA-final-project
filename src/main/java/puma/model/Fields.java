@@ -1,5 +1,6 @@
 package puma.model;
 
+/** The three indexed fields, their relevance weights and the bit masks used for "matched field(s)". */
 public final class Fields {
     public static final int TITLE = 0, DESC = 1, BODY = 2;
     public static final int[] WEIGHT = {5, 3, 1};

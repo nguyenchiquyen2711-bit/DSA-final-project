@@ -2,6 +2,7 @@ package puma.shop;
 
 import puma.ds.StringIntMap;
 
+/** Stock per (store, sku, size) kept in a hash map. Store id "WEB" is the online warehouse. */
 public final class Inventory {
     private final StringIntMap stock = new StringIntMap();
 
@@ -11,6 +12,7 @@ public final class Inventory {
     public void set(String store, String sku, String size, int qty) { stock.put(key(store, sku, size), Math.max(qty, 0)); }
     public void add(String store, String sku, String size, int qty) { set(store, sku, size, get(store, sku, size) + qty); }
 
+    /** Atomically removes qty if available. */
     public boolean take(String store, String sku, String size, int qty) {
         int have = get(store, sku, size);
         if (qty <= 0 || have < qty) return false;

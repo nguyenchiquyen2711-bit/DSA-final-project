@@ -1,112 +1,266 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A01 · Full-Text Search & Live Autocomplete</title>
+<title>PUMA · DSA Lab</title>
+<meta name="description" content="Bảng điều khiển DSA Lab: theo dõi chỉ mục tìm kiếm, cây AVL, độ trễ và chạy benchmark cho cửa hàng PUMA.">
 <style>
-  :root { --bg:#f5f5f5; --card:#fff; --ink:#111; --mute:#666; --line:#ddd; --accent:#e4002b; --mark:#ffe36e; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --card:#1e1e1e; --ink:#eee; --mute:#999; --line:#333; --mark:#6b5a00; } }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
-  header { background:#000; color:#fff; padding:14px 24px; font-weight:700; letter-spacing:.5px; }
-  header span { color:var(--accent); }
-  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 24px; max-width:1200px; margin:auto; }
-  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:14px; }
-  h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; color:var(--mute); letter-spacing:.6px; }
-  input, textarea, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:7px 9px; }
-  input, textarea { width:100%; margin-bottom:6px; }
-  button { cursor:pointer; } button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  #q { font-size:18px; padding:10px 12px; }
-  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-  dl { display:grid; grid-template-columns: 1fr auto; margin:0; gap:2px 10px; } dt { color:var(--mute); } dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
-  mark { background:var(--mark); color:inherit; border-radius:2px; padding:0 1px; }
-  .hit { border-bottom:1px solid var(--line); padding:10px 0; } .hit:last-child { border:0; }
-  .hit .t { font-size:16px; font-weight:600; } .meta { color:var(--mute); font-size:12px; margin:2px 0; }
-  .badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; background:var(--accent); color:#fff; margin-right:4px; }
-  .snip { color:var(--mute); } .ok { color:#16a34a; } .bad { color:var(--accent); }
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+:root{--bg:#f6f6f4;--card:#fff;--ink:#111;--mute:#5c5c5c;--line:#e2e2de;--red:#e4002b;--ok:#0a7d33;--warn:#a15c00;--r:12px;--ease:cubic-bezier(.2,.7,.2,1);--disp:Barlow,"Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:12px max(20px,calc((100vw - 1200px)/2));background:#000;color:#fff}
+.top b{font:700 28px/1 var(--disp);font-style:italic}.top span{color:#bdbdbd}.top a{margin-left:auto;color:#fff;text-underline-offset:3px}
+main{max-width:1200px;margin:auto;padding:28px 20px 72px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:700 36px/1.2 var(--disp);text-transform:uppercase}.sub{margin:4px 0 20px;max-width:70ch;color:var(--mute)}
+h2{margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.3}
+[role=tablist]{display:flex;gap:4px;margin-bottom:24px;border-bottom:1px solid var(--line);overflow-x:auto}
+[role=tab]{flex:none;padding:12px 18px;border:0;border-bottom:3px solid transparent;background:none;font:inherit;font-weight:500;color:var(--mute);cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--red)}
+.panel[hidden]{display:none}.panel{animation:in .25s var(--ease)}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.box{margin-top:16px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.mute{color:var(--mute)}.empty{margin:0;padding:28px 0;text-align:center;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}.kpi.sk{min-height:112px}
+.kpi .l{font-size:13px;color:var(--mute)}.kpi .v{font:700 36px/1.15 var(--disp);font-variant-numeric:tabular-nums}.kpi .n{font-size:13px;color:var(--mute)}
+.sk{background:linear-gradient(90deg,#eee,#f8f8f8,#eee);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.split{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}.two{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
+.bar{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:7px 0}.bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ink);transform-origin:left;animation:gr .6s var(--ease) backwards}.bar.top i{background:var(--red)}@keyframes gr{from{transform:scaleX(0)}}
+.diag{margin:0 0 14px;padding:0;list-style:none}.diag li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.st{font-weight:600}.st::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--red)}
+.tbl{margin-top:16px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}.tbl h2{padding:16px 16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px}tr:last-child td{border:0}th:first-child,td:first-child,td.l,th.l{text-align:left}td.l{white-space:normal;min-width:200px}
+code{font:13px ui-monospace,Consolas,monospace;background:#f0f0ee;padding:2px 6px;border-radius:5px}
+.duo{display:grid;gap:3px;width:120px}.duo i{display:block;height:6px;border-radius:3px;background:#c9c9c4}.duo i.a{background:var(--red)}
+input,textarea,select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}input,textarea{width:100%;margin-bottom:8px}
+#q{font-size:17px;padding:11px 13px}label{display:inline-flex;align-items:center;gap:8px}label select{width:auto}
+.btn{padding:9px 16px;border:1px solid var(--ink);border-radius:8px;background:#fff;font:inherit;font-weight:500;color:inherit;cursor:pointer;transition:transform .15s var(--ease),background-color .15s}
+.btn:hover:not(:disabled){background:#eee}.btn:active:not(:disabled){transform:scale(.97)}.btn:disabled{opacity:.5;cursor:wait}.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover:not(:disabled){background:#c70025}
+mark{background:#ffe36e;color:inherit;border-radius:2px}.hit{padding:10px 0;border-bottom:1px solid var(--line)}.hit:last-child{border:0}.hit .t{font-weight:600}.meta{font-size:13px;color:var(--mute)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border:1px solid var(--line);border-radius:12px;font-size:13px}.warnbox{padding:12px 14px;border-left:4px solid var(--warn);background:#fff7e8;border-radius:6px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.split,.two{grid-template-columns:1fr}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>PUMA <span>·</span> A01 Full-Text Search &amp; Live Autocomplete</header>
+<div class="top"><b>PUMA</b><span>DSA Lab</span><a href="/">Về cửa hàng</a></div>
 <main>
-  <div>
-    <div class="card"><h3>Index &amp; speed</h3>
-      <dl id="stats"></dl><hr style="border:0;border-top:1px solid var(--line)"><dl id="qstats"></dl></div>
-    <div class="card"><h3>Import collection (.jsonl / .csv)</h3>
-      <input type="file" id="file" accept=".jsonl,.json,.csv,.txt"><div id="imp" class="meta"></div></div>
-    <div class="card"><h3>Add / edit / delete document</h3>
-      <input id="id" placeholder="id"><input id="title" placeholder="title"><input id="desc" placeholder="description">
-      <textarea id="content" rows="5" placeholder="content (body)"></textarea>
-      <div class="row"><button class="primary" id="add">Add</button><button id="upd">Update</button><button id="del">Delete</button><button id="clr">Clear</button></div>
-      <div id="msg" class="meta"></div></div>
+  <div class="head"><div><h1>Bảng điều khiển DSA Lab</h1>
+    <p class="sub">Theo dõi chỉ mục tìm kiếm, cây AVL và độ trễ của cả cửa hàng. Chạy benchmark để kiểm tra đúng/sai và so sánh trước, sau khi tối ưu.</p></div>
+    <button class="btn" id="export" hidden>Xuất JSON</button></div>
+  <div role="tablist" aria-label="Các công cụ của DSA Lab">
+    <button role="tab" data-tab="tong-quan" id="t-tong-quan" aria-controls="tong-quan">Tổng quan</button>
+    <button role="tab" data-tab="benchmark" id="t-benchmark" aria-controls="benchmark">Benchmark</button>
+    <button role="tab" data-tab="quy-mo" id="t-quy-mo" aria-controls="quy-mo">Quy mô</button>
+    <button role="tab" data-tab="truy-van" id="t-truy-van" aria-controls="truy-van">Truy vấn</button>
+    <button role="tab" data-tab="tai-lieu" id="t-tai-lieu" aria-controls="tai-lieu">Tài liệu</button>
   </div>
-  <div>
-    <div class="card">
-      <input id="q" placeholder="Type to search, e.g. binary sea" autofocus autocomplete="off">
-      <div class="row"><label>Top <select id="k"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label>
-        <button id="cmp">Compare with brute-force scan</button><span id="cmpres" class="meta"></span></div>
+
+  <section class="panel" id="tong-quan" role="tabpanel" aria-labelledby="t-tong-quan">
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+    <div class="two">
+      <div class="box"><h2>Sản phẩm theo môn thể thao</h2><div id="sport"></div></div>
+      <div class="box"><h2>Chẩn đoán</h2><ul class="diag" id="diag"></ul><button class="btn" data-go="benchmark">Chạy benchmark đầy đủ</button></div>
     </div>
-    <div class="card"><div id="summary" class="meta"></div><div id="hits"></div></div>
-  </div>
+  </section>
+
+  <section class="panel" id="benchmark" role="tabpanel" aria-labelledby="t-benchmark" hidden>
+    <div class="box row"><label>Số lần lặp mỗi truy vấn <select id="runs"><option>5</option><option selected>20</option><option>50</option><option>100</option></select></label>
+      <button class="btn p" id="run">Chạy benchmark</button><span class="mute" id="bmsg" role="status"></span></div>
+    <div id="bres"><div class="box"><p class="empty">Chưa có kết quả. Chọn số lần lặp rồi bấm “Chạy benchmark”.</p></div></div>
+  </section>
+
+  <section class="panel" id="quy-mo" role="tabpanel" aria-labelledby="t-quy-mo" hidden>
+    <div class="box row"><label>Số tài liệu <select id="docs"><option value="1000">1.000</option><option value="10000" selected>10.000</option><option value="100000">100.000</option><option value="200000">200.000</option></select></label>
+      <button class="btn p" id="scale">Đo quy mô</button><button class="btn" id="scale2">Đo 10.000 rồi 100.000</button><span class="mute" id="smsg" role="status"></span></div>
+    <p class="meta">Mỗi lần đo dựng một chỉ mục riêng từ dữ liệu giả lập, không ảnh hưởng cửa hàng. 100.000 tài liệu mất vài chục giây và vài trăm MB RAM. Muốn đo 1.000.000 tài liệu, chạy <code>java -Xmx8g -cp out puma.Bench 1000000</code>.</p>
+    <div id="sres"><div class="box"><p class="empty">Chưa có kết quả. Chọn số tài liệu rồi bấm “Đo quy mô”.</p></div></div>
+  </section>
+
+  <section class="panel" id="truy-van" role="tabpanel" aria-labelledby="t-truy-van" hidden>
+    <div class="split">
+      <div class="box"><input id="q" placeholder="Gõ để tìm, ví dụ: giày chạy bộ ni" autocomplete="off" aria-label="Truy vấn tìm kiếm">
+        <div class="row"><label>Top <select id="k"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label>
+          <button class="btn" id="cmp">So sánh với quét tuần tự</button></div><div id="cmpres" class="meta" role="status"></div>
+        <div id="summary" class="meta" style="margin-top:10px"></div><div id="hits"></div></div>
+      <div class="box"><h2>Giải thích truy vấn</h2><div id="explain" class="mute">Gõ một truy vấn để xem chỉ mục xử lý ra sao.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tai-lieu" role="tabpanel" aria-labelledby="t-tai-lieu" hidden>
+    <div class="warnbox">Chỉ mục này cũng là chỉ mục tìm kiếm của cửa hàng. Xoá hoặc sửa tài liệu mã sản phẩm sẽ làm cửa hàng không tìm thấy sản phẩm đó nữa (danh sách duyệt vẫn còn). Chỉ thử trên tài liệu mới. Chỉ tài khoản quản trị mới sửa được: hãy đăng nhập ở trang cửa hàng (cùng trình duyệt) trước.</div>
+    <div class="two">
+      <div class="box"><h2>Thêm, sửa, xoá tài liệu</h2>
+        <input id="id" placeholder="Mã tài liệu" aria-label="Mã tài liệu"><input id="title" placeholder="Tiêu đề" aria-label="Tiêu đề"><input id="desc" placeholder="Mô tả" aria-label="Mô tả">
+        <textarea id="content" rows="5" placeholder="Nội dung" aria-label="Nội dung"></textarea>
+        <div class="row"><button class="btn p" id="add">Thêm</button><button class="btn" id="upd">Cập nhật</button><button class="btn" id="del">Xoá</button><button class="btn" id="clr">Xoá form</button></div>
+        <div id="msg" class="meta" role="status"></div></div>
+      <div class="box"><h2>Nhập bộ dữ liệu (.jsonl / .csv)</h2><input type="file" id="file" accept=".jsonl,.json,.csv,.txt" aria-label="Chọn tệp"><div id="imp" class="meta" role="status"></div></div>
+    </div>
+  </section>
 </main>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const FIELD_LABEL = {1:'description', 2:'body', '-1':'description (start)'};
-let ctl;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const get = async u => (await fetch(u)).json();
+const auth = () => { try { const t = JSON.parse(localStorage.getItem('puma_token')); return t ? { 'X-Token': t } : {}; } catch (e) { return {}; } };
+const fmt = n => Number(n).toLocaleString('vi-VN');
+const ms = v => v < 0.001 ? '<0,001' : v.toLocaleString('vi-VN', { maximumFractionDigits: v < 1 ? 3 : 2 });
+const TABS = ['tong-quan', 'benchmark', 'quy-mo', 'truy-van', 'tai-lieu'];
+let overview = null, quick = null, lastBench = null; const hist = [], scaleRuns = [];
 
-async function search() {                       // fires on EVERY keystroke; stale requests are aborted
+function show(id) {
+  if (!TABS.includes(id)) id = TABS[0];
+  $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === id));
+  TABS.forEach(t => { $('#' + t).hidden = t !== id; });
+  $('#export').hidden = !((id === 'benchmark' && lastBench) || (id === 'quy-mo' && scaleRuns.length));
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+}
+$('[role=tablist]').onclick = e => { const t = e.target.closest('[role=tab]'); if (t) show(t.dataset.tab); };
+$('[role=tablist]').onkeydown = e => {
+  const i = TABS.indexOf(location.hash.slice(1)), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { show(TABS[(Math.max(i, 0) + d + TABS.length) % TABS.length]); $('[aria-selected=true]').focus(); }
+};
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* ---------- Tổng quan (Dashboard: chỉ đọc) ---------- */
+function bars(sel, o) {
+  const rows = Object.entries(o).sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+  $(sel).innerHTML = rows.map(([k, v], i) => `<div class="bar${i ? '' : ' top'}"><span>${esc(k)}</span><i style="width:${Math.max(2, 100 * v / max)}%"></i><b>${fmt(v)}</b></div>`).join('');
+}
+function diagnose() {
+  const o = overview, s = o.shop, d = [];
+  d.push(s.avl.valid && s.avl.height <= s.avl.max ? ['ok', 'Ổn', `Cây AVL cân bằng: cao ${s.avl.height}, giới hạn lý thuyết ${s.avl.max}.`] : ['bad', 'Lỗi', `Cây AVL bất thường: cao ${s.avl.height}, hợp lệ = ${s.avl.valid}.`]);
+  const b = lastBench || quick;
+  if (!b) d.push(['warn', 'Đang đo', 'Đang đối chiếu chỉ mục với quét tuần tự…']);
+  else {
+    const good = b.search.every(x => x.same), avg = b.search.reduce((a, x) => a + x.scanAvg / Math.max(x.indexAvg, 1e-6), 0) / b.search.length;
+    d.push(good ? ['ok', 'Ổn', `Chỉ mục khớp quét tuần tự ở ${b.search.length}/${b.search.length} truy vấn mẫu; nhanh hơn trung bình ×${avg.toFixed(1)}.`] : ['bad', 'Lỗi', 'Chỉ mục cho kết quả khác quét tuần tự ở ít nhất một truy vấn mẫu.']);
+    const slow = [...b.shop].sort((x, y) => y.avg - x.avg)[0];
+    if (slow) d.push(['ok', 'Ổn', `Truy vấn cửa hàng chậm nhất: “${slow.q}” ${ms(slow.avg)} ms.`]);
+  }
+  const miss = s.products - s.photos;
+  d.push(miss ? ['warn', 'Chú ý', `${fmt(miss)} sản phẩm chưa có ảnh riêng (đang hiện ô PUMA).`] : ['ok', 'Ổn', 'Mọi sản phẩm đều có ảnh riêng.']);
+  const pct = Math.round(100 * o.jvm.usedMb / o.jvm.maxMb);
+  d.push(pct > 80 ? ['warn', 'Chú ý', `JVM dùng ${pct}% bộ nhớ tối đa.`] : ['ok', 'Ổn', `JVM dùng ${o.jvm.usedMb}/${o.jvm.maxMb} MB (${pct}%).`]);
+  d.push(s.pendingOrders > 0 ? ['warn', 'Chú ý', `${s.pendingOrders} đơn hàng đang chờ trong hàng đợi.`] : ['ok', 'Ổn', `Hàng đợi đơn trống (${s.orders} đơn đã tạo).`]);
+  $('#diag').innerHTML = d.map(([c, l, t]) => `<li><span class="st ${c}">${l}</span><span>${t}</span></li>`).join('');
+}
+async function loadOverview() {
+  $('#kpis').innerHTML = '<div class="kpi sk"></div>'.repeat(5);
+  overview = await get('/api/lab/overview');
+  const e = overview.engine, s = overview.shop;
+  const tiles = [['Sản phẩm', fmt(s.products), `${fmt(s.onSale)} đang giảm giá`], ['Từ khoá trong chỉ mục', fmt(e.terms), `${fmt(e.postings)} posting · ${fmt(e.trieNodes)} nút Trie`],
+    ['Chiều cao cây AVL', s.avl.height, `tối thiểu ${s.avl.min}, tối đa lý thuyết ${s.avl.max}`], ['Bộ nhớ chỉ mục', (e.indexBytes / 1048576).toFixed(1) + ' MB', `JVM ${overview.jvm.usedMb}/${overview.jvm.maxMb} MB`],
+    ['Sản phẩm có ảnh thật', Math.round(100 * s.photos / Math.max(1, s.products)) + '%', `${fmt(s.products - s.photos)} chưa có ảnh riêng`]];
+  $('#kpis').innerHTML = tiles.map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+  bars('#sport', s.sport); diagnose();
+  quick = await get('/api/lab/bench?runs=5'); diagnose();
+}
+
+/* ---------- Benchmark (chạy báo cáo) ---------- */
+const bar = (v, max) => Math.max(2, 100 * v / max).toFixed(1);
+function renderBench(b) {
+  const max = Math.max(...b.search.map(x => x.scanAvg), 1e-6), total = b.search.reduce((a, x) => a + x.indexAvg, 0), prev = hist[hist.length - 1];
+  hist.push(total);
+  const delta = prev ? `${((total / prev - 1) * 100).toFixed(1)}% so với lần chạy trước (${total <= prev ? 'nhanh hơn hoặc bằng' : 'chậm hơn'})` : 'Lần chạy đầu tiên, dùng làm mốc so sánh';
+  const search = b.search.map(x => `<tr><td><code>${esc(x.q.trimEnd())}</code>${x.q.endsWith(' ') ? ' <span class="meta">từ trọn vẹn</span>' : ''}</td><td class="l">${esc(x.note)}</td><td>${fmt(x.matches)}</td><td>${fmt(x.visits)}</td>
+    <td>${ms(x.indexAvg)}</td><td>${ms(x.indexP95)}</td><td>${ms(x.scanAvg)}</td><td>×${(x.scanAvg / Math.max(x.indexAvg, 1e-6)).toFixed(1)}</td>
+    <td><span class="duo" aria-hidden="true"><i class="a" style="width:${bar(x.indexAvg, max)}%"></i><i style="width:${bar(x.scanAvg, max)}%"></i></span></td><td class="${x.same ? 'ok' : 'bad'}">${x.same ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
+  const rows = (a, f) => a.map(f).join('') || '<tr><td colspan="4" class="l">Không có dữ liệu.</td></tr>';
+  $('#bres').innerHTML = `<div class="box"><b>${ms(total)} ms</b> tổng thời gian ${b.search.length} truy vấn qua chỉ mục (trung bình ${b.runs} lần) · ${delta} · ${b.search.every(x => x.same) ? '<span class="ok">tất cả khớp quét tuần tự</span>' : '<span class="bad">có truy vấn KHÁC quét tuần tự</span>'}</div>
+  <div class="tbl"><h2>Tìm kiếm toàn văn: chỉ mục đảo + Trie so với quét tuần tự</h2><table><thead><tr><th>Truy vấn</th><th class="l">Điều được đo</th><th>Khớp</th><th>Posting duyệt</th><th>Chỉ mục (ms)</th><th>p95</th><th>Quét (ms)</th><th>Nhanh hơn</th><th>Chỉ mục / quét</th><th>Đúng?</th></tr></thead><tbody>${search}</tbody></table></div>
+  <div class="tbl"><h2>Gợi ý tự động (Trie)</h2><table><thead><tr><th>Tiền tố</th><th>Số gợi ý</th><th>TB (ms)</th><th>p95 (ms)</th></tr></thead><tbody>${rows(b.suggest, x => `<tr><td><code>${esc(x.q)}</code></td><td>${x.terms}</td><td>${ms(x.avg)}</td><td>${ms(x.p95)}</td></tr>`)}</tbody></table></div>
+  <div class="tbl"><h2>Truy vấn của cửa hàng (đầu đến cuối: lọc, sắp xếp, phân trang)</h2><table><thead><tr><th>Kịch bản</th><th>Kết quả</th><th>TB (ms)</th><th>p95 (ms)</th></tr></thead><tbody>${rows(b.shop, x => `<tr><td>${esc(x.q)}</td><td>${fmt(x.total)}</td><td>${ms(x.avg)}</td><td>${ms(x.p95)}</td></tr>`)}</tbody></table></div>`;
+}
+$('#run').onclick = async () => {
+  const btn = $('#run'); btn.disabled = true; $('#bmsg').textContent = 'Đang chạy…';
+  const t0 = performance.now();
+  try { lastBench = await get('/api/lab/bench?runs=' + $('#runs').value); renderBench(lastBench); $('#bmsg').textContent = `Xong sau ${((performance.now() - t0) / 1000).toFixed(1)} giây.`; $('#export').hidden = false; if (overview) diagnose(); }
+  catch (e) { $('#bmsg').textContent = 'Không chạy được benchmark: ' + e.message; }
+  btn.disabled = false;
+};
+$('#export').onclick = () => {
+  const a = Object.assign(document.createElement('a'), { download: location.hash === '#quy-mo' ? 'quy-mo.json' : 'benchmark.json', href: URL.createObjectURL(new Blob([JSON.stringify(location.hash === '#quy-mo' ? scaleRuns : lastBench, null, 2)], { type: 'application/json' })) });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* ---------- Truy vấn + giải thích ---------- */
+const FIELD = { 1: 'mô tả', 2: 'nội dung', '-1': 'mô tả (đầu)' };
+let ctl;
+async function search() {
   if (ctl) ctl.abort(); ctl = new AbortController();
+  const text = $('#q').value;
   try {
-    const r = await fetch(`/api/search?q=${encodeURIComponent($('#q').value)}&k=${$('#k').value}`, {signal: ctl.signal});
-    const j = await r.json(), q = $('#q').value.trim();
-    $('#summary').textContent = q ? `${j.totalMatches.toLocaleString()} matching documents, showing ${j.hits.length}` : 'Type something to search.';
-    $('#hits').innerHTML = j.hits.map(h => `<div class="hit">
-        <div class="t">${h.titleHtml || '(no title)'}</div>
-        <div class="meta">${h.fields.map(f=>`<span class="badge">${f}</span>`).join('')} id ${esc(h.id)} · score ${h.score}
-          · <a href="#" data-id="${esc(h.id)}">edit</a></div>
-        <div class="snip">${FIELD_LABEL[h.snippetField]}: ${h.snippetHtml}</div></div>`).join('');
-    kv('#qstats', {'Query time': j.tookMs + ' ms', 'Posting entries visited': j.postingVisits.toLocaleString(),
-                   'Terms from prefix expansion': j.expandedTerms});
-  } catch (e) { if (e.name !== 'AbortError') console.error(e); }
-}
-function kv(sel, o) { $(sel).innerHTML = Object.entries(o).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(''); }
-async function stats() {
-  const s = await (await fetch('/api/stats')).json();
-  kv('#stats', {'Documents': s.docs.toLocaleString(), 'Distinct terms': s.terms.toLocaleString(),
-    'Trie nodes': s.trieNodes.toLocaleString(), 'Posting entries': s.postings.toLocaleString(),
-    'Index RAM (est.)': (s.indexBytes/1048576).toFixed(1) + ' MB', 'Raw text': (s.textChars/1048576).toFixed(1) + ' M chars'});
-}
-async function doc(method) {
-  const d = {id: $('#id').value, title: $('#title').value, description: $('#desc').value, content: $('#content').value};
-  const url = '/api/doc' + (method === 'DELETE' ? '?id=' + encodeURIComponent(d.id) : '');
-  const j = await (await fetch(url, {method, body: method === 'DELETE' ? undefined : JSON.stringify(d)})).json();
-  $('#msg').innerHTML = `<span class="${j.ok ? 'ok' : 'bad'}">${esc(j.message)}</span>`;
-  stats(); search();
+    const [j, x] = await Promise.all([fetch(`/api/search?q=${encodeURIComponent(text)}&k=${$('#k').value}`, { signal: ctl.signal }).then(r => r.json()), get('/api/lab/explain?q=' + encodeURIComponent(text))]);
+    $('#summary').textContent = text.trim() ? `${fmt(j.totalMatches)} tài liệu khớp, hiện ${j.hits.length} · ${j.tookMs} ms` : 'Gõ để tìm kiếm.';
+    if (j.didYouMean) $('#summary').insertAdjacentHTML('beforeend', ` · Ý bạn là <a href="#" data-fix="${esc(j.didYouMean)}">${esc(j.didYouMean)}</a>?`);
+    $('#hits').innerHTML = j.hits.map(h => `<div class="hit"><div class="t">${h.titleHtml || '(không có tiêu đề)'}</div><div class="meta">${h.fields.map(f => `<span class="chip">${f}</span>`).join('')} mã ${esc(h.id)} · điểm ${h.score}</div><div class="meta">${FIELD[h.snippetField]}: ${h.snippetHtml}</div></div>`).join('');
+    const words = x.completed.map(c => `<span class="chip">${esc(c.word)} · ${fmt(c.df)} tài liệu</span>`).join('') || '<span class="mute">không có</span>';
+    const pre = x.prefix ? `<p><b>Tiền tố đang gõ:</b> <code>${esc(x.prefix.text)}</code>, Trie mở rộng thành ${fmt(x.expanded)} từ. Phổ biến nhất:<br>${x.prefix.top.map(c => `<span class="chip">${esc(c.word)} · ${fmt(c.df)}</span>`).join('')}</p>` : '';
+    const plan = [x.shortest ? `Duyệt danh sách ngắn nhất “${esc(x.shortest)}”${x.completed.length > 1 ? `, dò nhị phân ${x.completed.length - 1} danh sách còn lại` : ''}.` : '', x.prefix ? 'Gộp posting của các từ mở rộng theo tiền tố.' : '', 'Giữ top-k bằng heap; điểm = trọng số trường (tiêu đề 5, mô tả 3, nội dung 1) × tần suất.'].filter(Boolean);
+    $('#explain').innerHTML = text.trim() ? `<p><b>Từ trọn vẹn (AND):</b><br>${words}</p>${pre}<p><b>Kế hoạch:</b></p><ol>${plan.map(p => `<li>${p}</li>`).join('')}</ol><p class="meta">Duyệt ${fmt(x.visits)} posting · ${x.ms} ms</p>` : 'Gõ một truy vấn để xem chỉ mục xử lý ra sao.';
+  } catch (e) { if (e.name !== 'AbortError') $('#summary').textContent = 'Lỗi: ' + e.message; }
 }
 $('#q').oninput = search; $('#k').onchange = search;
-$('#add').onclick = () => doc('POST'); $('#upd').onclick = () => doc('PUT'); $('#del').onclick = () => doc('DELETE');
-$('#clr').onclick = () => ['#id','#title','#desc','#content'].forEach(s => $(s).value = '');
-$('#hits').onclick = async e => {
-  const id = e.target.dataset && e.target.dataset.id; if (!id) return; e.preventDefault();
-  const j = await (await fetch('/api/doc?id=' + encodeURIComponent(id))).json();
-  $('#id').value = j.id; $('#title').value = j.title; $('#desc').value = j.description; $('#content').value = j.content;
-};
+$('#summary').onclick = e => { const a = e.target.closest('[data-fix]'); if (a) { e.preventDefault(); $('#q').value = a.dataset.fix; search(); } };
 $('#cmp').onclick = async () => {
-  const j = await (await fetch(`/api/compare?q=${encodeURIComponent($('#q').value)}&k=${$('#k').value}`)).json();
-  $('#cmpres').innerHTML = j.same
-    ? `<span class="ok">identical to oracle</span> · index ${j.indexMs} ms vs scan ${j.oracleMs} ms (×${j.speedup})`
-    : `<span class="bad">MISMATCH: ${esc(j.diff)}</span>`;
+  const j = await get(`/api/compare?q=${encodeURIComponent($('#q').value)}&k=${$('#k').value}`);
+  $('#cmpres').innerHTML = j.same ? `<span class="ok">Khớp quét tuần tự</span> · chỉ mục ${j.indexMs} ms, quét ${j.oracleMs} ms (×${j.speedup})` : `<span class="bad">KHÁC: ${esc(j.diff)}</span>`;
 };
+
+/* ---------- Tài liệu ---------- */
+async function doc(method) {
+  const d = { id: $('#id').value, title: $('#title').value, description: $('#desc').value, content: $('#content').value };
+  const j = await (await fetch('/api/doc' + (method === 'DELETE' ? '?id=' + encodeURIComponent(d.id) : ''), { method, headers: auth(), body: method === 'DELETE' ? undefined : JSON.stringify(d) })).json();
+  $('#msg').innerHTML = `<span class="${j.ok ? 'ok' : 'bad'}">${esc(j.message)}</span>`;
+  loadOverview(); search();
+}
+$('#add').onclick = () => doc('POST'); $('#upd').onclick = () => doc('PUT'); $('#del').onclick = () => doc('DELETE');
+$('#clr').onclick = () => ['#id', '#title', '#desc', '#content'].forEach(s => $(s).value = '');
 $('#file').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return; $('#imp').textContent = 'importing…';
-  const j = await (await fetch('/api/import?format=' + (f.name.endsWith('.csv') ? 'csv' : 'jsonl'), {method: 'POST', body: await f.text()})).json();
-  $('#imp').textContent = `added ${j.added}, skipped ${j.skipped} (duplicate/empty id or bad line) in ${j.ms} ms`;
-  stats(); search();
+  const f = e.target.files[0]; if (!f) return; $('#imp').textContent = 'Đang nhập…';
+  const j = await (await fetch('/api/import?format=' + (f.name.endsWith('.csv') ? 'csv' : 'jsonl'), { method: 'POST', headers: auth(), body: await f.text() })).json();
+  if (j.ok === false) { $('#imp').textContent = j.message; return; }
+  $('#imp').textContent = `Đã thêm ${j.added}, bỏ qua ${j.skipped} (trùng mã, thiếu mã hoặc dòng lỗi) trong ${j.ms} ms.`; loadOverview();
 };
-stats(); search();
+
+/* ---------- Quy mô (10.000, 100.000 tài liệu…) ---------- */
+function renderScale() {
+  const ok = r => r.allSame && r.sameAfterUpdates, sp = r => r.queries.reduce((a, x) => a + x.scan, 0) / Math.max(1e-9, r.queries.reduce((a, x) => a + x.indexAvg, 0));
+  const rows = scaleRuns.map(r => `<tr><td>${fmt(r.docs)}</td><td>${(r.buildMs / 1000).toFixed(2)}</td><td>${fmt(Math.round(r.docsPerSec))}</td><td>${r.indexMb.toFixed(1)}</td><td>${fmt(r.terms)}</td>
+    <td>${ms(r.p50)}</td><td>${ms(r.p95)}</td><td>${ms(r.p99)}</td><td>${ms(r.queries.reduce((a, x) => a + x.scan, 0) / r.queries.length)}</td><td>×${sp(r).toFixed(0)}</td>
+    <td>${ms(r.addMs)} / ${ms(r.updateMs)} / ${ms(r.deleteMs)}</td><td class="${ok(r) ? 'ok' : 'bad'}">${ok(r) ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
+  const last = scaleRuns[scaleRuns.length - 1];
+  const detail = last.queries.map(x => `<tr><td><code>${esc(x.q.trimEnd())}</code></td><td>${fmt(x.matches)}</td><td>${ms(x.indexAvg)}</td><td>${ms(x.scan)}</td><td>×${(x.scan / Math.max(x.indexAvg, 1e-9)).toFixed(0)}</td><td class="${x.same ? 'ok' : 'bad'}">${x.same ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
+  $('#sres').innerHTML = `<div class="tbl"><h2>Tổng hợp theo quy mô</h2><table><thead><tr><th>Số tài liệu</th><th>Dựng (s)</th><th>Tài liệu/giây</th><th>Chỉ mục (MB)</th><th>Từ khoá</th><th>p50 (ms)</th><th>p95 (ms)</th><th>p99 (ms)</th><th>Quét TB (ms)</th><th>Nhanh hơn</th><th>Thêm / sửa / xoá (ms)</th><th>Đúng?</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="tbl"><h2>Chi tiết lần đo ${fmt(last.docs)} tài liệu · gợi ý Trie p50 ${ms(last.suggestP50)} ms, p95 ${ms(last.suggestP95)} ms · bộ nhớ heap ${last.heapMb.toFixed(0)} MB</h2><table><thead><tr><th>Truy vấn</th><th>Khớp</th><th>Chỉ mục TB (ms)</th><th>Quét (ms)</th><th>Nhanh hơn</th><th>Đúng?</th></tr></thead><tbody>${detail}</tbody></table></div>`;
+}
+async function runScale(sizes) {
+  const btns = [$('#scale'), $('#scale2')]; btns.forEach(b => { b.disabled = true; });
+  try {
+    for (const n of sizes) {
+      $('#smsg').textContent = `Đang đo ${fmt(n)} tài liệu… có thể mất vài chục giây.`;
+      const r = await get('/api/lab/scale?docs=' + n);
+      if (r.ok === false) throw new Error(r.message);
+      scaleRuns.push(r); renderScale(); $('#export').hidden = false;
+    }
+    $('#smsg').textContent = 'Xong.';
+  } catch (e) { $('#smsg').textContent = 'Không đo được: ' + e.message; }
+  btns.forEach(b => { b.disabled = false; });
+}
+$('#scale').onclick = () => runScale([+$('#docs').value]);
+$('#scale2').onclick = () => runScale([10000, 100000]);
+
+show(location.hash.slice(1)); loadOverview();
 </script>
 </body>
 </html>

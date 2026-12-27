@@ -1,5 +1,6 @@
 package puma.shop;
 
+/** A physical PUMA store (or the virtual online warehouse WEB). */
 public final class Store {
     public static final String ONLINE = "WEB";
     public final String id, name, city, address, phone, hours;
@@ -12,6 +13,7 @@ public final class Store {
         this.hours = hours; this.lat = lat; this.lng = lng; this.services = services;
     }
 
+    /** Great-circle distance in km (haversine). */
     public static double km(double lat1, double lng1, double lat2, double lng2) {
         double r = 6371, p1 = Math.toRadians(lat1), p2 = Math.toRadians(lat2);
         double dp = p2 - p1, dl = Math.toRadians(lng2 - lng1);

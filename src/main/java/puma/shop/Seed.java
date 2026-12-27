@@ -2,6 +2,7 @@ package puma.shop;
 
 import java.util.Random;
 
+/** Deterministic sample catalogue + stores (sample data, not official PUMA data). */
 public final class Seed {
     private Seed() {}
 

@@ -1,0 +1,16 @@
+HUONG DAN TAI DU 162 ANH PUMA
+================================
+
+1. Mo CMD tai thu muc DSA-final-project.
+2. Chay: py download_product_images.py
+3. Cho script tai xong va doc IMAGE_DOWNLOAD_REPORT.txt.
+4. Chay: run.bat
+5. Mo: http://localhost:8080/
+
+Neu CMD dang o thu muc cha DSA_PUMA_v6_plus_100_PUMA_images, chay:
+  cd DSA-final-project
+  py download_product_images.py
+  run.bat
+
+Script se them 100 SKU vao danh muc va tai 162 anh vao web/images.
+1.000 san pham SMP giu nguyen image rong.

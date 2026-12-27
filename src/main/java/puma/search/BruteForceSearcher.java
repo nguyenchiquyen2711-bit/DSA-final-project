@@ -6,6 +6,11 @@ import puma.model.Document;
 import puma.model.Fields;
 import puma.text.Tokenizer;
 
+/**
+ * Oracle: scans EVERY document with plain java.util collections and applies the same rules
+ * (AND on completed words, prefix on last word, weights, tf cap, tie -> smaller id).
+ * Deliberately shares no index code with SearchEngine, so equality of results is a real check.
+ */
 public final class BruteForceSearcher {
     private BruteForceSearcher() {}
 

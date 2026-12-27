@@ -1,0 +1,16 @@
+MERGE NOTES
+============
+Base project: DSA_final_project_full_v6.zip
+Integrated UI: uploaded shop.html (includes v8 visual redesign and additional image/hero fallbacks).
+
+The v8 archive's Java files, data file, tools/FillImages.java, and run.bat were byte-for-byte
+identical to the corresponding v6 files, so the v6 implementations were retained.
+The v6 README was retained because it documents the optional FillImages tool and its original
+test count; the v8 README removed that documentation and reported a lower ShopTest count.
+
+Validation performed:
+- javac compilation: passed
+- puma.SelfTest: 25 passed, 0 failed
+- puma.ShopTest: 54 passed, 0 failed
+- HTTP smoke test: GET / served the merged shop page (200)
+- HTTP smoke test: /api/shop/products, /api/shop/suggest, /api/shop/stores (all 200)

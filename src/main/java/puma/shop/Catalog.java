@@ -5,11 +5,17 @@ import puma.model.Document;
 import puma.search.SearchEngine;
 import puma.search.SearchResult;
 
+/**
+ * Product catalogue. Reuses the full-text engine for the search box and adds:
+ *  - hash map sku -> slot,  - AVL tree on price for range filters,  - merge sort for price/rating/newest.
+ */
 public final class Catalog {
     public static final class Query {
         public String q = "", category = "", gender = "", sport = "", sort = "relevance";
         public long minPrice = 0, maxPrice = Long.MAX_VALUE / 200000;
         public boolean onSaleOnly;
+        /** Only products whose isNew flag is true (the "Mới về" page). */
+        public boolean newOnly;
         public int page = 1, size = 24;
     }
 
@@ -85,7 +91,7 @@ public final class Catalog {
         pg.mode = searching ? "search" : "browse";
         java.util.ArrayList<Product> cand = new java.util.ArrayList<>();
         if (searching) {
-            SearchResult r = engine.search(q.q, 500);          // relevance order from the inverted index
+            SearchResult r = engine.search(q.q, Math.max(1, engine.store().alive()));          // relevance order from the inverted index
             for (SearchResult.Hit h : r.hits) { Product p = get(h.id); if (p != null && accept(p, q)) cand.add(p); }
         } else {
             IntList ids = new IntList();
@@ -107,6 +113,7 @@ public final class Catalog {
         if (!q.category.isEmpty() && !p.category.equalsIgnoreCase(q.category)) return false;
         if (!q.sport.isEmpty() && !p.sport.equalsIgnoreCase(q.sport)) return false;
         if (!q.gender.isEmpty() && !(p.gender.equalsIgnoreCase(q.gender) || p.gender.equals("Unisex"))) return false;
+        if (q.newOnly && !p.isNew) return false;
         return !q.onSaleOnly || p.discountPercent() > 0;
     }
 

@@ -1,5 +1,6 @@
 package puma.shop;
 
+/** Promo codes (sample rules). Discount is computed on the subtotal; FREESHIP only removes the delivery fee. */
 public final class Promo {
     private Promo() {}
 
@@ -10,8 +11,8 @@ public final class Promo {
         if (code == null || code.isEmpty()) return null;
         switch (code) {
             case "PUMA10": case "FREESHIP": return null;
-            case "WELCOME100": return subtotal >= 1_000_000 ? null : "WELCOME100 needs a subtotal of at least 1,000,000 VND";
-            default: return "Unknown promo code";
+            case "WELCOME100": return subtotal >= 1_000_000 ? null : "Mã WELCOME100 áp dụng cho đơn hàng từ 1.000.000₫.";
+            default: return "Mã khuyến mãi không hợp lệ.";
         }
     }
 

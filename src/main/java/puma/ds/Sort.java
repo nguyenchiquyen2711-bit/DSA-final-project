@@ -2,6 +2,7 @@ package puma.ds;
 
 import java.util.Comparator;
 
+/** Stable top-down merge sort, O(n log n). Stability keeps equal keys in their original (e.g. relevance) order. */
 public final class Sort {
     private Sort() {}
 

@@ -1,5 +1,8 @@
 out/
 target/
 data/*.jsonl
+!data/puma_products.jsonl
 data/*.csv
 sources.txt
+data/*.bak
+data/state/

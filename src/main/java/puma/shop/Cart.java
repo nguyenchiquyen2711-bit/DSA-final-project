@@ -2,6 +2,10 @@ package puma.shop;
 
 import puma.ds.Stack;
 
+/**
+ * Shopping cart = singly linked list of lines (sku + size + qty), plus an Undo stack.
+ * Every change pushes the line's previous quantity, so undo() restores it in O(n) (list search) / O(1) (stack).
+ */
 public final class Cart {
     public static final int MAX_QTY_PER_LINE = 10;
 
@@ -34,6 +38,7 @@ public final class Cart {
 
     public int qty(String sku, String size) { Line l = find(sku, size); return l == null ? 0 : l.qty; }
 
+    /** Sets the quantity (0 removes the line) and records the previous quantity for Undo. */
     public void set(String sku, String size, int qty) {
         Action a = new Action(); a.sku = sku; a.size = size; a.prevQty = qty(sku, size);
         undo.push(a);
@@ -46,6 +51,9 @@ public final class Cart {
         apply(a.sku, a.size, a.prevQty);
         return true;
     }
+
+    /** Loads a line from the saved state without touching the undo history. */
+    void restore(String sku, String size, int qty) { apply(sku, size, Math.min(qty, MAX_QTY_PER_LINE)); }
 
     public void clear() { head = null; lines = 0; promo = ""; while (undo.pop() != null) { } }
 

@@ -1,5 +1,6 @@
 package puma.ds;
 
+/** LIFO stack on a growable array (used for cart Undo). Bounded: oldest entries are dropped past `cap`. */
 public final class Stack<T> {
     private Object[] a = new Object[16];
     private int n;
