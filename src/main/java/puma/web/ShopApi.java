@@ -30,7 +30,7 @@ final class ShopApi {
         srv.api(s, "/api/shop/checkout", (ex, q) -> checkout(shop, q, Server.body(ex)));
         srv.api(s, "/api/shop/orders", (ex, q) -> orders(shop.ordersOf(u(q)), shop));
         srv.api(s, "/api/shop/cancel", (ex, q) -> { String e = shop.cancel(u(q), q.getOrDefault("id", "")); return e == null ? ok("Đã huỷ đơn hàng.") : fail(e); });
-        srv.api(s, "/api/shop/auth/register", (ex, q) -> auth(srv, shop, Server.body(ex), true));
+        srv.api(s, "/api/shop/auth/register", (ex, q) -> Server.allowSignup(ex) ? auth(srv, shop, Server.body(ex), true) : Server.fail("Bạn đăng ký quá nhiều lần, hãy thử lại sau 10 phút."));
         srv.api(s, "/api/shop/auth/login", (ex, q) -> auth(srv, shop, Server.body(ex), false));
         srv.api(s, "/api/shop/auth/logout", (ex, q) -> { srv.accounts().logout(ex.getRequestHeaders().getFirst("X-Token")); return ok("Đã đăng xuất."); });
         srv.api(s, "/api/shop/auth/me", (ex, q) -> me(q));

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Cửa hàng PUMA minh hoạ: giày, quần áo và phụ kiện thể thao, tìm kiếm gợi ý, giỏ hàng có hoàn tác và nhận hàng tại cửa hàng.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><rect width='9' height='9' fill='black'/></svg>">
+<meta property="og:title" content="PUMA – đồ án Cấu trúc dữ liệu"><meta property="og:type" content="website">
 <title>PUMA · Cửa hàng trực tuyến</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,7 +232,7 @@ nav { font-size:16px; font-weight:700; letter-spacing:.6px; }
 .summary, .qty, #insight dd { font-variant-numeric:tabular-nums; }
 
 /* ===== Hình ảnh sản phẩm ===== */
-.image img { width:100%; height:100%; padding:6%; object-fit:contain; mix-blend-mode:multiply; }
+.image img { width:100%; height:100%; padding:6%; object-fit:contain; mix-blend-mode:darken; }
 .image:has(> img) { background:#f1f1f1; }
 .hero.photo { background-size:cover; background-position:center; }
 
@@ -270,7 +272,7 @@ body { overflow-x:clip; }
 .thumbs button { aspect-ratio:1; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:4px;
                  background:#f1f1f1; cursor:pointer; }
 .thumbs button[aria-current="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
-.thumbs img { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+.thumbs img { width:100%; height:100%; object-fit:contain; mix-blend-mode:darken; }
 @media (max-width: 760px) {
   .gallery { grid-template-columns:1fr; }
   .thumbs { flex-direction:row; order:2; }
@@ -529,7 +531,7 @@ main { max-width:none; padding:24px var(--gut) 72px; }
 .hero8 .copy > * { animation:bannerIn .7s var(--ease) both; }
 .hero8 .copy > p { animation-delay:.1s; } .hero8 .copy > .btn { animation-delay:.2s; }
 .hero8 .shots { display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:1fr 1fr; background:var(--paper); clip-path:polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
-.hero8 .shots img { width:100%; height:100%; padding:8%; object-fit:contain; mix-blend-mode:multiply; animation:shotIn .9s .15s var(--ease) both; }
+.hero8 .shots img { width:100%; height:100%; padding:8%; object-fit:contain; mix-blend-mode:darken; animation:shotIn .9s .15s var(--ease) both; }
 .hero8 .shots img:first-child { grid-row:1 / 3; padding:14% 8% 14% 22%; }
 .hero8 .shots img:nth-child(3) { animation-delay:.3s; }
 @keyframes shotIn { from { opacity:0; transform:translateX(28px); } }
@@ -541,7 +543,7 @@ main { max-width:none; padding:24px var(--gut) 72px; }
 .quick { gap:12px; padding:0 0 28px; }
 .quick .chip { display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 22px 8px 8px; border-radius:999px; background:var(--paper); font-size:17px; }
 .quick .chip:not(:has(img)) { padding-left:22px; }
-.quick .chip img { width:40px; height:40px; border-radius:50%; background:#fff; object-fit:contain; mix-blend-mode:multiply; }
+.quick .chip img { width:40px; height:40px; border-radius:50%; background:#fff; object-fit:contain; mix-blend-mode:darken; }
 
 /* Bố cục, bộ lọc, thẻ sản phẩm */
 .filters h4 { margin:22px 0 8px; padding-top:18px; border-top:1px solid var(--line); font-size:15px; }
@@ -646,6 +648,20 @@ header.scrolled .logo { transform:scale(.84); }
 .rv { padding-bottom:10px; border-bottom:1px solid var(--line); }
 .rv-form { display:grid; gap:8px; margin-top:10px; }
 .rv-form textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; }
+/* sửa lỗi giao diện */
+body{display:flex;flex-direction:column;min-height:100dvh} #main{flex:1 0 auto;width:100%;box-sizing:border-box}
+#suggest .thumb{width:42px;height:42px;flex:none;overflow:hidden} #suggest .thumb *{max-width:100%;max-height:100%;min-height:0}
+.insight-btn{position:static;width:max-content;margin-top:8px}
+.bag-foot{position:sticky;bottom:-20px;flex:none;display:grid;gap:8px;margin-bottom:-20px;padding:10px 0 20px;background:var(--bg);border-top:1px solid var(--line)}
+#bag>.note:not(:empty){order:-1;position:sticky;top:-20px;z-index:2;background:var(--bg);padding:8px 0}
+.fl{display:grid;gap:4px;font-size:13px}
+input[type=radio]{width:24px;height:24px} nav a{min-width:24px;text-align:center} .status{font-size:13px}
+.heart,.overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:1024px){.hero8 .shots{height:360px;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.hero8 .shots img{min-height:0}}
+@media(max-width:760px){
+.modal{box-sizing:border-box;align-content:start}.modal>.close{position:fixed;z-index:5;background:var(--bg)}
+.modal:not(.auth)>div:first-of-type{display:contents}.modal .rel-x{order:2}
+header #nav{flex-wrap:wrap;overflow:visible;gap:4px 16px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -662,7 +678,7 @@ header.scrolled .logo { transform:scale(.84); }
     <nav id="nav"></nav>
     <div class="search">
       <input id="q" type="search" autocomplete="off" aria-label="Tìm kiếm sản phẩm" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" enterkeyhint="search"
-             placeholder="Tìm kiếm sản phẩm, ví dụ: black hoodie">
+             placeholder="Tìm kiếm sản phẩm">
       <div id="suggest" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
     </div>
     <button class="icon-btn desktop" id="account-btn" data-act="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span id="account-label">Đăng nhập</span></button>
@@ -678,7 +694,7 @@ header.scrolled .logo { transform:scale(.84); }
     <div><div class="brand">PUMA</div><p>Cửa hàng minh hoạ cho đồ án Cấu trúc dữ liệu và Giải thuật: tìm kiếm gợi ý, giỏ hàng có hoàn tác, đặt hàng và nhận tại cửa hàng.</p></div>
     <div><h5>Mua sắm</h5><a role="button" tabindex="0" data-act="home">Tất cả sản phẩm</a><a role="button" tabindex="0" data-act="route" data-route="wish">Yêu thích</a><a role="button" tabindex="0" data-act="open-bag">Giỏ hàng</a></div>
     <div><h5>Ưu đãi</h5><span>Miễn phí vận chuyển từ 1.500.000₫</span><span>Mã PUMA10 giảm 10%</span><span>Nhận tại cửa hàng, không phí</span></div>
-    <div><h5>Dự án</h5><a href="/lab">Trang kỹ thuật DSA Lab</a></div>
+    <div><h5>Dự án</h5><a href="/lab">Trang kỹ thuật DSA Lab</a><button class="insight-btn" data-act="toggle-insight" aria-controls="insight">⚙ Engine Insight</button></div>
   </div>
   <div class="legal">Dữ liệu minh hoạ phục vụ đồ án Cấu trúc dữ liệu và Giải thuật, không phải dữ liệu chính thức của PUMA. Ảnh sản phẩm thuộc về PUMA.</div>
 </footer>
@@ -691,7 +707,6 @@ header.scrolled .logo { transform:scale(.84); }
   <button data-act="account">Tài khoản</button>
 </nav>
 
-<button class="insight-btn" data-act="toggle-insight" aria-controls="insight">⚙ Engine Insight</button>
 <aside id="insight" aria-live="polite"></aside>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1029,8 +1044,8 @@ function renderShop() {
         <h4>${TEXT.filter.gender}</h4>${radioGroup('gender', f.gender, genders)}
         <h4>${TEXT.filter.price}</h4>
         <div class="row">
-          <input type="number" data-filter="min" placeholder="${TEXT.filter.from}" value="${f.min || ''}" style="flex:1; min-width:0">
-          <input type="number" data-filter="max" placeholder="${TEXT.filter.to}" value="${f.max}" style="flex:1; min-width:0">
+          <input type="number" data-filter="min" aria-label="Giá từ" placeholder="${TEXT.filter.from}" value="${f.min || ''}" style="flex:1; min-width:0">
+          <input type="number" data-filter="max" aria-label="Giá đến" placeholder="${TEXT.filter.to}" value="${f.max}" style="flex:1; min-width:0">
         </div>
         <div style="margin-top:6px">${presets}</div>
         <h4>${TEXT.filter.promo}</h4>
@@ -1069,12 +1084,11 @@ async function loadProducts() {
   const grid = $('#grid');
   if (token !== state.req || !grid) return;   // đã có truy vấn mới hơn hoặc đã rời trang
 
-  const mode = data.mode === 'search' ? TEXT.list.modeSearch : TEXT.list.modeBrowse;
   $('#title').textContent = f.q ? `${TEXT.list.searchTitle} “${f.q}”` : f.isNew ? TEXT.list.newTitle : TEXT.list.title;
   state.lastQuery = { mode: data.mode, ms: data.tookMs, total: data.total };
   renderApplied();
   renderInsight();
-  $('#info').textContent = `${data.total.toLocaleString('vi-VN')} sản phẩm · Truy vấn bằng ${mode} · ${data.tookMs} ms`;
+  $('#info').textContent = `${data.total.toLocaleString('vi-VN')} sản phẩm`;
   grid.classList.remove('busy');
   grid.innerHTML = data.items.map(productCard).join('') ||
     `<div class="empty"><p>${TEXT.list.empty}</p><button class="btn ghost sm" data-act="reset">${TEXT.filter.reset}</button></div>`;
@@ -1088,9 +1102,11 @@ async function loadProducts() {
 function renderPager(pages) {
   const page = state.filters.page;
   $('#pager').innerHTML = pages < 2 ? '' : `
-    <button class="btn ghost sm" data-act="page" data-delta="-1" ${page < 2 ? 'disabled' : ''}>‹</button>
+    <button class="btn ghost sm" data-act="page" data-delta="${1 - page}" aria-label="Trang đầu" ${page < 2 ? 'disabled' : ''}>«</button>
+    <button class="btn ghost sm" data-act="page" data-delta="-1" aria-label="Trang trước" ${page < 2 ? 'disabled' : ''}>‹</button>
     <span>${TEXT.list.page} ${page}/${pages}</span>
-    <button class="btn ghost sm" data-act="page" data-delta="1" ${page >= pages ? 'disabled' : ''}>›</button>`;
+    <button class="btn ghost sm" data-act="page" data-delta="1" ${page >= pages ? 'disabled' : ''}>›</button>
+    <button class="btn ghost sm" data-act="page" data-delta="${pages - page}" aria-label="Trang cuối" ${page >= pages ? 'disabled' : ''}>»</button>`;
 }
 
 /* =====================================================================
@@ -1146,7 +1162,7 @@ async function openProduct(sku) {
 
   const related = data.related.map(r => `
     <div class="rel" style="width:22%; cursor:pointer" data-act="open-product" data-sku="${r.sku}">
-      <div class="image">${productImage(r)}</div><small>${vnd(r.sale)}</small></div>`).join('');
+      <div class="image">${productImage(r)}</div><small>${esc(r.name)}<br><b>${vnd(r.sale)}</b></small></div>`).join('');
   const colors = p.colors.map(c => `<span class="dot" style="background:${COLORS[c]}"></span>${c}`).join(' &nbsp; ');
   const sizes = p.sizes.map(s => `
     <div class="size ${data.onlineStock[s] ? '' : 'out'}" role="button" tabindex="0"
@@ -1156,7 +1172,7 @@ async function openProduct(sku) {
     <button class="close" data-act="close-product" aria-label="Đóng">×</button>
     <div>
       ${gallery(p)}
-      ${related ? `<h4>${TEXT.detail.related}</h4><div class="row">${related}</div>` : ''}
+      ${related ? `<h4 class="rel-x">${TEXT.detail.related}</h4><div class="row rel-x">${related}</div>` : ''}
     </div>
     <div>
       <div class="mute">${LABEL.gender[p.gender]} · ${esc(p.sport)} · ${p.sku}</div>
@@ -1287,19 +1303,19 @@ function checkoutForm() {
     <option value="${s.id}" ${state.fulfillment === s.id ? 'selected' : ''}>
       ${TEXT.bag.pickupAt}: ${esc(s.name)}</option>`).join('');
   const address = state.fulfillment === 'WEB'
-    ? `<textarea id="f-address" rows="2" autocomplete="street-address" aria-label="${TEXT.bag.address}" placeholder="${TEXT.bag.address}"></textarea>` : '';
+    ? `<label class="fl">${TEXT.bag.address}<textarea id="f-address" rows="2" autocomplete="street-address" aria-label="${TEXT.bag.address}" placeholder="${TEXT.bag.address}"></textarea></label>` : '';
   return `
     <div class="form">
       <b>${TEXT.bag.receive}</b>
       <select data-act="fulfillment">
         <option value="WEB" ${state.fulfillment === 'WEB' ? 'selected' : ''}>${TEXT.bag.delivery}</option>${options}
       </select>
-      <input id="f-name" autocomplete="name" aria-label="${TEXT.bag.name}" placeholder="${TEXT.bag.name}" value="${state.me ? esc(state.me.name) : ''}">
-      <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="${TEXT.bag.phone}" placeholder="${TEXT.bag.phone}">
+      <label class="fl">${TEXT.bag.name}<input id="f-name" autocomplete="name" aria-label="${TEXT.bag.name}" placeholder="${TEXT.bag.name}" value="${state.me ? esc(state.me.name) : ''}"></label>
+      <label class="fl">${TEXT.bag.phone}<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="${TEXT.bag.phone}" placeholder="${TEXT.bag.phone}"></label>
       ${address}
       ${payFields()}
     </div>
-    <button class="btn red" data-act="checkout">${TEXT.bag.place}</button>`;
+    <div class="bag-foot"><div class="row between"><span>${TEXT.bag.total}</span><b>${vnd(state.cart.total)}</b></div><button class="btn red" data-act="checkout">${TEXT.bag.place}</button></div>`;
 }
 
 function renderBag(note) {
@@ -1323,7 +1339,7 @@ function renderBag(note) {
     </div>`;
   const promoRow = `
     <div class="row">
-      <input class="field" id="promo" style="flex:1; width:auto"
+      <input class="field" id="promo" aria-label="Mã giảm giá" style="flex:1; width:auto"
              placeholder="${TEXT.bag.promoPlaceholder}" value="${esc(c.promo)}">
       <button class="btn sm" data-act="promo">${TEXT.bag.apply}</button>
     </div>`;
@@ -1398,7 +1414,7 @@ function renderStores() {
   $('#main').innerHTML = `
     <h2>${TEXT.stores.title}</h2>
     <div class="row" style="margin-bottom:14px">
-      <input class="field" id="store-query" style="flex:1; width:auto" placeholder="${TEXT.stores.search}">
+      <input class="field" id="store-query" aria-label="Tìm cửa hàng" style="flex:1; width:auto" placeholder="${TEXT.stores.search}">
       <button class="btn ghost sm" data-act="locate">${TEXT.stores.locate}</button>
     </div>
     <div class="mute" id="geo-note"></div><div id="store-list"></div>`;
@@ -1456,7 +1472,7 @@ async function renderOrders(adminNote) {
       <p class="mute">${TEXT.orders.queue(all.pending)}</p>
       <button class="btn sm" data-act="process-order">${TEXT.orders.process}</button>
       <span class="note">${adminNote ? esc(adminNote) : ''}</span>
-    </div>` : '<p class="mute">Quản trị đơn hàng chỉ dành cho tài khoản quản trị. <a href="#" data-act="account">Đăng nhập</a></p>';
+    </div>` : state.me ? '' : '<p class="mute">Quản trị đơn hàng chỉ dành cho tài khoản quản trị. <a href="#" data-act="account">Đăng nhập</a></p>';
   $('#main').innerHTML = `
     <h2>${TEXT.orders.title}</h2>
     ${mine.orders.map(orderCard).join('') || `<p class="mute">${TEXT.orders.empty}</p>`}
@@ -1470,7 +1486,7 @@ async function renderWishlist() {
   const recent = storage.get('puma_recent', []);
   $('#main').innerHTML = `
     <h2>${TEXT.wish.title}</h2>
-    <div class="grid">${data.items.map(productCard).join('') || `<p class="mute">${TEXT.wish.empty}</p>`}</div>
+    <div class="grid">${data.items.map(productCard).join('') || `<p class="mute">${TEXT.wish.empty}<br><button class="btn ghost sm" data-act="home">Xem sản phẩm</button></p>`}</div>
     ${recent.length ? `<h2 style="margin-top:32px">${TEXT.wish.recent}</h2><div class="grid" id="recent"></div>` : ''}`;
   if (!recent.length) return;
   const items = await Promise.all(recent.map(sku => api('product?sku=' + sku)));
@@ -1600,7 +1616,7 @@ async function renderInsight() {
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${note ? `<div class="cx">${note}</div>` : ''}`;
 
-  panel.innerHTML = `<h3>${T.title}</h3>` +
+  panel.innerHTML = '<button class="btn ghost sm" data-act="toggle-insight">Đóng</button>' + `<h3>${T.title}</h3>` +
     block(T.last, [[T.structure, q.mode === 'search' ? T.search : T.browse],
                    [T.time, `${q.ms ?? '–'} ms`], [T.results, q.total === undefined ? '–' : n(q.total)]]) +
     block(T.avl, [[T.nodes, n(info.products)], [T.height, info.avlHeight],
@@ -1843,7 +1859,7 @@ document.addEventListener('input', event => {
 
 /* Bàn phím: Esc đóng lớp phủ; Enter hoặc Space kích hoạt phần tử có role="button" */
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closeProduct(); ACTIONS['close-bag'](); return; }
+  if (event.key === 'Escape') { closeProduct(); ACTIONS['close-bag'](); closeAuth(); $('#insight').classList.remove('on'); return; }
   const isActivation = event.key === 'Enter' || event.key === ' ';
   if (isActivation && event.target.matches('[role="button"]')) { event.preventDefault(); event.target.click(); }
 });

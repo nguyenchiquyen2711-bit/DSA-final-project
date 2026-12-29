@@ -112,16 +112,17 @@ public final class Server {
     private String importData(HttpExchange ex, Map<String, String> q) throws IOException {
         if (!isAdmin(q)) return fail(ADMIN_ONLY);
         long t0 = System.nanoTime();
-        DataLoader.Report r = DataLoader.load(new StringReader(body(ex)), q.getOrDefault("format", "jsonl"), engine);
+        DataLoader.Report r = DataLoader.load(new StringReader(body(ex, 20 * 1024 * 1024)), q.getOrDefault("format", "jsonl"), engine);
         return "{\"ok\":true,\"added\":" + r.added + ",\"skipped\":" + r.skipped + ",\"ms\":" + ms(System.nanoTime() - t0) + "}";
     }
 
     private void page(HttpExchange ex) throws IOException {
         String path = ex.getRequestURI().getPath();
         if (path.startsWith("/images/") || path.startsWith("/fonts/")) { serveStatic(ex, path); return; }
+        if (path.equals("/robots.txt")) { send(ex, 200, "text/plain", "User-agent: *\nDisallow: /api/\n"); return; }
         String file = path.equals("/") && shop != null ? "shop.html" : path.equals("/lab") || path.equals("/") ? "index.html" : null;
         File f = file == null ? null : new File(webDir, file);
-        if (f == null || !f.exists()) { send(ex, 404, "text/plain", "not found"); return; }
+        if (f == null || !f.exists()) { send(ex, 404, "text/html; charset=utf-8", "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Không tìm thấy</title><body style='font-family:sans-serif;text-align:center;padding:15vh 16px'><h1>Không tìm thấy trang</h1><a href=/>Về cửa hàng</a>"); return; }
         send(ex, 200, "text/html; charset=utf-8", new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
     }
 
@@ -139,6 +140,7 @@ public final class Server {
         byte[] data = Files.readAllBytes(f.toPath());
         ex.getResponseHeaders().set("Content-Type", contentType(f.getName()));
         ex.getResponseHeaders().set("Cache-Control", "public, max-age=3600");
+        secure(ex);
         ex.sendResponseHeaders(200, data.length);
         try (java.io.OutputStream os = ex.getResponseBody()) { os.write(data); }
     }
@@ -193,12 +195,41 @@ public final class Server {
         return m;
     }
 
-    static String body(HttpExchange ex) throws IOException {
-        return new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+    static String body(HttpExchange ex) throws IOException { return body(ex, 64 * 1024); }
+
+    static String body(HttpExchange ex, int max) throws IOException {
+        byte[] b = ex.getRequestBody().readNBytes(max + 1);
+        if (b.length > max) throw new IOException("Dữ liệu gửi lên quá lớn");
+        return new String(b, StandardCharsets.UTF_8);
+    }
+
+    static void secure(HttpExchange ex) {
+        com.sun.net.httpserver.Headers h = ex.getResponseHeaders();
+        h.set("X-Content-Type-Options", "nosniff");
+        h.set("X-Frame-Options", "DENY");
+        h.set("Referrer-Policy", "no-referrer");
+        h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; frame-ancestors 'none'");
+    }
+
+    private static final Map<String, long[]> SIGNUPS = new HashMap<>();
+
+    /** Tối đa 5 lần đăng ký mỗi 10 phút cho một địa chỉ IP. */
+    static synchronized boolean allowSignup(HttpExchange ex) {
+        long now = System.currentTimeMillis();
+        SIGNUPS.values().removeIf(v -> now - v[0] > 600_000);
+        return ++SIGNUPS.computeIfAbsent(ex.getRemoteAddress().getAddress().getHostAddress(), k -> new long[]{now, 0})[1] <= 5;
     }
 
     static void send(HttpExchange ex, int code, String type, String text) throws IOException {
         byte[] b = text.getBytes(StandardCharsets.UTF_8);
+        secure(ex);
+        String accept = ex.getRequestHeaders().getFirst("Accept-Encoding");
+        if (b.length > 1024 && accept != null && accept.contains("gzip")) {
+            java.io.ByteArrayOutputStream z = new java.io.ByteArrayOutputStream();
+            try (java.util.zip.GZIPOutputStream g = new java.util.zip.GZIPOutputStream(z)) { g.write(b); }
+            b = z.toByteArray();
+            ex.getResponseHeaders().set("Content-Encoding", "gzip");
+        }
         ex.getResponseHeaders().set("Content-Type", type);
         ex.sendResponseHeaders(code, b.length);
         try (OutputStream o = ex.getResponseBody()) { o.write(b); }

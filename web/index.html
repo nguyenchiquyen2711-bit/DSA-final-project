@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><rect width='9' height='9' fill='black'/></svg>">
+<meta property="og:title" content="PUMA – đồ án Cấu trúc dữ liệu"><meta property="og:type" content="website">
 <title>PUMA · DSA Lab</title>
 <meta name="description" content="Bảng điều khiển DSA Lab: theo dõi chỉ mục tìm kiếm, cây AVL, độ trễ và chạy benchmark cho cửa hàng PUMA.">
 <style>
@@ -30,7 +32,7 @@ h2{margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.3}
 .sk{background:linear-gradient(90deg,#eee,#f8f8f8,#eee);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
 .split{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}.two{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
 .bar{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:7px 0}.bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--ink);transform-origin:left;animation:gr .6s var(--ease) backwards}.bar.top i{background:var(--red)}@keyframes gr{from{transform:scaleX(0)}}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ink);transform-origin:left;animation:gr .6s var(--ease) backwards}.bar.lead i{background:var(--red)}@keyframes gr{from{transform:scaleX(0)}}
 .diag{margin:0 0 14px;padding:0;list-style:none}.diag li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .st{font-weight:600}.st::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:currentColor}
 .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--red)}
@@ -111,6 +113,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const get = async u => (await fetch(u)).json();
 const auth = () => { try { const t = JSON.parse(localStorage.getItem('puma_token')); return t ? { 'X-Token': t } : {}; } catch (e) { return {}; } };
+const dec = (v, n) => Number(v).toLocaleString('vi-VN', { minimumFractionDigits: n, maximumFractionDigits: n });
 const fmt = n => Number(n).toLocaleString('vi-VN');
 const ms = v => v < 0.001 ? '<0,001' : v.toLocaleString('vi-VN', { maximumFractionDigits: v < 1 ? 3 : 2 });
 const TABS = ['tong-quan', 'benchmark', 'quy-mo', 'truy-van', 'tai-lieu'];
@@ -134,7 +137,7 @@ addEventListener('hashchange', () => show(location.hash.slice(1)));
 /* ---------- Tổng quan (Dashboard: chỉ đọc) ---------- */
 function bars(sel, o) {
   const rows = Object.entries(o).sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
-  $(sel).innerHTML = rows.map(([k, v], i) => `<div class="bar${i ? '' : ' top'}"><span>${esc(k)}</span><i style="width:${Math.max(2, 100 * v / max)}%"></i><b>${fmt(v)}</b></div>`).join('');
+  $(sel).innerHTML = rows.map(([k, v], i) => `<div class="bar${i ? '' : ' lead'}"><span>${esc(k)}</span><i style="width:${Math.max(2, 100 * v / max)}%"></i><b>${fmt(v)}</b></div>`).join('');
 }
 function diagnose() {
   const o = overview, s = o.shop, d = [];
@@ -143,7 +146,7 @@ function diagnose() {
   if (!b) d.push(['warn', 'Đang đo', 'Đang đối chiếu chỉ mục với quét tuần tự…']);
   else {
     const good = b.search.every(x => x.same), avg = b.search.reduce((a, x) => a + x.scanAvg / Math.max(x.indexAvg, 1e-6), 0) / b.search.length;
-    d.push(good ? ['ok', 'Ổn', `Chỉ mục khớp quét tuần tự ở ${b.search.length}/${b.search.length} truy vấn mẫu; nhanh hơn trung bình ×${avg.toFixed(1)}.`] : ['bad', 'Lỗi', 'Chỉ mục cho kết quả khác quét tuần tự ở ít nhất một truy vấn mẫu.']);
+    d.push(good ? ['ok', 'Ổn', `Chỉ mục khớp quét tuần tự ở ${b.search.length}/${b.search.length} truy vấn mẫu; nhanh hơn trung bình ×${dec(avg,1)}.`] : ['bad', 'Lỗi', 'Chỉ mục cho kết quả khác quét tuần tự ở ít nhất một truy vấn mẫu.']);
     const slow = [...b.shop].sort((x, y) => y.avg - x.avg)[0];
     if (slow) d.push(['ok', 'Ổn', `Truy vấn cửa hàng chậm nhất: “${slow.q}” ${ms(slow.avg)} ms.`]);
   }
@@ -159,7 +162,7 @@ async function loadOverview() {
   overview = await get('/api/lab/overview');
   const e = overview.engine, s = overview.shop;
   const tiles = [['Sản phẩm', fmt(s.products), `${fmt(s.onSale)} đang giảm giá`], ['Từ khoá trong chỉ mục', fmt(e.terms), `${fmt(e.postings)} posting · ${fmt(e.trieNodes)} nút Trie`],
-    ['Chiều cao cây AVL', s.avl.height, `tối thiểu ${s.avl.min}, tối đa lý thuyết ${s.avl.max}`], ['Bộ nhớ chỉ mục', (e.indexBytes / 1048576).toFixed(1) + ' MB', `JVM ${overview.jvm.usedMb}/${overview.jvm.maxMb} MB`],
+    ['Chiều cao cây AVL', s.avl.height, `tối thiểu ${s.avl.min}, tối đa lý thuyết ${s.avl.max}`], ['Bộ nhớ chỉ mục', dec((e.indexBytes / 1048576),1) + ' MB', `JVM ${overview.jvm.usedMb}/${overview.jvm.maxMb} MB`],
     ['Sản phẩm có ảnh thật', Math.round(100 * s.photos / Math.max(1, s.products)) + '%', `${fmt(s.products - s.photos)} chưa có ảnh riêng`]];
   $('#kpis').innerHTML = tiles.map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
   bars('#sport', s.sport); diagnose();
@@ -171,9 +174,9 @@ const bar = (v, max) => Math.max(2, 100 * v / max).toFixed(1);
 function renderBench(b) {
   const max = Math.max(...b.search.map(x => x.scanAvg), 1e-6), total = b.search.reduce((a, x) => a + x.indexAvg, 0), prev = hist[hist.length - 1];
   hist.push(total);
-  const delta = prev ? `${((total / prev - 1) * 100).toFixed(1)}% so với lần chạy trước (${total <= prev ? 'nhanh hơn hoặc bằng' : 'chậm hơn'})` : 'Lần chạy đầu tiên, dùng làm mốc so sánh';
+  const delta = prev ? `${dec(((total / prev - 1) * 100),1)}% so với lần chạy trước (${total <= prev ? 'nhanh hơn hoặc bằng' : 'chậm hơn'})` : 'Lần chạy đầu tiên, dùng làm mốc so sánh';
   const search = b.search.map(x => `<tr><td><code>${esc(x.q.trimEnd())}</code>${x.q.endsWith(' ') ? ' <span class="meta">từ trọn vẹn</span>' : ''}</td><td class="l">${esc(x.note)}</td><td>${fmt(x.matches)}</td><td>${fmt(x.visits)}</td>
-    <td>${ms(x.indexAvg)}</td><td>${ms(x.indexP95)}</td><td>${ms(x.scanAvg)}</td><td>×${(x.scanAvg / Math.max(x.indexAvg, 1e-6)).toFixed(1)}</td>
+    <td>${ms(x.indexAvg)}</td><td>${ms(x.indexP95)}</td><td>${ms(x.scanAvg)}</td><td>×${dec((x.scanAvg / Math.max(x.indexAvg, 1e-6)),1)}</td>
     <td><span class="duo" aria-hidden="true"><i class="a" style="width:${bar(x.indexAvg, max)}%"></i><i style="width:${bar(x.scanAvg, max)}%"></i></span></td><td class="${x.same ? 'ok' : 'bad'}">${x.same ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
   const rows = (a, f) => a.map(f).join('') || '<tr><td colspan="4" class="l">Không có dữ liệu.</td></tr>';
   $('#bres').innerHTML = `<div class="box"><b>${ms(total)} ms</b> tổng thời gian ${b.search.length} truy vấn qua chỉ mục (trung bình ${b.runs} lần) · ${delta} · ${b.search.every(x => x.same) ? '<span class="ok">tất cả khớp quét tuần tự</span>' : '<span class="bad">có truy vấn KHÁC quét tuần tự</span>'}</div>
@@ -184,7 +187,7 @@ function renderBench(b) {
 $('#run').onclick = async () => {
   const btn = $('#run'); btn.disabled = true; $('#bmsg').textContent = 'Đang chạy…';
   const t0 = performance.now();
-  try { lastBench = await get('/api/lab/bench?runs=' + $('#runs').value); renderBench(lastBench); $('#bmsg').textContent = `Xong sau ${((performance.now() - t0) / 1000).toFixed(1)} giây.`; $('#export').hidden = false; if (overview) diagnose(); }
+  try { lastBench = await get('/api/lab/bench?runs=' + $('#runs').value); renderBench(lastBench); $('#bmsg').textContent = `Xong sau ${dec(((performance.now() - t0) / 1000),1)} giây.`; $('#export').hidden = false; if (overview) diagnose(); }
   catch (e) { $('#bmsg').textContent = 'Không chạy được benchmark: ' + e.message; }
   btn.disabled = false;
 };
@@ -236,13 +239,13 @@ $('#file').onchange = async e => {
 /* ---------- Quy mô (10.000, 100.000 tài liệu…) ---------- */
 function renderScale() {
   const ok = r => r.allSame && r.sameAfterUpdates, sp = r => r.queries.reduce((a, x) => a + x.scan, 0) / Math.max(1e-9, r.queries.reduce((a, x) => a + x.indexAvg, 0));
-  const rows = scaleRuns.map(r => `<tr><td>${fmt(r.docs)}</td><td>${(r.buildMs / 1000).toFixed(2)}</td><td>${fmt(Math.round(r.docsPerSec))}</td><td>${r.indexMb.toFixed(1)}</td><td>${fmt(r.terms)}</td>
-    <td>${ms(r.p50)}</td><td>${ms(r.p95)}</td><td>${ms(r.p99)}</td><td>${ms(r.queries.reduce((a, x) => a + x.scan, 0) / r.queries.length)}</td><td>×${sp(r).toFixed(0)}</td>
+  const rows = scaleRuns.map(r => `<tr><td>${fmt(r.docs)}</td><td>${dec((r.buildMs / 1000),2)}</td><td>${fmt(Math.round(r.docsPerSec))}</td><td>${dec(r.indexMb,1)}</td><td>${fmt(r.terms)}</td>
+    <td>${ms(r.p50)}</td><td>${ms(r.p95)}</td><td>${ms(r.p99)}</td><td>${ms(r.queries.reduce((a, x) => a + x.scan, 0) / r.queries.length)}</td><td>×${dec(sp(r),0)}</td>
     <td>${ms(r.addMs)} / ${ms(r.updateMs)} / ${ms(r.deleteMs)}</td><td class="${ok(r) ? 'ok' : 'bad'}">${ok(r) ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
   const last = scaleRuns[scaleRuns.length - 1];
-  const detail = last.queries.map(x => `<tr><td><code>${esc(x.q.trimEnd())}</code></td><td>${fmt(x.matches)}</td><td>${ms(x.indexAvg)}</td><td>${ms(x.scan)}</td><td>×${(x.scan / Math.max(x.indexAvg, 1e-9)).toFixed(0)}</td><td class="${x.same ? 'ok' : 'bad'}">${x.same ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
+  const detail = last.queries.map(x => `<tr><td><code>${esc(x.q.trimEnd())}</code></td><td>${fmt(x.matches)}</td><td>${ms(x.indexAvg)}</td><td>${ms(x.scan)}</td><td>×${dec((x.scan / Math.max(x.indexAvg, 1e-9)),0)}</td><td class="${x.same ? 'ok' : 'bad'}">${x.same ? 'Khớp' : 'KHÁC'}</td></tr>`).join('');
   $('#sres').innerHTML = `<div class="tbl"><h2>Tổng hợp theo quy mô</h2><table><thead><tr><th>Số tài liệu</th><th>Dựng (s)</th><th>Tài liệu/giây</th><th>Chỉ mục (MB)</th><th>Từ khoá</th><th>p50 (ms)</th><th>p95 (ms)</th><th>p99 (ms)</th><th>Quét TB (ms)</th><th>Nhanh hơn</th><th>Thêm / sửa / xoá (ms)</th><th>Đúng?</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="tbl"><h2>Chi tiết lần đo ${fmt(last.docs)} tài liệu · gợi ý Trie p50 ${ms(last.suggestP50)} ms, p95 ${ms(last.suggestP95)} ms · bộ nhớ heap ${last.heapMb.toFixed(0)} MB</h2><table><thead><tr><th>Truy vấn</th><th>Khớp</th><th>Chỉ mục TB (ms)</th><th>Quét (ms)</th><th>Nhanh hơn</th><th>Đúng?</th></tr></thead><tbody>${detail}</tbody></table></div>`;
+  <div class="tbl"><h2>Chi tiết lần đo ${fmt(last.docs)} tài liệu · gợi ý Trie p50 ${ms(last.suggestP50)} ms, p95 ${ms(last.suggestP95)} ms · bộ nhớ heap ${dec(last.heapMb,0)} MB</h2><table><thead><tr><th>Truy vấn</th><th>Khớp</th><th>Chỉ mục TB (ms)</th><th>Quét (ms)</th><th>Nhanh hơn</th><th>Đúng?</th></tr></thead><tbody>${detail}</tbody></table></div>`;
 }
 async function runScale(sizes) {
   const btns = [$('#scale'), $('#scale2')]; btns.forEach(b => { b.disabled = true; });
